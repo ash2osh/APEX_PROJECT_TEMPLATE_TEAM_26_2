@@ -60,19 +60,21 @@ operational scripts, `.env`, manifest and lock.
 | Safety built in | Every connection is identity-checked, production-looking names are caught, production is never written without an explicit confirmation (a `y` typed at the terminal, or `--confirm-target` naming the database's `db_unique_name`), file installs are all-or-nothing, and your uncommitted work is never overwritten. |
 | Template upgrades | `upgrade-template` updates the template's own files and never touches your apps, release bundles, database copy or `.env`. |
 | Knowledge graph | Optional Graphify index that links each app's pages, regions and processes to the tables and packages they use. |
-| AI-assistant support | Repository rules, 12 skills, optional workflow packs, SQLcl MCP, per-checkout Chrome/Firefox MCP selection, and an optional Chrome daemon. |
+| AI-assistant support | Repository rules, 13 skills, optional workflow packs, SQLcl MCP, per-checkout Chrome/Firefox MCP selection, and an optional Chrome daemon. |
 | Bash and PowerShell | `scripts/team.sh` and `scripts/team.ps1` expose the same commands. |
 
 ## Skills and agent support
 
 AI coding assistants read [AGENTS.md](AGENTS.md) (Claude Code loads it through
 `CLAUDE.md`) for the rules and load a skill on their own when a task matches
-its description. The same 12 skills for APEX and project setup are listed in `.agents/skills/` (for agents
+its description. The same 13 skills for APEX, browser testing, and project setup are listed in `.agents/skills/` (for agents
 that follow the `AGENTS.md` convention) and `.claude/skills/` (for Claude Code).
 Five Claude Code entries (`building-apex-template-components`, `chrome-devtools-mcp`, `firefox-devtools-mcp`,
 `safeguarding-apexlang-text-messages` and `sqlcl-mcp-r0`) are short pointers to the full
 `.agents/skills/` copy.
 You do not have to call them by name.
+
+Use `playwright-browser-testing` for optional multi-user DEV acceptance checks. See the [Playwright guide](docs/playwright-testing.md).
 
 At the start of every task, agents read SQLcl's own
 `~/.dbtools/skills/skills.json`. They check the Oracle repository's `lastSync`
@@ -403,8 +405,8 @@ releases/2026-11-24-order-fixes/
 4. **Execute zero-prompt:** `scripts/team.sh release run <bundle> --env <dev|staging|prod> --confirm-target <db_unique_name>`
    requires `--confirm-target` matching live `DB_UNIQUE_NAME` with **zero stdin
    prompts**, backs up existing touched objects into `scratch/backups/`,
-   applies `01-ddl/` -> `02-code/` -> `03-ords/` in phase order (1 session for
-   single-schema bundles; consecutive same-schema batches for multi-schema),
+   applies `01-ddl/` -> `02-code/` -> `03-ords/` in phase order (1 apply session
+   for single-schema bundles, after a read-only baseline session; consecutive same-schema batches for multi-schema),
    checks before/after invalid objects (failing only on *new* invalids), runs
    `04-verify/`, deploys listed `apps` via `scripts/deploy.sh --yes --confirm-target`,
    writes a markdown report to `scratch/release-reports/`, and locks `release.json`
