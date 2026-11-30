@@ -115,7 +115,9 @@ owner-only commands retain their owner-login checks. See
   still needs team coordination; `--no-team-notice` asserts separate workspace
   accounts and an agreed guarded workflow, plus unchanged pre-edit Builder locks you
   own on every selected page and a live-matching checksum salt and URL cutoff, and
-  proves no page lock or account exclusivity. Review all synchronized source. Follow
+  proves no page lock or account exclusivity. Creation, full or global changes and
+  promotion always need coordination; tell the team about an ambiguous partial write
+  or a retained lock. Review all synchronized source. Follow
   [docs/partial-publish.md](docs/partial-publish.md).
 - **Runtime verification:** Publish and promotion observe automations, workflows and
   tasks before and after import and re-enable exactly the automations that were
@@ -160,7 +162,7 @@ owner-only commands retain their owner-login checks. See
   `scripts/team.sh deploy <app-id> --env staging|prod` (or list app IDs in
   `release.json` `apps`). It writes to the target workspace and parsing schema, and
   each direct import needs the `[y/N]` confirmation typed at a terminal, or `-y` /
-  `--confirm-target`. For DEV, staging or a disposable/test target, `-y` / `--yes`
+  `--confirm-target`. For DEV, staging or a test target, `-y` / `--yes`
   (`deploy`, `staging-neutralize`, `mcp setup`, `automations enable|disable|run-once`)
   and `--confirm-target` follow the target-confirmation rule above: authorized in this
   conversation, name read from that target. `--manual` prints a DBA runbook without
@@ -178,7 +180,7 @@ owner-only commands retain their owner-login checks. See
   `backup-ords`, which only exports ORDS metadata: no REST enabling, import,
   configuration or metadata change, grant, commit, OAuth client or secret
   ([docs/ords-export.md](docs/ords-export.md)). `automations list|check` read app
-  automation states. `enable|disable|run-once` need one static ID and confirmation
+  states. `enable|disable|run-once` need one static ID and confirmation
   (`--yes` supplies it, records `acknowledgedBy: --yes`, and on production also needs
   `--confirm-target`); an ambiguous `run-once` is `unknown` and is never replayed.
   These commands never repair workflow or task state, and creating or deleting a
@@ -199,7 +201,7 @@ optional; every script works without it, and the rules in
 `python3 scripts/graphify_project.py setup` (pinned packages in the ignored
 `.venv-graphify/`, Python 3.12+), `verify` (read-only) and `extract` (rebuild). Never
 patch a global installation or another project, and never update the graph with the
-skill or MCP; no LLM API key is needed. The corpus is a domain allowlist of `apps/`,
+skill or MCP. The corpus is a domain allowlist of `apps/`,
 `database/` and `app_context/`, and the graph shows this repository's files, not
 shared Builder state. When the graph exists, each new conversation starts a
 background incremental `extract` (guards in the graphify rules).
