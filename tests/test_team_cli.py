@@ -204,7 +204,7 @@ class TeamCliTests(unittest.TestCase):
                 result = subprocess.run([*command, "release"], text=True, capture_output=True, check=False, cwd=ROOT)
                 self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
                 self.assertIn(expected, result.stdout + result.stderr)
-                self.assertIn("release <list|new|collect|check|run>", result.stdout + result.stderr)
+                self.assertIn("release <list|new|collect|check|run|status|adopt|order>", result.stdout + result.stderr)
 
     def run_bash_env_loader(self, environment: Path) -> subprocess.CompletedProcess[str]:
         with tempfile.TemporaryDirectory() as temporary:

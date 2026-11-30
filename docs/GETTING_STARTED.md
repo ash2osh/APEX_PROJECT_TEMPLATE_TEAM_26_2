@@ -283,8 +283,12 @@ as shown above. Configure the credential-free
 root `.env` in step 6 and keep it in your own Git repository after validation.
 Review the cleanup, commit it, and then push to your downstream remote.
 
-An upgrade keeps previously installed files deleted (`KEEP-DELETED`), but may
-introduce new template test/workflow files. Review those after every upgrade.
+An upgrade keeps previously installed files deleted (`KEEP-DELETED`); those the
+cleanup removed do not make it exit with 1. When every installed file under `tests/`
+or `.github/` has been removed, new template files there are skipped too
+(`SKIP-CLEANED`); while any of them remains, new ones are created, so review them.
+An upgrade runs your project's current script, so a new rule applies from the
+upgrade after the one that brings it.
 Never delete your project's own regression tests or project plans as part of
 repeated cleanup.
 

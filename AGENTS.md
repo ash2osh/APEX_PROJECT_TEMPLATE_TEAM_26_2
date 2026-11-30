@@ -48,40 +48,28 @@ safety rule. Never commit or push `personal.md` on your own initiative. See
 
 ## Optional workflow packs
 
-Read `.agent-skills.json` at task startup (missing means `none`). It records
-`selection` (`none`, `superpowers`, `mattpocock`, `both`) and `primary`.
-Only apply an enabled repository workflow pack. With both selected, use the
-primary pack's process by default; use the other for an explicit user request
-or task override, without duplicating whole workflows. Direct user instructions
-and project safety rules take precedence over either pack.
-
-Set up packs only when requested, using `scripts/team.sh skills setup <selection>`
-(or `team.ps1`). Use `skills status` for offline installation evidence. Selection
-controls repository-managed copies, not global skills or enabled app plugins;
-report those separately when they affect a request to use neither.
-
-The 13 template-authored domain/setup skills and mandatory Oracle refresh remain
-independent of optional workflow packs. After installing Matt's pack, invoke
-`/setup-matt-pocock-skills` when requested and put its project guidance in
-`AGENTS.project.md`, preserving existing instructions, instead of template-owned
-`AGENTS.md`/`CLAUDE.md`. See [workflow skill setup](docs/workflow-skills.md).
+Read `.agent-skills.json` at task startup (missing means `none`; it records
+`selection` and `primary`). Apply only an enabled repository workflow pack; with
+`both`, the primary pack's process is the default. Direct user instructions and
+project safety rules take precedence over any pack. Set up packs only when
+requested (`scripts/team.sh skills setup <selection>`; `skills status` shows the
+installation offline). Selection covers repository-managed copies, not global
+skills or app plugins. The 13 template-authored domain/setup skills and the
+mandatory Oracle refresh are independent of the packs. Keep a pack's project
+guidance in `AGENTS.project.md`, not in template-owned `AGENTS.md`/`CLAUDE.md`. See
+[workflow skill setup](docs/workflow-skills.md).
 
 ## Configuration and application source
 
-- Copy `.env.example` to root `.env`, set `DEVELOPER_NAME` to the
-  developer's uppercase name, and use SQLcl saved connection names. After
-  local validation, review and keep this credential-free configuration in
-  each developer's own downstream Git repository. The
-  default points the table, code, and APEX profiles at the same DEV
-  connection. Keep these profile values aligned unless the project needs
-  separate connections. Staging and production connection/user pairs are
-  optional. Each profile's schema, connection, and expected-user keys accept
-  position-aligned comma lists; one value keeps current behavior. Use
-  `--schema <NAME>` to narrow any command. `doctor` and `backup-db` default to
-  all schemas. Never put credentials in `.env` or tracked files. An optional,
-  independent `ORDS_SCHEMA`, `ORDS_SQLCL_CONNECTION` and `ORDS_EXPECTED_USER`
-  profile (all three or none) enables the read-only ORDS export; its session
-  user must equal the REST schema.
+- Copy `.env.example` to root `.env`, set `DEVELOPER_NAME` to the developer's
+  uppercase name, use SQLcl saved connection names, and after local validation keep
+  this credential-free file in each developer's own downstream repository. Never put
+  credentials in `.env` or tracked files. The table, code and APEX profiles default
+  to one DEV connection; keys accept position-aligned comma lists, `--schema <NAME>`
+  narrows a command, and `doctor` and `backup-db` default to all schemas. The
+  optional `ORDS_*` profile (all three or none; its session user must equal the REST
+  schema) enables the read-only ORDS export. Setup:
+  [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
 - Use numeric APEX application IDs in commands and descriptors. Store each
   app's APEXlang source and `deployments/{dev,staging,prod}.json` under
   `apps/<parsing-schema>/<app-id>/`. `apps/templates/deployments/` contains
@@ -103,87 +91,82 @@ owner-only commands retain their owner-login checks. See
   Builder. Run `scripts/team.sh export <app-id>`, review the APEXlang diff, and
   commit it. Export records the observed Builder state; do not import as part
   of this route.
-- **File-first:** Edit the exact APEXlang source; committing before publish
-  is optional, since publish imports the files on disk. Before importing
-  to shared DEV, tell the team which numeric app ID is being published and
-  check for in-progress Builder edits. Run
-  `scripts/team.sh publish <app-id> --env dev`. The drift guard compares the
-  live app's update time with the database-time revision captured before the
-  latest export. The exporter also checks that Builder did not change during
-  that export. Oracle records this value at one-second precision, so the
-  exporter and guard fail closed when it matches the current database second.
-  This timestamp cannot see unsaved Builder edits; communicate with teammates
-  before publishing. APEX leaves it null after an APEXlang import, so each
-  DEV publish stamps `[DEVELOPER_NAME-YYYY-MM-DDrNNN]` onto the application
-  version in `application.apx` before import, and the guard also refuses when
-  the live version differs from the baseline (a teammate's import). Commit the
-  stamped `application.apx` after publish; `deploy` ships the tag unchanged.
-  The guard refuses to overwrite newer Builder work. Export and reconcile
-  before retrying. After import, publish re-exports the app and requires
-  normalized APEXlang equality and a matching normalized second re-export
-  before it advances the DEV baseline. `--strict-bytes` requests byte-exact
-  source comparison. A failed or ambiguous verification leaves the old baseline
-  in place, so the next publish still refuses newer Builder state. Use `--force` only when the
-  user explicitly directs an override after review. When publish refuses,
-  follow [docs/publish-rules.md](docs/publish-rules.md), which lists every
-  refusal, its meaning, and the fix.
-- **Native DEV locks:** Set `APEX_WORKSPACE_USERNAME` to your existing Builder
-  developer/admin login, independently of `DEVELOPER_NAME` and the database
-  login. DEV publish acquires a committed public application lock before its
-  final drift check and verifies ownership through import and re-export. Any
-  preexisting lock, including your own, refuses publish; `--force` never breaks
-  a lock. The app must already exist in the descriptor's workspace/schema;
-  working copies are deferred. Use `scripts/team.sh app-lock <id> --env dev`
-  for an explicit lock and `app-unlock <id> --env dev` for an owner-filtered
-  release. SQLcl imports bypass native locks, and same-account native API
-  reentry is not a process mutex. Continue human coordination. An ambiguous
-  import retains the old baseline, native lock and ignored recovery evidence;
-  inspect/reconcile before unlocking or retrying. Page locks are created in
-  Builder; no public SQLcl page-lock setter is qualified.
-- **Selected DEV pages:** Use repeatable `publish <id> --file pages/<file>.apx`
-  for existing non-global pages with a schema-2 baseline. Refuse unselected local
-  edits and selected-page drift; preserve unrelated saved live work through a
-  fresh whole-app snapshot, compiler validation and exact post-import verification.
-  Follow [docs/partial-publish.md](docs/partial-publish.md). Ordinary partial
-  imports retain coordination. `--no-team-notice` asserts separate workspace
-  accounts and an agreed guarded workflow; it additionally requires unchanged
-  pre-edit Builder locks owned by `APEX_WORKSPACE_USERNAME` on every selected
-  page, and an explicitly supplied live-matching checksum salt and URL cutoff.
-  Never claim those checks acquire page locks or prove human account exclusivity.
-  Initial creation, full/global changes and promotion still require coordination;
-  ambiguous partial writes or retained locks require recovery communication.
-  Partial mode refuses `--force` and non-DEV targets; it never falls back to full
-  import. Review all synchronized source, including unrelated live changes.
-- **Runtime verification:** Full/partial publish and promotion require scoped
-  automation/workflow/task observations before and after import, independently
-  of source verification. After import, it re-enables exactly the
-  automations that were ACTIVE before import with `APEX_AUTOMATION.ENABLE`,
-  then prints and verifies their read-back state. `--no-restore-automations`
-  opts out while keeping lifecycle verification active. Lifecycle attention or
-  an unavailable post-read retains the old DEV baseline, run-owned lock and
-  recovery evidence. Inspect
-  `sourceVerified`, `lifecycleStatus` and the lifecycle report before recovery.
-  Never resume a workflow or repair a task automatically;
-  `--force` does not bypass this gate. Follow
-  `docs/publish-rules.md` (see [runtime verification](docs/publish-rules.md#runtime-verification-after-import)).
-- **Release bundles (`releases/<slug>/`):** Store each schema/code/ORDS/app release in a focused bundle under `releases/<slug>/` with `release.json`, `01-ddl/`, `02-code/`, `03-ords/`, and `04-verify/`. Optional separate release-owner triples (`MIGRATION_SCHEMA`, `MIGRATION_SQLCL_CONNECTION`, `MIGRATION_EXPECTED_USER` and `STAGING_` / `PROD_` equivalents) must be configured together when used; an absent triple retains the original environment profile. Use `scripts/team.sh release new <slug>` to create a draft bundle and `scripts/team.sh release collect <bundle> --from dev --schema <SCHEMA> --object <TYPE:NAME> --mode <new|replace|patch> [--target-env <env>]` to export stored units into `02-code/`. Run read-only `scripts/team.sh release check <bundle> --env <dev|staging|prod>` before any apply. `release` commands have **zero interactive `[y/N]` prompts** and are 100% agent-runnable; `release run <bundle> --env <dev|staging|prod> --confirm-target <db_unique_name>` requires explicit user authorization for that write and fails closed if live `DB_UNIQUE_NAME` does not match. For DEV, staging or disposable/test targets, an agent supplies `--confirm-target` only when the developer asked in this conversation to run that target write, reading `db_unique_name` from that same target in that run with a read-only query (`SELECT SYS_CONTEXT('USERENV','DB_UNIQUE_NAME') FROM DUAL` through `scripts/team.sh query`) — never guessing or copying from a log or earlier run. For production, an agent passes `--confirm-target` only with the exact name the developer typed for that run. `release run` backs up existing touched objects to `scratch/backups/`, applies `01-ddl/` -> `02-code/` -> `03-ords/` in phase order (1 apply session for single-schema bundles, after a read-only baseline session; consecutive same-schema batches for multi-schema), fails only on *new* invalid objects (ignoring pre-existing unrelated invalids), runs `04-verify/`, deploys optional `apps` via `scripts/deploy.sh <app_id> --env <env> --yes --confirm-target <db_unique_name>`, writes a markdown report to `scratch/release-reports/`, records what it applied in `releases/<slug>/state/<env>.json` (commit it; DEV/staging reruns apply only changed steps, `--full` applies all; a failed DEV/staging run records its finished `01-ddl` files in `state/<env>.partial.json` and `--resume` skips them), marks the bundle `staged` after a successful staging run, and on `--env prod` requires a matching staging record (`--no-staging-proof` only on the developer's word), locks `release.json` (`status: "deployed"`) and creates Git tag `release/<slug>`. `release status <bundle>` shows what each environment holds. When two bundles install the same object, `check` and `run` refuse until the older copy is linked with `supersedes`/`supersededBy` (or removed), a copy that differs from the latest deployed one must name it in `supersedes`, `after` orders bundles, and `release order` lists them (see the supersedes section of docs/release-workflow.md). `release adopt <bundle> --env <dev|staging>` (read-only, applies nothing) records what a bundle that ran before state existed already holds, proving only what it can (`--report` proves DDL, ORDS and apps). Make a staging copy of production inert with `staging-neutralize` before any rehearsal write there; its `--apply` follows the same target-name rule. See [docs/release-workflow.md](docs/release-workflow.md).
-- **Schema comparison:** Use `scripts/team.sh compare-schema --env staging
-  --object CUSTOMERS` or `--from dev --to prod --pattern 'HR_*'` to compare
-  selected live objects. This reports current catalog drift. Keep it narrow: a schema can
-  hold thousands of objects, so never compare a whole schema (no `--pattern '*'`,
-  no unfiltered run). Name the objects a change creates or changes (`--object`,
-  repeated) or use a narrow pattern. For a readiness check, read only the
-  change's own objects with one read-only query (`all_objects`, `all_synonyms`,
-  `dba_source`), and check the synonym and source before calling an object missing.
-- **Daily change record:** A stored package file holds the whole source, so Git
-  cannot always show what changed since the database mirror. For each day with code work, keep
-  `ai_generate/YYYY-MM-DD/` with readable diffs (`git diff` or unified diffs against `database/<SCHEMA>/`) and one `WALKTHROUGH.md` for that day. Commit the folder with the work. See
-  [docs/daily-change-record.md](docs/daily-change-record.md).
-- **Promotion:** Put an explicit deployment descriptor in the application
-  source. Use `scripts/team.sh deploy <app-id> --env staging` or `--env prod` (or list app IDs in `release.json` `apps` so `release run` invokes `deploy.sh --yes --confirm-target <db_unique_name>`).
-  Each direct `deploy` import requires the displayed `[y/N]` confirmation, typed at a terminal, or `-y` / `--confirm-target` under the unattended-run rule above (`TEAM_ACK_FROM_STDIN` is retired and ignored). For DEV, staging or a disposable/test target, `-y` / `--yes` (`deploy`, `staging-neutralize`, `mcp setup`, `automations enable|disable|run-once`) and `--confirm-target` follow the same conversation-authorization and read-only `db_unique_name` rules. Add
-  `--manual` to print a DBA runbook without connecting. A deployment writes
-  to the selected APEX workspace and parsing schema.
+- **File-first:** Edit the exact APEXlang source; committing before publish is
+  optional, since publish imports the files on disk. Before importing to shared DEV,
+  tell the team which numeric app ID is being published and check for in-progress
+  Builder edits (the drift guard cannot see unsaved ones). Run
+  `scripts/team.sh publish <app-id> --env dev`. It refuses to overwrite newer Builder
+  work or a teammate's import (export and reconcile, then retry), stamps
+  `[DEVELOPER_NAME-YYYY-MM-DDrNNN]` onto the version in `application.apx` (commit it;
+  `deploy` ships it unchanged), and advances the DEV baseline only after a re-export
+  proves normalized equality (`--strict-bytes` asks for byte equality). Use `--force`
+  only when the user explicitly directs an override after review. When publish
+  refuses, follow [docs/publish-rules.md](docs/publish-rules.md).
+- **Native DEV locks:** `APEX_WORKSPACE_USERNAME` is your Builder login. DEV
+  publish holds a committed application lock through import and re-export; any
+  preexisting lock, your own included, refuses publish, and `--force` never breaks a
+  lock. `app-lock` / `app-unlock <id> --env dev` lock and release explicitly. SQLcl
+  imports bypass native locks, so keep coordinating; after an ambiguous import,
+  inspect and reconcile before unlocking or retrying. Details:
+  [docs/publish-rules.md](docs/publish-rules.md).
+- **Selected DEV pages:** `publish <id> --file pages/<file>.apx` (repeatable, DEV
+  only, no `--force`, never falls back to a full import) publishes existing
+  non-global pages and refuses unselected local edits and selected-page drift. It
+  still needs team coordination; `--no-team-notice` asserts separate workspace
+  accounts and an agreed guarded workflow, plus unchanged pre-edit Builder locks you
+  own on every selected page and a live-matching checksum salt and URL cutoff, and
+  proves no page lock or account exclusivity. Creation, full or global changes and
+  promotion always need coordination; tell the team about an ambiguous partial write
+  or a retained lock. Review all synchronized source. Follow
+  [docs/partial-publish.md](docs/partial-publish.md).
+- **Runtime verification:** Publish and promotion observe automations, workflows and
+  tasks before and after import and re-enable exactly the automations that were
+  ACTIVE (`--no-restore-automations` opts out of the re-enable only). Attention or an
+  unavailable post-read keeps the old baseline, lock and recovery evidence: inspect
+  `sourceVerified` and `lifecycleStatus` first. Never resume a workflow or repair a
+  task automatically; `--force` does not bypass this gate. See
+  [docs/publish-rules.md](docs/publish-rules.md#runtime-verification-after-import).
+- **Release bundles (`releases/<slug>/`):** One folder per release with
+  `release.json`, `01-ddl/`, `02-code/`, `03-ords/` and `04-verify/`.
+  `scripts/team.sh release new|collect|check|run|status|adopt|order` creates, fills,
+  previews, applies and orders them; the read-only `check` comes before any apply.
+  `release` commands have **zero interactive `[y/N]` prompts** and are 100%
+  agent-runnable. `run` backs up, applies in phase order, verifies and records
+  `state/<env>.json` (commit it); production needs a matching staging record
+  (`--no-staging-proof` only on the developer's word). Two bundles installing one
+  object are refused until linked with `supersedes`/`supersededBy`. Read
+  [docs/release-workflow.md](docs/release-workflow.md) before running one.
+- **Release target confirmation:** `release run <bundle> --env <dev|staging|prod>
+  --confirm-target <db_unique_name>` requires explicit user authorization for that
+  write and fails closed if live `DB_UNIQUE_NAME` does not match. For DEV, staging or
+  disposable/test targets, an agent supplies `--confirm-target` only when the
+  developer asked in this conversation to run that target write, reading
+  `db_unique_name` from that same target in that run with a read-only query
+  (`SELECT SYS_CONTEXT('USERENV','DB_UNIQUE_NAME') FROM DUAL` through
+  `scripts/team.sh query`) — never guessing or copying from a log or earlier run. For
+  production, an agent passes `--confirm-target` only with the exact name the
+  developer typed for that run. Make a staging copy of production inert with
+  `staging-neutralize` before any rehearsal write there; its `--apply` follows the
+  same target-name rule.
+- **Schema comparison:** `scripts/team.sh compare-schema --env staging --object
+  CUSTOMERS` (or `--from dev --to prod --pattern 'HR_*'`) reports live catalog drift.
+  A schema can hold thousands of objects, so never compare a whole schema: name the
+  objects the change touches (`--object`, repeated) or use a narrow pattern. For a
+  readiness check, one read-only query over those objects (`all_objects`,
+  `all_synonyms`, `dba_source`) is enough; check synonym and source before calling an
+  object missing.
+- **Daily change record:** For each day with code work, keep `ai_generate/YYYY-MM-DD/`
+  with readable diffs against `database/<SCHEMA>/` and one `WALKTHROUGH.md`, and
+  commit it with the work. See [docs/daily-change-record.md](docs/daily-change-record.md).
+- **Promotion:** With a deployment descriptor in the application source, use
+  `scripts/team.sh deploy <app-id> --env staging|prod` (or list app IDs in
+  `release.json` `apps`). It writes to the target workspace and parsing schema, and
+  each direct import needs the `[y/N]` confirmation typed at a terminal, or `-y` /
+  `--confirm-target`. For DEV, staging or a test target, `-y` / `--yes`
+  (`deploy`, `staging-neutralize`, `mcp setup`, `automations enable|disable|run-once`)
+  and `--confirm-target` follow the target-confirmation rule above: authorized in this
+  conversation, name read from that target. `--manual` prints a DBA runbook without
+  connecting.
 - **Checks and shared-target reads:** Use `scripts/team.sh release check` for
   bundle preflight. For ad-hoc shared-target reads, use
   `scripts/team.sh query` with a named configured profile and identity guards;
@@ -191,33 +174,17 @@ owner-only commands retain their owner-login checks. See
   command pass. The explicitly approved disposable-fixture route in
   [local qualification](docs/local-qualification.md) remains scoped to its
   named local target and cleanup.
-- **Other commands:** `scripts/team.sh doctor` validates `.env` and performs a
-  read-only SQLcl identity check. `scripts/team.sh query --env <env>
-  --connection <profile> [--schema NAME] [--file PATH | SQL]` runs the bounded,
-  conservative read-only query flow described in [README.md](README.md#read-only-ad-hoc-queries).
-  `scripts/team.sh targets` reports the configured schemas, connections and logins offline.
-  `scripts/team.sh verify-local` validates local
-  configuration, lock, app descriptors and native Oracle skills offline.
-  `scripts/team.sh template-status` reports local template-owned file hashes
-  against `.template-lock.json` without network access; only an explicit
-  `--upstream --ref <ref>` performs a read-only upstream fetch/comparison.
-  `scripts/team.sh automations list|check <app-id> --env <env> --schema <schema>`
-  reads app-scoped automation states through the lifecycle adapter; `check`
-  requires an explicit status and exact static-ID selection. Explicit
-  `enable|disable|run-once` actions require one static ID and target/action
-  confirmation (`--yes` supplies the confirmation, records `acknowledgedBy: --yes`,
-  and on production also needs `--confirm-target`), recheck native application locks and target/status, and read
-  the result back. `run-once` is synchronous and requires a completed success
-  log; an ambiguous action is `unknown` and must not be replayed automatically.
-  These commands never repair workflow/task state or advance a failed publish
-  baseline. Session creation/deletion may run configured app session
-  initialization/cleanup code; the command states this before confirmation.
-  `scripts/team.sh backup-db` refreshes the local table and code mirrors, and the
-  ORDS mirror when the ORDS profile exists. `scripts/team.sh backup-ords`
-  exports ORDS metadata only: it never enables REST, imports, changes ORDS
-  configuration, creates metadata, grants privileges or commits, and it never
-  exports OAuth clients or secrets. Read [docs/ords-export.md](docs/ords-export.md)
-  before changing it.
+- **Other commands:** `doctor` (read-only identity check), `query` (bounded
+  read-only), `targets` and `verify-local` (offline), `template-status` (no network
+  unless `--upstream --ref <ref>`), `backup-db` (table, code and ORDS mirrors) and
+  `backup-ords`, which only exports ORDS metadata: no REST enabling, import,
+  configuration or metadata change, grant, commit, OAuth client or secret
+  ([docs/ords-export.md](docs/ords-export.md)). `automations list|check` read app
+  states. `enable|disable|run-once` need one static ID and confirmation
+  (`--yes` supplies it, records `acknowledgedBy: --yes`, and on production also needs
+  `--confirm-target`); an ambiguous `run-once` is `unknown` and is never replayed.
+  These commands never repair workflow or task state, and creating or deleting a
+  session may run the app's session code. See [README.md](README.md).
 
 ## Optional Tooling
 
@@ -226,26 +193,18 @@ Browser MCPs are optional and selected per checkout with scripts/team.sh mcp set
 [Playwright acceptance testing](docs/playwright-testing.md) is optional for repeatable multi-user checks in DEV. Use the [Playwright skill](.agents/skills/playwright-browser-testing/SKILL.md) and follow project-owned browser rules.
 
 
-`graphify` (a knowledge-graph indexer exposed via ignored `graphify-out/`) is
-optional; every script works without it. Its rules live in
+`graphify` (a knowledge-graph indexer writing the ignored `graphify-out/`) is
+optional; every script works without it, and the rules in
 [`.agents/rules/graphify.md`](.agents/rules/graphify.md) and
-[`.agents/workflows/graphify.md`](.agents/workflows/graphify.md), and every rule
-is gated on `graphify-out/graph.json` existing. Explicit setup uses
-`python3 scripts/graphify_project.py setup` with pinned dependencies in the
-project's ignored `.venv-graphify/` (Python 3.12+). Run
-`python3 scripts/graphify_project.py verify` for read-only package/cache/coverage
-checks, and `python3 scripts/graphify_project.py extract` to rebuild the canonical
-`graphify-out/`. Never patch a global/shared installation or another project.
-For graph updates, use only this offline, project-isolated CLI wrapper; do not
-use the Graphify skill or MCP to update the graph. Routine `.apx` and
-`database/*.sql` updates use local extraction and do not require an LLM API
-key. Semantic indexing of changed `app_context/**/*.md` is optional and separate.
-The corpus is a domain allowlist of `apps/`, `database/`, and `app_context/`.
-Graphify links cross-schema references and mirrored synonyms when their targets
-are present in the database mirror. The graph reflects this repository's
-files, not shared Builder state. When the graph exists, each new conversation
-starts a background incremental `extract` (see the graphify rules for its
-guards); it is skipped when the Graphify environment is not set up.
+[`.agents/workflows/graphify.md`](.agents/workflows/graphify.md) are gated on
+`graphify-out/graph.json` existing. Use only the project-isolated offline wrapper:
+`python3 scripts/graphify_project.py setup` (pinned packages in the ignored
+`.venv-graphify/`, Python 3.12+), `verify` (read-only) and `extract` (rebuild). Never
+patch a global installation or another project, and never update the graph with the
+skill or MCP. The corpus is a domain allowlist of `apps/`,
+`database/` and `app_context/`, and the graph shows this repository's files, not
+shared Builder state. When the graph exists, each new conversation starts a
+background incremental `extract` (guards in the graphify rules).
 
 ## Mandatory weekly Oracle skills refresh
 
@@ -294,17 +253,11 @@ guards); it is skipped when the Graphify environment is not set up.
 
 ## Template update check
 
-At the start of every new conversation, run once in the background:
-`python3 scripts/check_template_update.py`. This read-only check compares the
-lock's `commit` with its recorded `templateRef` (branch or tag), using a portable
-10-second timeout on each Git call. It does not fetch objects into the project.
-
-- Stay silent when the lock/ref is missing or invalid, a commit is pinned,
-  the ref is ambiguous, the network/Git is unavailable, or the commits match.
-- If the command prints an update notice, include it once in the first reply,
-  or the next progress update if the background result arrives later. Do not
-  delay the reply while waiting for it.
-- Never run the upgrade or commit on your own initiative; the developer decides.
+At the start of every new conversation, run `python3 scripts/check_template_update.py`
+once in the background (read-only; it compares the lock's commit with its
+`templateRef`). If it prints an update notice, include it once, in the first reply or
+the next progress update, without delaying a reply for it; otherwise stay silent.
+Never run the upgrade or commit on your own initiative; the developer decides.
 
 ## Project instructions
 

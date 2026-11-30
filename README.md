@@ -525,8 +525,11 @@ A legacy upgrader refuses schema-2 manifests; bootstrap the newer reviewed
 the release boundary. Download it for review before executing it; do not pipe
 remote code into a shell. `--dry-run` leaves both files and lock untouched.
 Files removed after they were recorded in `.template-lock.json` remain deleted
-(`KEEP-DELETED`). Keep that lock when cleaning a clone. New upstream files can
-still be created; review tests and GitHub automation after future upgrades.
+(`KEEP-DELETED`). Keep that lock when cleaning a clone. When every installed file
+under `tests/` or `.github/` has been removed, new template files there are skipped
+too (`SKIP-CLEANED`); while any of them remains, new files are still created, so
+review tests and GitHub automation after an upgrade. An upgrade runs your project's
+current script, so a new rule applies from the upgrade after the one that brings it.
 If the upgrade is interrupted (Ctrl-C or `kill`), it puts back every file it had
 replaced and says `the project was left as it was`; run it again.
 
