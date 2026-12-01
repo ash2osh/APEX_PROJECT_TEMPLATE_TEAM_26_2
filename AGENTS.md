@@ -67,12 +67,11 @@ guidance in `AGENTS.project.md`, not in template-owned `AGENTS.md`/`CLAUDE.md`. 
   credentials in `.env` or tracked files. The table, code and APEX profiles default
   to one DEV connection; keys accept position-aligned comma lists, `--schema <NAME>`
   narrows a command, and `doctor` and `backup-db` default to all schemas. The
-  optional `ORDS_*` profile (all three or none; its session user must equal the REST
-  schema) enables the read-only ORDS export. Setup:
+  optional `ORDS_*` profile (all three or none) enables the read-only ORDS export. Setup:
   [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
 - Use numeric APEX application IDs in commands and descriptors. Store each
   app's APEXlang source and `deployments/{dev,staging,prod}.json` under
-  `apps/<parsing-schema>/<app-id>/`. `apps/templates/deployments/` contains
+  `apps/<parsing-schema>/<app-id>/`. `apps/templates/deployments/` has
   descriptor examples. Each descriptor names the target workspace, numeric
   app ID, and parsing schema explicitly.
 - Keep APEXlang and SQL files in LF line endings. Review generated source and
@@ -130,9 +129,8 @@ owner-only commands retain their owner-login checks. See
   `release.json`, `01-ddl/`, `02-code/`, `03-ords/` and `04-verify/`.
   `scripts/team.sh release new|collect|check|run|status|adopt|order` creates, fills,
   previews, applies and orders them; the read-only `check` comes before any apply.
-  `release` commands have **zero interactive `[y/N]` prompts** and are 100%
-  agent-runnable. `run` backs up, applies in phase order, verifies and records
-  `state/<env>.json` (commit it); production needs a matching staging record
+  `release` commands have **zero interactive `[y/N]` prompts**. `run` backs up,
+  applies in phase order, verifies and records `state/<env>.json` (commit it); production needs a matching staging record
   (`--no-staging-proof` only on the developer's word). Two bundles installing one
   object are refused until linked with `supersedes`/`supersededBy`. Read
   [docs/release-workflow.md](docs/release-workflow.md) before running one.
@@ -150,7 +148,7 @@ owner-only commands retain their owner-login checks. See
   same target-name rule.
 - **Schema comparison:** `scripts/team.sh compare-schema --env staging --object
   CUSTOMERS` (or `--from dev --to prod --pattern 'HR_*'`) reports live catalog drift.
-  A schema can hold thousands of objects, so never compare a whole schema: name the
+  Schemas are large; never compare a whole schema: name the
   objects the change touches (`--object`, repeated) or use a narrow pattern. For a
   readiness check, one read-only query over those objects (`all_objects`,
   `all_synonyms`, `dba_source`) is enough; check synonym and source before calling an
@@ -198,7 +196,7 @@ optional; every script works without it, and the rules in
 [`.agents/rules/graphify.md`](.agents/rules/graphify.md) and
 [`.agents/workflows/graphify.md`](.agents/workflows/graphify.md) are gated on
 `graphify-out/graph.json` existing. Use only the project-isolated offline wrapper:
-`python3 scripts/graphify_project.py setup` (pinned packages in the ignored
+`python3 scripts/graphify_project.py setup` (pinned packages in ignored
 `.venv-graphify/`, Python 3.12+), `verify` (read-only) and `extract` (rebuild). Never
 patch a global installation or another project, and never update the graph with the
 skill or MCP. The corpus is a domain allowlist of `apps/`,
@@ -247,8 +245,6 @@ background incremental `extract` (guards in the graphify rules).
   covers Oracle-maintained installed skills only. Do not put credentials or
   full SQLcl logs in tracked files or status notifications.
 - Use APEXlang skills matching the target release; do not mix 26.1 and 26.2.
-  No standalone automation is required. Inactive projects check at next task
-  startup; projects sharing this user's installations reuse native freshness.
   Notification does not authorize messages to teammates or external channels.
 
 ## Template update check
@@ -288,7 +284,7 @@ Never run the upgrade or commit on your own initiative; the developer decides.
   a concise sanitized issue in the verified upstream by default. A focused PR
   requires current-task authorization for its upstream-only commit and push.
   If provenance, access or safe disclosure is unclear, keep the entry queued
-  with the reason and continue the safe local work. Never disclose credentials,
+  with the reason and continue safe local work. Never disclose credentials,
   project source/data or full logs; never auto-merge, deploy, or upgrade from a
   report.
 
@@ -299,7 +295,7 @@ Never run the upgrade or commit on your own initiative; the developer decides.
 - Before writing PL/SQL for APEX automations, workflow activities, task
   actions, or background execution chains, read
   `.agents/skills/apex-background/SKILL.md`.
-- Read the relevant `.apx`, APEXlang, SQL, release bundle, and deployment descriptor files
+- Read the `.apx`, APEXlang, SQL, release bundle, and deployment descriptor files
   before editing them. Preserve the app's numeric ID and explicit workspace
   mapping. Do not invent a live workspace, schema, connection, or release
   result.
@@ -308,9 +304,13 @@ Never run the upgrade or commit on your own initiative; the developer decides.
   the user requested that operation. Export only when requested because it
   refreshes tracked source from shared Builder state.
 - Coordinate shared DEV app imports with the human team, except the explicitly
-  qualified routine page-only policy above. There are no database
-  pause tables or acknowledgement commands in this workflow. Never claim that
+  qualified routine page-only policy above. Never claim that
   team communication or a live database check happened unless it did.
+- **Existing database objects:** before editing one (its source here, or on a
+  database: alter, replace, compile, drop, grant, change data), stop, name all in
+  one message, e.g. `XX_SAMPLE_PKG@dev, XX_TABLE@dev will be edited. Please
+  notify the team.`, and wait for confirmation. Ask again for any other. List new
+  ones too (`XX_NEW@dev will be created`), without waiting.
 - Do not commit or push silently. Follow explicit instructions for commits;
   do not push unless asked.
 - If SQLcl, the database, or a requested environment is unavailable, report
@@ -334,4 +334,4 @@ Never run the upgrade or commit on your own initiative; the developer decides.
   setting in `.env`, and never change database compatibility to fit the code.
 
 See [README.md](README.md) for setup and command examples, and
-[docs/release-workflow.md](docs/release-workflow.md) for the Lean 6-Step Release Bundle contract.
+[docs/release-workflow.md](docs/release-workflow.md) for the Release Bundle contract.

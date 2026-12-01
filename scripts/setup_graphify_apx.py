@@ -25,6 +25,20 @@ SQL_LINK_IMPORT = "from graphify.extractors.apexlang import extract_sql_linked  
 # Graphify's import of its SQL extractor. Up to 0.9.76 the line imports extract_sql alone; from 0.9.105 it
 # imports another name first. Any one-line form that brings in extract_sql is the anchor.
 SQL_IMPORT_RE = re.compile(r"^from graphify\.extractors\.sql import (?:[^\n#]*,[ \t]*)?extract_sql\b[^\n]*$", re.MULTILINE)
+APEXLANG_IMPORT = "from graphify.extractors.apexlang import extract_apexlang  # noqa: F401"
+APEXLANG_IMPORT_RE = re.compile(r"^from graphify\.extractors\.apexlang import [^\n]*$", re.MULTILINE)
+# Graphify caches a file's result by its content. An .apx or .sql result also depends on the database mirror, so
+# the suffixes join the ones Graphify never serves from its cache. (`graphify update . --force` re-reads them all.)
+CACHE_IMPORT_RE = re.compile(
+    r"^from graphify\.extractors\.models import [^\n]*\b_JS_CACHE_BYPASS_SUFFIXES\b[^\n]*$", re.MULTILINE
+)
+CACHE_BYPASS_LINE = '_JS_CACHE_BYPASS_SUFFIXES = frozenset(_JS_CACHE_BYPASS_SUFFIXES) | {".apx", ".sql"}'
+# Beside the installed extractor: the project copies it may run (see _get_project_delegate there).
+TRUST_FILE_NAME = "apexlang_trusted.json"
+NATIVE_REASON = (
+    "native APEXlang support, left unchanged; links from database/ SQL files to mirrored objects depend on "
+    "that Graphify release"
+)
 
 
 def graphify_console_interpreter() -> str | None:
@@ -150,7 +164,7 @@ def _apx_registered(detect_text: str) -> bool:
 
 
 def _patched_dispatch(text: str) -> str | None:
-    import_line = "from graphify.extractors.apexlang import extract_apexlang  # noqa: F401"
+    import_line = APEXLANG_IMPORT
     if import_line not in text:
         sql_import = SQL_IMPORT_RE.search(text)
         if sql_import is None:
@@ -184,7 +198,41 @@ def _patched_dispatch(text: str) -> str | None:
         text = text.replace('".sql": extract_sql,', '".sql": extract_sql_linked,', 1)
     elif '".sql": extract_sql_linked,' not in text:
         return None
+    cache_import = CACHE_IMPORT_RE.search(text)
+    if cache_import is not None and CACHE_BYPASS_LINE not in text:
+        text = text[: cache_import.end()] + "\n" + CACHE_BYPASS_LINE + text[cache_import.end():]
     return text
+
+
+def _native_support(base: Path) -> bool:
+    """True when this Graphify release ships its own APEXlang extractor, which this script must not replace."""
+    installed = base / "extractors" / "apexlang.py"
+    try:
+        extract = (base / "extract.py").read_text(encoding="utf-8")
+        detect = (base / "detect.py").read_text(encoding="utf-8")
+        extractor = installed.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        return False
+    declaration = CODE_EXTENSIONS_RE.search(detect)
+    if declaration is None or not re.search(r"""['"]\.apx['"]""", declaration.group(0)):
+        return False
+    if '".apx": extract_apexlang,' not in extract or "def extract_sql_linked" in extractor:
+        return False
+    ours = {APEXLANG_IMPORT, SQL_LINK_IMPORT}
+    return "class ApexlangCorpus" in extractor or any(
+        line.strip() not in ours for line in APEXLANG_IMPORT_RE.findall(extract)
+    )
+
+
+def _trusted_extractors(previous: bytes | None) -> bytes:
+    """The trust list with this checkout added, dropping entries whose file is gone."""
+    try:
+        listed = json.loads(previous.decode("utf-8")) if previous is not None else []
+    except (UnicodeError, ValueError):
+        listed = []
+    kept = {item for item in listed if isinstance(item, str) and Path(item).is_file()} if isinstance(listed, list) else set()
+    kept.add(str(CANONICAL_EXTRACTOR.resolve()))
+    return (json.dumps(sorted(kept), indent=2) + "\n").encode("utf-8")
 
 
 def _smoke_test_extractor(extractor_path: Path) -> tuple[bool, str]:
@@ -236,6 +284,8 @@ def _smoke_test_extractor(extractor_path: Path) -> tuple[bool, str]:
 
 
 def verify_installation(base: Path, run_smoke: bool = True) -> tuple[bool, str]:
+    if _native_support(base):
+        return True, NATIVE_REASON
     installed = base / "extractors" / "apexlang.py"
     detect_path = base / "detect.py"
     extract_path = base / "extract.py"
@@ -255,6 +305,14 @@ def verify_installation(base: Path, run_smoke: bool = True) -> tuple[bool, str]:
         return False, "legacy .apx SQL route is still present"
     if SQL_LINK_IMPORT not in extract or '".sql": extract_sql_linked,' not in extract:
         return False, ".sql is not routed through extract_sql_linked"
+    if CACHE_IMPORT_RE.search(extract) is not None and CACHE_BYPASS_LINE not in extract:
+        return False, ".apx and .sql results are still served from Graphify's cache"
+    try:
+        trusted = json.loads(installed.with_name(TRUST_FILE_NAME).read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError):
+        trusted = []
+    if str(CANONICAL_EXTRACTOR.resolve()) not in trusted:
+        return False, "this checkout's extractor is not in the installed trust list"
     if not run_smoke:
         return True, "ok"
     return _smoke_test_extractor(installed)
@@ -394,9 +452,18 @@ def patch_graphify_dir(base: Path, *, repo_root: Path | None = None) -> bool:
         print(f"Warning: Graphify components at '{base}' escape isolation boundary")
         return False
 
+    if _native_support(base):
+        print(f"Graphify at '{base}' has {NATIVE_REASON}")
+        return True
+
+    trust_path = extractor_dir / TRUST_FILE_NAME
+    if trust_path.is_symlink():
+        print(f"Warning: refusing to patch symlinked Graphify component at '{trust_path}'")
+        return False
     detect_bytes = detect_path.read_bytes()
     extract_bytes = extract_path.read_bytes()
     old_installed = installed_path.read_bytes() if installed_path.exists() else None
+    old_trust = trust_path.read_bytes() if trust_path.exists() else None
     try:
         patched_detect, detect_reason = _patched_detector(detect_bytes.decode("utf-8"))
         patched_extract = _patched_dispatch(extract_bytes.decode("utf-8"))
@@ -414,6 +481,7 @@ def patch_graphify_dir(base: Path, *, repo_root: Path | None = None) -> bool:
         _atomic_replace_text(detect_path, patched_detect)
         _atomic_replace_text(extract_path, patched_extract)
         _atomic_replace_from_file(CANONICAL_EXTRACTOR, installed_path)
+        _atomic_replace_bytes(trust_path, _trusted_extractors(old_trust))
         verified, reason = verify_installation(base)
         if not verified:
             raise RuntimeError(reason)
@@ -421,11 +489,12 @@ def patch_graphify_dir(base: Path, *, repo_root: Path | None = None) -> bool:
         try:
             _atomic_replace_bytes(detect_path, detect_bytes)
             _atomic_replace_bytes(extract_path, extract_bytes)
-            if old_installed is None:
-                installed_path.unlink(missing_ok=True)
-            else:
-                _atomic_replace_bytes(installed_path, old_installed)
-        except OSError as rollback_exc:
+            for path, previous in ((installed_path, old_installed), (trust_path, old_trust)):
+                if previous is None:
+                    path.unlink(missing_ok=True)
+                else:
+                    _atomic_replace_bytes(path, previous)
+        except (OSError, ValueError) as rollback_exc:
             print(f"Warning: rollback failed for Graphify at '{base}': {rollback_exc}")
         print(f"Warning: Graphify APEXlang setup failed at '{base}': {exc}")
         return False
