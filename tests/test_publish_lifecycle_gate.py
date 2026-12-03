@@ -182,7 +182,9 @@ class PublishLifecycleGateTests(unittest.TestCase):
             self.assertEqual(len(retained), 1, result.stdout + result.stderr)
             self.assertIn("target import verified", result.stderr)
             self.assertIn("local baseline was NOT recorded", result.stderr)
-            self.assertIn(str(retained[0]), result.stderr)
+            # Git Bash on Windows prints /tmp/... for the same folder, so match its unique name.
+            self.assertIn("diagnostics retained at ", result.stderr)
+            self.assertIn(retained[0].name, result.stderr)
             self.assertTrue(json.loads((retained[0] / "publish-verification.json").read_text(encoding="utf-8"))["sourceVerified"])
 
     def test_bash_baseline_failure_retains_verified_import(self):
