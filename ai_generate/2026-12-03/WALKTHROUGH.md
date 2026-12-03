@@ -36,3 +36,14 @@ Scratch clone of this branch, throwaway users `TPL_LIVE_DEV`/`TPL_LIVE_STG` (dro
 - Prod check on the original order: `Staging proof: matched staging`. After reversing the two DDL steps, `release run --env prod` refused in preflight: `bundle differs from what staging received: execution plan changed`.
 - DEV bundle where step 2 drops a column a view uses and step 3 fails: the partial record held `beforeInvalids: {TPL_LIVE_DEV: []}` and `CON_NAME`. After fixing step 3, `--resume` refused `New invalid objects appeared in TPL_LIVE_DEV: VIEW B_V`; resuming again with all three steps finished (nothing to apply) refused the same way.
 - Not covered live: APEX publish/conversion paths (findings 4-6) and the tooling findings (7-11); those are covered by the fake-SQLcl and fixture tests only.
+
+## Live check of findings 7-11 (Codex CLI gpt-6.2-sol medium, reviewed by Claude)
+
+Scratch clone at 3c7c503, real CLI entry points, no mocks; logs kept locally under `scratch/live-2026-12-03-findings-7-11/` (not committed).
+
+- **7 PASS:** a Git fixture moved two paths from template-owned to placeholder; `upgrade_template.py --dry-run` and the real run both printed `KEEP-PLACEHOLDER` for them and no `DELETE`, and both files kept their bytes.
+- **8 PASS:** a real `kill -TERM` during the slow post-upgrade refresh exited 130 with `template upgrade was installed; optional post-upgrade refresh was interrupted`, with lock and files at the new commit. A SIGTERM before installation printed `the project was left as it was`, and the lock was unchanged.
+- **9 PASS:** with `[mcp_servers.'chrome-devtools']` outside the managed block, setup refused (`already defines chrome-devtools outside the managed block`) instead of duplicating it; inside the block, setup and status succeeded and `tomllib` found one table; invalid TOML made setup and status exit 2 (`has invalid TOML`). The real `codex mcp list` (isolated CODEX_HOME) loaded the rendered config.
+- **10 PASS:** real `graphify extract` on SQL fixtures; after deleting one source without re-extracting, `verify --refresh-corpus` and `verify` both exited 1 naming the deleted file.
+- **11 PASS:** a real `skills setup superpowers` (pinned commits fetched); KeyboardInterrupt injected right after the first real rename of a new skill exited 130, left no pack directory or mutex and selection `none`, and a normal retry installed 15 skills per agent.
+- **Findings 4-6 not run live:** this PC only has APEX 26.1.5 available (the 26.2 doctor refuses it with ORA-20018). A Windows prompt for the 26.2 instance is in `scratch/windows-live-findings-4-6-prompt.md`.
