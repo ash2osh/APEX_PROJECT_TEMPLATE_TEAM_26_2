@@ -85,10 +85,14 @@ def find_graphify_package_dir(env_dir: Path) -> Path | None:
     return None
 
 
+DOMAIN_ROOTS = (("apps", ".apx"), ("database", ".sql"), ("app_context", ".md"))
+DOMAIN_PREFIXES = tuple(name + "/" for name, _ in DOMAIN_ROOTS)
+
+
 def scan_eligible_domain_files(repo_root: Path) -> set[str]:
     """Raw candidate inventory for receipt invalidation, never guessed ignore eligibility."""
     eligible: set[str] = set()
-    for name, suffix in (("apps", ".apx"), ("database", ".sql"), ("app_context", ".md")):
+    for name, suffix in DOMAIN_ROOTS:
         folder = repo_root / name
         if folder.is_dir() and not folder.is_symlink():
             for path in folder.rglob("*"):
@@ -189,6 +193,11 @@ def _receipt_sources(repo_root: Path, graph_bytes: bytes) -> set[str]:
     return set(receipt["selected"])
 
 
+def _ineligible_graph_sources(represented: set[str], eligible: set[str]) -> list[str]:
+    # ASHARIF 2026-12-03: a domain node must still belong to the current corpus.
+    return sorted(source for source in represented - eligible if source.startswith(DOMAIN_PREFIXES))
+
+
 def refresh_corpus_receipt(repo_root: Path) -> None:
     """Run only the local detector and atomically cache verified domain eligibility."""
     output = repo_root / "graphify-out"
@@ -224,6 +233,9 @@ def refresh_corpus_receipt(repo_root: Path) -> None:
                    and isinstance(node.get("source_file"), str)}
     if selected - represented:
         raise ValueError("eligible domain source missing from graph: " + sorted(selected - represented)[0])
+    ineligible = _ineligible_graph_sources(represented, selected)
+    if ineligible:
+        raise ValueError("ineligible domain source in graph: " + ineligible[0])
     selected_inputs = _selected_inputs(repo_root, selected)
     if (before != corpus_inputs(repo_root) or graph_bytes != graph_path.read_bytes()
             or selected_inputs != _selected_inputs(repo_root, selected)):
@@ -486,7 +498,7 @@ def inspect_graphify(repo_root: Path, target_env: Path | None = None) -> dict:
         reasons.append(f"Stale APEXlang AST cache entries detected ({stale_cache_count} file(s)).")
 
     # 7. Domain coverage & graph schema check
-    if any((repo_root / name).is_symlink() for name in ("apps", "database", "app_context")):
+    if any((repo_root / name).is_symlink() for name, _ in DOMAIN_ROOTS):
         reasons.append("Domain root symbolic links are unsupported; coverage unavailable.")
     candidates = scan_eligible_domain_files(repo_root)
     graph_path = repo_root / "graphify-out" / "graph.json"
@@ -500,7 +512,7 @@ def inspect_graphify(repo_root: Path, target_env: Path | None = None) -> dict:
             try:
                 eligible_files = _receipt_sources(repo_root, graph_bytes)
             except (OSError, UnicodeError, ValueError) as exc:
-                eligible_files = set()
+                eligible_files = None
                 reasons.append(f"Domain corpus {exc}; run extract or verify --refresh-corpus.")
             if not isinstance(graph_data, dict) or not isinstance(graph_data.get("nodes"), list):
                 reasons.append("Graph at graphify-out/graph.json has invalid schema: missing nodes list.")
@@ -513,16 +525,20 @@ def inspect_graphify(repo_root: Path, target_env: Path | None = None) -> dict:
                         break
                     src = node["source_file"]
                     if src:
-                        if not any(src.startswith(prefix) for prefix in ("apps/", "database/", "app_context/")):
+                        if not src.startswith(DOMAIN_PREFIXES):
                             reasons.append(f"Graph contains source outside domain allowlist: {src}")
                             break
                         represented_sources.add(src)
                 if not schema_valid:
                     reasons.append("Graph at graphify-out/graph.json has invalid node schema (nodes must have 'id' and 'source_file').")
                 else:
-                    missing_eligible = sorted(eligible_files - represented_sources)
+                    missing_eligible = sorted((eligible_files or set()) - represented_sources)
                     if missing_eligible:
                         reasons.append(f"Eligible domain files missing from graph ({len(missing_eligible)} file(s), e.g. '{missing_eligible[0]}').")
+                    known_files = candidates if eligible_files is None else eligible_files
+                    ineligible = _ineligible_graph_sources(represented_sources, known_files)
+                    if ineligible:
+                        reasons.append(f"Ineligible domain sources in graph ({len(ineligible)} file(s), e.g. '{ineligible[0]}').")
         except (OSError, json.JSONDecodeError, UnicodeError) as exc:
             reasons.append(f"Graph at graphify-out/graph.json is unreadable or malformed JSON: {exc}")
 

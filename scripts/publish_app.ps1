@@ -341,6 +341,7 @@ $importRunning = $false
 $lockRecovery = $null
 $lockHeld = $false
 $importAttempted = $false
+$baselinePending = $false
 # Set while the pre-publication lifecycle capture runs and cleared once it succeeds. A failed capture's message
 # names the SQLcl diagnostics file, so the scratch folder is kept for that file rather than deleted under the message.
 $lifecycleDiagnostics = $false
@@ -634,9 +635,12 @@ if ($appEnvironment -eq "dev" -and -not $force) {
     & $lockPython.Path @($lockPython.Prefix) (Join-Path $PSScriptRoot 'application_lock.py') release @lockArguments
     if ($LASTEXITCODE -ne 0) { throw 'publish error: application unlock result unknown; baseline retained' }
     $lockHeld = $false
-    $importAttempted = $false
+    # ASHARIF 2026-12-03: keep verified import evidence until the local baseline is recorded.
+    $baselinePending = $true
+    $importUnverified = $false
     & $python.Path @($python.Prefix) @allVerifyArgs --record-baseline
     if ($LASTEXITCODE -ne 0) { throw 'publish error: could not record the verified DEV baseline' }
+    $baselinePending = $false
   }
   # Staging and production have no application lock block above; the import is verified here too (B3).
   $importAttempted = $false
@@ -652,7 +656,7 @@ if ($appEnvironment -eq "dev" -and -not $force) {
       & $lockPython.Path @($lockPython.Prefix) (Join-Path $PSScriptRoot 'application_lock.py') release @lockArguments
       if ($LASTEXITCODE -eq 0) { $lockHeld = $false }
     }
-    if ($lockHeld -or $importAttempted) {
+    if ($lockHeld -or ($importAttempted -and -not $baselinePending)) {
       [Console]::Error.WriteLine("WARNING: " + "publish: preserve lock recovery evidence at $lockRecovery/recovery.json; inspect the live application and coordinate recovery before app-unlock.")
     }
   }
@@ -689,7 +693,12 @@ if ($appEnvironment -eq "dev" -and -not $force) {
   # Interrupted or failed between moving application.apx aside and installing
   # its replacement: put the moved-aside file back before scratch is deleted.
   $keepPublishWorkDir = $importAttempted
-  if ($keepPublishWorkDir) { [Console]::Error.WriteLine("WARNING: " + "publish: unverified import diagnostics retained at $publishWorkDir") }
+  if ($baselinePending) {
+    [Console]::Error.WriteLine("publish: target import verified.")
+    [Console]::Error.WriteLine("publish: local baseline was NOT recorded; diagnostics retained at $publishWorkDir")
+  } elseif ($keepPublishWorkDir) {
+    [Console]::Error.WriteLine("WARNING: " + "publish: unverified import diagnostics retained at $publishWorkDir")
+  }
   if ($lifecycleDiagnostics) {
     $keepPublishWorkDir = $true
     [Console]::Error.WriteLine("WARNING: " + "publish: lifecycle diagnostics retained at $publishWorkDir")

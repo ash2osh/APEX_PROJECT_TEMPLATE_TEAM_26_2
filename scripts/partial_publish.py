@@ -216,8 +216,11 @@ def publish_partial(source: Path, app_id: int, files: list[str], workspace: str,
         if tree_hashes(source) != original or baseline_hash(source) != original_marker:
             raise ValueError('local source changed during partial preflight; original retained')
         backend.check()
-        report['importAttempted'] = True
-        backend.import_pages(stage, tuple(stage / selected_relative(path) for path in selected), version, locks)
+        backend.import_attempted = False
+        try:
+            backend.import_pages(stage, tuple(stage / selected_relative(path) for path in selected), version, locks)
+        finally:
+            report['importAttempted'] = backend.import_attempted
         if restore_automations:
             restore_report = backend.restore_automations(lifecycle_before)
             report['automationRestoreStatus'] = restore_report['status']
@@ -363,7 +366,7 @@ class NativePartialBackend(NativeBackend):
         driver = build_partial_driver(actual_selected, actual / 'deployments/dev.json', self.app_id, version)
         command, update = driver.split('set define on\n', 1)
         body = guard + revision_guard + command + guard + revision_guard + 'set define on\n' + update + guard + f'prompt APEX_PARTIAL_IMPORT_VERIFIED:{self.app_id}\nexit success commit\n'
-        _, result = self.execute('page-import', body, sentinel=f'APEX_PARTIAL_IMPORT_VERIFIED:{self.app_id}')
+        _, result = self.execute('page-import', body, sentinel=f'APEX_PARTIAL_IMPORT_VERIFIED:{self.app_id}', writes=True)
         if 'Import successful.' not in [line.strip() for line in result.output.splitlines()]:
             raise ValueError('selected import did not report success; baseline/native lock retained')
 

@@ -1,0 +1,2256 @@
+diff --git a/.core-stamp.json b/.core-stamp.json
+index ab754fd..0c2599c 100644
+--- a/.core-stamp.json
++++ b/.core-stamp.json
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 1,
+-  "coreCommit": "a4da47ba26d0e889186c65b64bfdac8b38698c6a",
++  "coreCommit": "3125907434347b84c026bb4deffa480cd6950304",
+   "files": [
+     {
+       "path": "scripts/backup_db.ps1",
+@@ -24,7 +24,7 @@
+     },
+     {
+       "path": "scripts/browser_mcp.py",
+-      "sha256": "02a87cd4d59a5197f950d60e0a4e810f143f1b76a19958cc75d42384e2529b7b",
++      "sha256": "daab7bae19ab5b1e331152ba38ac59fb46c2631c354bd00882e0d0ff500a00ed",
+       "executable": true
+     },
+     {
+@@ -249,12 +249,12 @@
+     },
+     {
+       "path": "scripts/release_base.py",
+-      "sha256": "55b1998807b3eb5457b114b1f848dbf75eec4a9b363b266d29745fe40cec79a1",
++      "sha256": "7a5b44e6b1d9ebaf34575c029823b45eec9e5fac79837159cacc485c23b501f4",
+       "executable": false
+     },
+     {
+       "path": "scripts/release_commands.py",
+-      "sha256": "3c773f425d89a651e072877f61841e565abb6f53ba8f73b336ea401edfb7167f",
++      "sha256": "e6bf7329d5969e84980ce5d039a713b8cb009feec7b27c76ae8cd4549de04714",
+       "executable": false
+     },
+     {
+@@ -264,7 +264,7 @@
+     },
+     {
+       "path": "scripts/release_gate.py",
+-      "sha256": "456aec272c85423caea6d1b1ce20b1f3e9ac0dc724205161c06ee4f0cb02ef92",
++      "sha256": "b6cd66f093f7e98a4d2e4de8fb933ebbc2a7b65e8445acc11acc588a08f020d6",
+       "executable": false
+     },
+     {
+@@ -279,17 +279,17 @@
+     },
+     {
+       "path": "scripts/release_preflight.py",
+-      "sha256": "90219c64b0bd4260d06fcf46ecac9e376ba91fb8552701ec7de749d2a9d35de1",
++      "sha256": "c4d2dfd9bddad606e00e5054654f903aabd786e9cbdcdc956e17e1c234288710",
+       "executable": false
+     },
+     {
+       "path": "scripts/release_record.py",
+-      "sha256": "390d324992d5b8220c51eb3ae41816ea4ff7a07a333c4d6c85d00484c6cc154d",
++      "sha256": "9aa6708630c7620b619747281cacbca27d0debec1c437e0a273fb849516f1369",
+       "executable": false
+     },
+     {
+       "path": "scripts/release_run.py",
+-      "sha256": "77b281e3672dd5718088c7c4996838069d6b4c959c4996971c01499a52e58a3b",
++      "sha256": "5f5d7b7abe81d6322605a8f339fa368b024b31b52b936aeba142e2693250644e",
+       "executable": false
+     },
+     {
+@@ -304,7 +304,7 @@
+     },
+     {
+       "path": "scripts/release_state.py",
+-      "sha256": "f890d20eff8d5e2d23674d36c5beecd2202012a394c36f23a9035cbf73982d9f",
++      "sha256": "a1f9bf74c66379af64f474d0a14554dd66d4428a4338c874d708c5c9b099477f",
+       "executable": false
+     },
+     {
+@@ -414,7 +414,7 @@
+     },
+     {
+       "path": "scripts/workflow_skills.py",
+-      "sha256": "e6f341c7504bf72539a192773ee290f1417883b93907c63232ff6ffe4b44be25",
++      "sha256": "48285ebfc3e166bc92808f1cdebd47667a0609fe303cb763279ae22615b86bbd",
+       "executable": false
+     },
+     {
+@@ -524,7 +524,7 @@
+     },
+     {
+       "path": "tests/test_browser_mcp.py",
+-      "sha256": "0efb0152120abcd12e303b3da8c07ed43a250faeff4c0f7e7ea7a1589a26168e",
++      "sha256": "b7cdc44633e2a30461dedd84ecbba1f5170de28a6aefbb383b32cac80e14057e",
+       "executable": false
+     },
+     {
+@@ -754,7 +754,7 @@
+     },
+     {
+       "path": "tests/test_release.py",
+-      "sha256": "758151c069180881a4be7c38d26de1e0b7e8ffc2c7c7b5b13dfa7e7e8a9e17da",
++      "sha256": "815e98510baf46d88936e4bb514eda78ebe9fc3b14da3e1fa48f450bd711b343",
+       "executable": false
+     },
+     {
+@@ -769,7 +769,7 @@
+     },
+     {
+       "path": "tests/test_release_state.py",
+-      "sha256": "fd539ef996a511571c43c72a2a18733d851cb74b2084a6073b3747d1634c7aa1",
++      "sha256": "6e6e755bde56a98314a7f0c7c28292e9f6eb58949423e443f079118c0ff4621e",
+       "executable": false
+     },
+     {
+@@ -874,7 +874,7 @@
+     },
+     {
+       "path": "tests/test_workflow_skills.py",
+-      "sha256": "245f5b7a0bcf334195325a93205fff88db5c710eeb5b6837bb5e315ce84a5cdc",
++      "sha256": "9adc273626c077285b493cb5afca323018f204f2b55bd96e68c3f3afbd6536e7",
+       "executable": false
+     },
+     {
+diff --git a/docs/release-workflow.md b/docs/release-workflow.md
+index 77bab6a..7bd08e4 100644
+--- a/docs/release-workflow.md
++++ b/docs/release-workflow.md
+@@ -142,8 +142,8 @@ Each successful `release run` writes `releases/<slug>/state/<env>.json` for the
+ - **Fingerprints:** `sha256` of each bundle file with line endings normalised to LF, keyed by its path (a renamed file is a new step). Apps: sha256 over the sorted paths and bytes of `apps/*/<app_id>/`. `04-verify/` is never recorded and always runs.
+ - **Delta (DEV, staging):** a step runs only when its fingerprint differs from the one recorded for that environment. `--full` runs every step (use it after restoring staging from production). On staging an app is imported only when its source changed. Production always runs every step and imports every app.
+ - **Drift:** after each run the live source of every applied code object is recorded as `liveSha256`. When a later run would skip that object but its live source changed (someone edited it on that target), it is applied again and listed under `drifted`. A `patch` step re-applied on staging accepts live source equal to `baseSha256` or to its recorded `liveSha256`; production keeps the strict `baseSha256` guard.
+-- **Database names:** each record names the `DB_UNIQUE_NAME` it was written on, per schema. A DEV or staging run against a different live database is refused, for example `releases/<slug>/state/dev.json was recorded on database FREE (schema APP_CODE); this target is FREEX.` Rerun with `--full` (it replaces the record) or move the state file aside. `--full` bypasses this check and production never applies it. A record written without a name keeps working. `release status` shows the database of each environment's record.
+-- **Production gate:** `release run --env prod` refuses unless the bundle is `staged` and every file and app fingerprint equals `state/staging.json`, naming what differs. `--no-staging-proof` overrides this (for projects without staging); the report and `release.json` record it.
++- **Database names:** each record names the `DB_UNIQUE_NAME` and `CON_NAME` it was written on, per schema (PDBs of one CDB share `DB_UNIQUE_NAME`). A DEV or staging run against a different live database or PDB is refused, for example `releases/<slug>/state/dev.json was recorded on database FREE (CON_NAME=DEVPDB) (schema APP_CODE); this target is FREE (CON_NAME=STGPDB).` Rerun with `--full` (it replaces the record) or move the state file aside. `--full` bypasses this check and production never applies it. A record written before `CON_NAME` was recorded is matched on `DB_UNIQUE_NAME` alone, with a `NOTE`, and the next successful run adds `CON_NAME`; a record written without any name keeps working the same way. A step whose file is unchanged but whose schema or section changed in `release.json` is refused until `--full`. `release status` shows the database of each environment's record.
++- **Production gate:** `release run --env prod` refuses unless the bundle is `staged`, every file and app fingerprint equals `state/staging.json`, and the execution plan (each step's file, schema and section, in run order) equals the `executionPlan` staging recorded, naming what differs. Reordering steps in `release.json` after staging therefore needs a new staging run. Staging records the plan only when the run applied every step, or the plan equals the one it already recorded, so a delta run cannot certify an order it skipped; a staging record from before this rule has no plan, and production asks for `release run --env staging --full` first. `--no-staging-proof` overrides this (for projects without staging); the report and `release.json` record it.
+ - **Failed runs and `--resume`:** see the next section.
+ - **`release status <bundle>`:** offline table, one row per step and app, columns DEV / STAGING / PROD (`ok` current version applied, `old` an older version, `-` never). `--live --env <env>` adds a read-only drift check; `--format json` for agents.
+ 
+@@ -187,13 +187,13 @@ A `02-code` file replaces the whole object, so two bundles that install the same
+ 
+ A run can fail halfway: `01-ddl/001-create.sql` creates a table, `01-ddl/002-add-note.sql` fails. Running the bundle again would hit `ORA-00955` on file 1, because the table already exists.
+ 
+-- **What a failed DEV or staging run records.** The runner prints `RELEASE_STEP_END:<file>` after each file and commits after each `01-ddl` file, so it knows which `01-ddl` files finished and are saved. It writes them to `releases/<slug>/state/<env>.partial.json`: each file's fingerprint, the time, the commit and the Oracle error lines (no local paths). `state/<env>.json` is not touched, so it still describes successful runs only.
++- **What a failed DEV or staging run records.** The runner prints `RELEASE_STEP_END:<file>` after each file and commits after each `01-ddl` file, so it knows which `01-ddl` files finished and are saved. It writes them to `releases/<slug>/state/<env>.partial.json`: each file's fingerprint, the time, the commit, the Oracle error lines (no local paths), the target `DB_UNIQUE_NAME` and `CON_NAME`, and the invalid-object baseline read before the first write (`beforeInvalids`). `state/<env>.json` is not touched, so it still describes successful runs only.
+ - **Resume restarts the failed file.** The file the run stopped in runs again from its first statement, so a statement that already ran in it runs again (a `CREATE` before the failing `ALTER` hits `ORA-00955`). Keep one change per `01-ddl` file, or make that file rerunnable. `check` and `run` name the first unfinished `01-ddl` file in the plan, with a note that it runs again in full.
+-- **Resume.** Fix the failing file, then `release run <slug> --env <env> --confirm-target <db_unique_name> --resume`. It skips the `01-ddl` files that finished, as long as their text is unchanged; an edited file runs again. `02-code` and `03-ords` files always run again (they replace objects, and a finished code file may still be invalid). `release check --resume` shows the same plan first.
++- **Resume.** Fix the failing file, then `release run <slug> --env <env> --confirm-target <db_unique_name> --resume`. It skips the `01-ddl` files that finished, as long as their text is unchanged; an edited file runs again. `02-code` and `03-ords` files always run again (they replace objects, and a finished code file may still be invalid). The new-invalid-object check compares against the partial record's `beforeInvalids`, not a fresh read, and runs for every schema the bundle touches even when no SQL is left to apply, so an object the failed run left invalid still fails the resumed run. `release check --resume` shows the same plan first.
+ - **Without `--resume`** every step runs again, as before; `check` and `run` print a `NOTE` naming the partial record.
+ - **After a successful run** the partial record is removed and its steps are written to `state/<env>.json`. Commit the removal if the partial record was committed (commit it when a teammate may finish the run).
+ - **Old records.** The plan shows the age of the partial record. A record older than 7 days gets a `WARNING`: confirm the target still holds the finished files before using `--resume`.
+-- **Refused:** `--resume` with no partial record, `--resume --full`, `--resume --env prod`, and `--resume` when the partial record names another database (see Per-environment state). Production always runs the whole bundle; a failed production run prints which files finished in its output and report.
++- **Refused:** `--resume` with no partial record, `--resume --full`, `--resume --env prod`, `--resume` when the partial record names another database or PDB, or has no `CON_NAME` or `beforeInvalids` (a record from before these were added: rerun with `--full`) (see Per-environment state). Production always runs the whole bundle; a failed production run prints which files finished in its output and report.
+ - **Interrupted runs.** Ctrl-C, SIGTERM or SIGHUP during a DEV or staging run records the finished `01-ddl` files too, including those of the interrupted SQLcl session, writes the report and exits 130. `kill -9` or a power cut records nothing: check the target before running again. A file whose own output holds a database or client error is not recorded as finished.
+ 
+ ### Run output
+diff --git a/docs/superpowers/reviews/2026-12-03-full-project-review.md b/docs/superpowers/reviews/2026-12-03-full-project-review.md
+new file mode 100644
+index 0000000..1f78a07
+--- /dev/null
++++ b/docs/superpowers/reviews/2026-12-03-full-project-review.md
+@@ -0,0 +1,38 @@
++# APEX 26.2 full project review
++
++Reviewed 2026-12-03 at `main` commit `c51a649cebda32aeb95f283bc610d517af4f6cb4`. Prioritize the release checks, then the APEXlang import and publish recovery paths.
++
++## Release and APEX findings
++
++1. **High · Production accepts a step order that staging never ran.**
++   - With fake SQLcl, staging ran `001 → 002`. After changing only the manifest order, production ran `002 → 001` and reported `matched staging`. Include the ordered execution plan in the staging fingerprint. [Fingerprint construction](../../../scripts/release_gate.py#L43) · [Staging comparison](../../../scripts/release_state.py#L170)
++2. **High · Resume can mark a release staged while the invalid object persists.**
++   - In a mocked DDL-only release, `--resume` skipped the finished SQL and the invalid-object check, then recorded zero new invalids. Persist the original invalid-object baseline and recheck affected schemas even when no SQL remains. [Apply selection](../../../scripts/release_run.py#L497) · [Partial record](../../../scripts/release_run.py#L645)
++3. **High · Release state can carry completed steps across PDBs.**
++   - Changing the mocked `CON_NAME` while keeping `DB_UNIQUE_NAME` caused staging preflight to skip both DDL files. Bind successful and partial records to the database, PDB, and schema. [Target comparison](../../../scripts/release_preflight.py#L243) · [Partial identity](../../../scripts/release_state.py#L348)
++4. **High · File-mode APEXlang upgrade omits required import arguments.**
++   - The generated driver passes eight arguments and the SQL script requires sixteen, including the pre-import identity. The failure path can retain the DEV lock. Reuse the full-publish identity arguments and test the generated driver directly. [Upgrade driver](../../../scripts/upgrade_apexlang.py#L147) · [SQL contract](../../../scripts/publish_app.sql#L1)
++5. **Medium · Selected-page publish retains a lock after a read-only failure.**
++   - An injected failure during the final page-lock read retained the application lock with zero writer dispatches. Mark the import attempt at writer dispatch. [Selected-page import](../../../scripts/partial_publish.py#L349)
++6. **Medium · Full publish discards evidence if the baseline write fails.**
++   - An injected baseline replacement failure discarded verification evidence after successful mock imports in Bash and PowerShell. Retain the evidence until the baseline is recorded and report local and target outcomes separately. [Bash](../../../scripts/publish_app.sh#L674) · [PowerShell](../../../scripts/publish_app.ps1#L631)
++
++## Template and tooling findings
++
++7. **Medium · Upgrade can delete a file as ownership passes downstream.**
++   - A temporary Git fixture produced both `DELETE` and `KEEP-PLACEHOLDER` for the same path and exited successfully with the file gone. Resolve ownership transfers before planning deletions. [Upgrade planner](../../../scripts/upgrade_template.py#L572)
++8. **Medium · An interrupted upgrade can falsely report rollback.**
++   - A real Linux `SIGTERM` during an optional refresh left the new files and lock installed while the command reported that the project was unchanged. Report whether installation completed before interruption. [Upgrade handler](../../../scripts/upgrade_template.py#L905)
++9. **Medium · Browser MCP setup can invalidate valid Codex TOML.**
++   - A valid single-quoted browser table became a duplicate. Setup and status exited successfully while the TOML parser rejected the result. Parse the rendered config before writing. [Table detection](../../../scripts/browser_mcp.py#L57) · [Config write](../../../scripts/browser_mcp.py#L302)
++10. **Medium · Graphify can certify deleted source as current.**
++    - A fixture with a node for a removed source passed corpus refresh and offline verification. Check for unexpected source paths as well as missing ones. [Corpus validation](../../../scripts/graphify_project.py#L218)
++11. **Low · Interrupted workflow-pack setup can leave an unmanaged skill.**
++    - An interrupt injected after a real directory rename left selection at `none` and blocked retry. Record the intended move before renaming and reconcile both paths during rollback. [Workflow-pack installer](../../../scripts/workflow_skills.py#L314)
++
++## Verification and improvement suggestions
++
++- **Local.** The Linux suite ran 2,555 tests with 39 skips and zero failures or errors. The separate pinned Graphify run passed 190 tests. Pre-push checks passed with ShellCheck unavailable locally. All 178 stamped files matched the shared core.
++- **Hosted.** The latest scheduled run passed all 10 jobs. The previous failed run had a cancelled macOS job. Make the dedicated Graphify integration job a required branch check. [Latest run](https://github.com/ash2osh/APEX_PROJECT_TEMPLATE_TEAM_26_2/actions/runs/47005949022) · [Previous run](https://github.com/ash2osh/APEX_PROJECT_TEMPLATE_TEAM_26_2/actions/runs/46728504940)
++- **Cross-release.** Parity against 26.1 found 2 unreviewed differences, 30 changed classifications, 2 stale entries, and zero entries classified as missed ports. Refresh classifications before selecting fixes to port. [Parity guide](../template-parity.md)
++- **Live limits.** No targets were configured. Oracle, APEX Builder, ORDS, and browser behavior remain unverified. After the release fixes, rehearse failure and resume, plan reordering, and PDB changes on an authorized disposable target. [Qualification checklist](../../local-qualification.md#lean-release-bundle-disposable-target-qualification-checklist)
+diff --git a/scripts/browser_mcp.py b/scripts/browser_mcp.py
+index d2c2a7f..fff988f 100755
+--- a/scripts/browser_mcp.py
++++ b/scripts/browser_mcp.py
+@@ -14,6 +14,9 @@ from collections.abc import Sequence
+ from pathlib import Path
+ from typing import Any
+ 
++if sys.version_info >= (3, 11):
++    import tomllib
++
+ CHOICES = ("chrome", "firefox", "both", "none")
+ BEGIN_MARKER = "# BEGIN team-template browser MCP settings"
+ END_MARKER = "# END team-template browser MCP settings"
+@@ -55,7 +58,7 @@ for browser in BROWSERS.values():
+ MANAGED_TOML_NAMES = {browser["server_name"] for browser in BROWSERS.values()}
+ MANAGED_TOML_NAMES.add("chrome-devtools-mcp")
+ TOML_TABLE_RE = re.compile(
+-    r'^\s*\[\s*mcp_servers\.(?:"([^"]+)"|([A-Za-z0-9_-]+))\s*\]\s*(?:#.*)?$'
++    r"""^\s*\[\s*(?:mcp_servers|"mcp_servers"|'mcp_servers')\s*\.\s*(?:"([^"]+)"|'([^']+)'|([A-Za-z0-9_-]+))\s*\]\s*(?:#.*)?$"""
+ )
+ 
+ 
+@@ -139,7 +142,16 @@ def toml_managed_table(line: str) -> str | None:
+     match = TOML_TABLE_RE.match(line)
+     if not match:
+         return None
+-    return match.group(1) or match.group(2)
++    return next(name for name in match.groups() if name is not None)
++
++
++def validate_codex_config(path: Path, content: str) -> None:
++    # ASHARIF 2026-12-03: TOML parsing also catches duplicates expressed through dotted keys.
++    if sys.version_info >= (3, 11):
++        try:
++            tomllib.loads(content)
++        except tomllib.TOMLDecodeError as exc:
++            raise SetupError(f"{path} has invalid TOML: {exc}") from exc
+ 
+ 
+ def render_codex_config(path: Path, choice: str) -> bytes | None:
+@@ -199,6 +211,7 @@ def render_codex_config(path: Path, choice: str) -> bytes | None:
+     rendered = prefix + "".join(block) + suffix
+     if not rendered:
+         return None
++    validate_codex_config(path, rendered)
+     return rendered.encode("utf-8")
+ 
+ 
+@@ -341,6 +354,12 @@ def setup(repo_root: Path, choice: str | None, *, yes: bool = False) -> int:
+ 
+ 
+ def status(repo_root: Path) -> int:
++    codex_path = repo_root / ".codex" / "config.toml"
++    if codex_path.exists():
++        try:
++            validate_codex_config(codex_path, codex_path.read_text(encoding="utf-8"))
++        except (OSError, UnicodeError) as exc:
++            raise SetupError(f"cannot read {codex_path}: {exc}") from exc
+     path = repo_root / STATE_FILE
+     if not path.exists():
+         print("Browser MCP is not configured for this checkout. Run: scripts/team.sh mcp setup")
+diff --git a/scripts/graphify_project.py b/scripts/graphify_project.py
+index 646c6fa..2965093 100644
+--- a/scripts/graphify_project.py
++++ b/scripts/graphify_project.py
+@@ -85,10 +85,14 @@ def find_graphify_package_dir(env_dir: Path) -> Path | None:
+     return None
+ 
+ 
++DOMAIN_ROOTS = (("apps", ".apx"), ("database", ".sql"), ("app_context", ".md"))
++DOMAIN_PREFIXES = tuple(name + "/" for name, _ in DOMAIN_ROOTS)
++
++
+ def scan_eligible_domain_files(repo_root: Path) -> set[str]:
+     """Raw candidate inventory for receipt invalidation, never guessed ignore eligibility."""
+     eligible: set[str] = set()
+-    for name, suffix in (("apps", ".apx"), ("database", ".sql"), ("app_context", ".md")):
++    for name, suffix in DOMAIN_ROOTS:
+         folder = repo_root / name
+         if folder.is_dir() and not folder.is_symlink():
+             for path in folder.rglob("*"):
+@@ -189,6 +193,11 @@ def _receipt_sources(repo_root: Path, graph_bytes: bytes) -> set[str]:
+     return set(receipt["selected"])
+ 
+ 
++def _ineligible_graph_sources(represented: set[str], eligible: set[str]) -> list[str]:
++    # ASHARIF 2026-12-03: a domain node must still belong to the current corpus.
++    return sorted(source for source in represented - eligible if source.startswith(DOMAIN_PREFIXES))
++
++
+ def refresh_corpus_receipt(repo_root: Path) -> None:
+     """Run only the local detector and atomically cache verified domain eligibility."""
+     output = repo_root / "graphify-out"
+@@ -224,6 +233,9 @@ def refresh_corpus_receipt(repo_root: Path) -> None:
+                    and isinstance(node.get("source_file"), str)}
+     if selected - represented:
+         raise ValueError("eligible domain source missing from graph: " + sorted(selected - represented)[0])
++    ineligible = _ineligible_graph_sources(represented, selected)
++    if ineligible:
++        raise ValueError("ineligible domain source in graph: " + ineligible[0])
+     selected_inputs = _selected_inputs(repo_root, selected)
+     if (before != corpus_inputs(repo_root) or graph_bytes != graph_path.read_bytes()
+             or selected_inputs != _selected_inputs(repo_root, selected)):
+@@ -486,7 +498,7 @@ def inspect_graphify(repo_root: Path, target_env: Path | None = None) -> dict:
+         reasons.append(f"Stale APEXlang AST cache entries detected ({stale_cache_count} file(s)).")
+ 
+     # 7. Domain coverage & graph schema check
+-    if any((repo_root / name).is_symlink() for name in ("apps", "database", "app_context")):
++    if any((repo_root / name).is_symlink() for name, _ in DOMAIN_ROOTS):
+         reasons.append("Domain root symbolic links are unsupported; coverage unavailable.")
+     candidates = scan_eligible_domain_files(repo_root)
+     graph_path = repo_root / "graphify-out" / "graph.json"
+@@ -500,7 +512,7 @@ def inspect_graphify(repo_root: Path, target_env: Path | None = None) -> dict:
+             try:
+                 eligible_files = _receipt_sources(repo_root, graph_bytes)
+             except (OSError, UnicodeError, ValueError) as exc:
+-                eligible_files = set()
++                eligible_files = None
+                 reasons.append(f"Domain corpus {exc}; run extract or verify --refresh-corpus.")
+             if not isinstance(graph_data, dict) or not isinstance(graph_data.get("nodes"), list):
+                 reasons.append("Graph at graphify-out/graph.json has invalid schema: missing nodes list.")
+@@ -513,16 +525,20 @@ def inspect_graphify(repo_root: Path, target_env: Path | None = None) -> dict:
+                         break
+                     src = node["source_file"]
+                     if src:
+-                        if not any(src.startswith(prefix) for prefix in ("apps/", "database/", "app_context/")):
++                        if not src.startswith(DOMAIN_PREFIXES):
+                             reasons.append(f"Graph contains source outside domain allowlist: {src}")
+                             break
+                         represented_sources.add(src)
+                 if not schema_valid:
+                     reasons.append("Graph at graphify-out/graph.json has invalid node schema (nodes must have 'id' and 'source_file').")
+                 else:
+-                    missing_eligible = sorted(eligible_files - represented_sources)
++                    missing_eligible = sorted((eligible_files or set()) - represented_sources)
+                     if missing_eligible:
+                         reasons.append(f"Eligible domain files missing from graph ({len(missing_eligible)} file(s), e.g. '{missing_eligible[0]}').")
++                    known_files = candidates if eligible_files is None else eligible_files
++                    ineligible = _ineligible_graph_sources(represented_sources, known_files)
++                    if ineligible:
++                        reasons.append(f"Ineligible domain sources in graph ({len(ineligible)} file(s), e.g. '{ineligible[0]}').")
+         except (OSError, json.JSONDecodeError, UnicodeError) as exc:
+             reasons.append(f"Graph at graphify-out/graph.json is unreadable or malformed JSON: {exc}")
+ 
+diff --git a/scripts/partial_publish.py b/scripts/partial_publish.py
+index 022d33b..5dfaea9 100644
+--- a/scripts/partial_publish.py
++++ b/scripts/partial_publish.py
+@@ -216,8 +216,11 @@ def publish_partial(source: Path, app_id: int, files: list[str], workspace: str,
+         if tree_hashes(source) != original or baseline_hash(source) != original_marker:
+             raise ValueError('local source changed during partial preflight; original retained')
+         backend.check()
+-        report['importAttempted'] = True
+-        backend.import_pages(stage, tuple(stage / selected_relative(path) for path in selected), version, locks)
++        backend.import_attempted = False
++        try:
++            backend.import_pages(stage, tuple(stage / selected_relative(path) for path in selected), version, locks)
++        finally:
++            report['importAttempted'] = backend.import_attempted
+         if restore_automations:
+             restore_report = backend.restore_automations(lifecycle_before)
+             report['automationRestoreStatus'] = restore_report['status']
+@@ -363,7 +366,7 @@ class NativePartialBackend(NativeBackend):
+         driver = build_partial_driver(actual_selected, actual / 'deployments/dev.json', self.app_id, version)
+         command, update = driver.split('set define on\n', 1)
+         body = guard + revision_guard + command + guard + revision_guard + 'set define on\n' + update + guard + f'prompt APEX_PARTIAL_IMPORT_VERIFIED:{self.app_id}\nexit success commit\n'
+-        _, result = self.execute('page-import', body, sentinel=f'APEX_PARTIAL_IMPORT_VERIFIED:{self.app_id}')
++        _, result = self.execute('page-import', body, sentinel=f'APEX_PARTIAL_IMPORT_VERIFIED:{self.app_id}', writes=True)
+         if 'Import successful.' not in [line.strip() for line in result.output.splitlines()]:
+             raise ValueError('selected import did not report success; baseline/native lock retained')
+ 
+diff --git a/scripts/publish_app.ps1 b/scripts/publish_app.ps1
+index f2e04db..5a695f0 100644
+--- a/scripts/publish_app.ps1
++++ b/scripts/publish_app.ps1
+@@ -341,6 +341,7 @@ $importRunning = $false
+ $lockRecovery = $null
+ $lockHeld = $false
+ $importAttempted = $false
++$baselinePending = $false
+ # Set while the pre-publication lifecycle capture runs and cleared once it succeeds. A failed capture's message
+ # names the SQLcl diagnostics file, so the scratch folder is kept for that file rather than deleted under the message.
+ $lifecycleDiagnostics = $false
+@@ -634,9 +635,12 @@ if ($appEnvironment -eq "dev" -and -not $force) {
+     & $lockPython.Path @($lockPython.Prefix) (Join-Path $PSScriptRoot 'application_lock.py') release @lockArguments
+     if ($LASTEXITCODE -ne 0) { throw 'publish error: application unlock result unknown; baseline retained' }
+     $lockHeld = $false
+-    $importAttempted = $false
++    # ASHARIF 2026-12-03: keep verified import evidence until the local baseline is recorded.
++    $baselinePending = $true
++    $importUnverified = $false
+     & $python.Path @($python.Prefix) @allVerifyArgs --record-baseline
+     if ($LASTEXITCODE -ne 0) { throw 'publish error: could not record the verified DEV baseline' }
++    $baselinePending = $false
+   }
+   # Staging and production have no application lock block above; the import is verified here too (B3).
+   $importAttempted = $false
+@@ -652,7 +656,7 @@ if ($appEnvironment -eq "dev" -and -not $force) {
+       & $lockPython.Path @($lockPython.Prefix) (Join-Path $PSScriptRoot 'application_lock.py') release @lockArguments
+       if ($LASTEXITCODE -eq 0) { $lockHeld = $false }
+     }
+-    if ($lockHeld -or $importAttempted) {
++    if ($lockHeld -or ($importAttempted -and -not $baselinePending)) {
+       [Console]::Error.WriteLine("WARNING: " + "publish: preserve lock recovery evidence at $lockRecovery/recovery.json; inspect the live application and coordinate recovery before app-unlock.")
+     }
+   }
+@@ -689,7 +693,12 @@ if ($appEnvironment -eq "dev" -and -not $force) {
+   # Interrupted or failed between moving application.apx aside and installing
+   # its replacement: put the moved-aside file back before scratch is deleted.
+   $keepPublishWorkDir = $importAttempted
+-  if ($keepPublishWorkDir) { [Console]::Error.WriteLine("WARNING: " + "publish: unverified import diagnostics retained at $publishWorkDir") }
++  if ($baselinePending) {
++    [Console]::Error.WriteLine("publish: target import verified.")
++    [Console]::Error.WriteLine("publish: local baseline was NOT recorded; diagnostics retained at $publishWorkDir")
++  } elseif ($keepPublishWorkDir) {
++    [Console]::Error.WriteLine("WARNING: " + "publish: unverified import diagnostics retained at $publishWorkDir")
++  }
+   if ($lifecycleDiagnostics) {
+     $keepPublishWorkDir = $true
+     [Console]::Error.WriteLine("WARNING: " + "publish: lifecycle diagnostics retained at $publishWorkDir")
+diff --git a/scripts/publish_app.sh b/scripts/publish_app.sh
+index 52f79e9..de6f2c4 100755
+--- a/scripts/publish_app.sh
++++ b/scripts/publish_app.sh
+@@ -329,6 +329,7 @@ import_running=false
+ lock_recovery=""
+ lock_held=false
+ import_attempted=false
++baseline_pending=false
+ # Set when the pre-publication lifecycle observation fails. Its message names the SQLcl diagnostics file,
+ # so the scratch folder is kept for that file rather than deleted under the message.
+ lifecycle_diagnostics=false
+@@ -363,7 +364,7 @@ cleanup() {
+         lock_held=false
+       fi
+     fi
+-    if [ "$lock_held" = true ] || [ "$import_attempted" = true ] && [ -f "$lock_recovery/recovery.json" ]; then
++    if [ "$baseline_pending" = false ] && { [ "$lock_held" = true ] || [ "$import_attempted" = true ]; } && [ -f "$lock_recovery/recovery.json" ]; then
+       printf 'publish: preserve lock recovery evidence at %s; inspect the live application and coordinate recovery before app-unlock.\n' "$lock_recovery/recovery.json" >&2
+     fi
+   fi
+@@ -413,7 +414,10 @@ cleanup() {
+       fi
+     fi
+   done
+-  if [ "$import_attempted" = true ]; then
++  if [ "$baseline_pending" = true ]; then
++    printf 'publish: target import verified.\n' >&2
++    printf 'publish: local baseline was NOT recorded; diagnostics retained at %s\n' "$staging_dir" >&2
++  elif [ "$import_attempted" = true ]; then
+     printf 'publish: unverified import diagnostics retained at %s\n' "$staging_dir" >&2
+   elif [ "$lifecycle_diagnostics" = true ]; then
+     printf 'publish: lifecycle diagnostics retained at %s\n' "$staging_dir" >&2
+@@ -675,8 +679,11 @@ if [ "$app_environment" = dev ]; then
+   python3 "$REPO_ROOT/scripts/application_lock.py" check "${lock_args[@]}"
+   python3 "$REPO_ROOT/scripts/application_lock.py" release "${lock_args[@]}"
+   lock_held=false
+-  import_attempted=false
++  # ASHARIF 2026-12-03: keep verified import evidence until the local baseline is recorded.
++  baseline_pending=true
++  import_unverified=false
+   python3 "$REPO_ROOT/scripts/verify_publish_state.py" "${verify_args[@]}" "${stability_args[@]}" --record-baseline
++  baseline_pending=false
+ fi
+ # Staging and production have no application lock block above; the import is verified here too (B3).
+ import_attempted=false
+diff --git a/scripts/release_base.py b/scripts/release_base.py
+index eea7eaf..de115b1 100644
+--- a/scripts/release_base.py
++++ b/scripts/release_base.py
+@@ -128,6 +128,9 @@ class PreflightResult:
+     skipped: list[str] = field(default_factory=list)
+     drifted: list[str] = field(default_factory=list)
+     current_shas: dict[str, str] = field(default_factory=dict)
++    bundle_steps: list[BundleStep] = field(default_factory=list)
++    execution_plan: list[dict[str, str]] = field(default_factory=list)
++    resume_baseline: dict[str, set[tuple[str, str]]] = field(default_factory=dict)
+     app_shas: dict[int, str] = field(default_factory=dict)
+     apps_to_deploy: list[int] = field(default_factory=list)
+     env_state: dict[str, Any] | None = None
+diff --git a/scripts/release_commands.py b/scripts/release_commands.py
+index 184e121..48525e3 100644
+--- a/scripts/release_commands.py
++++ b/scripts/release_commands.py
+@@ -25,7 +25,7 @@ from .release_source import compute_source_sha256
+ from .release_manifest import _load_and_validate_manifest, _load_env, _resolve_schema_target
+ from .release_session import _default_code_filename, _fetch_schema_objects, _format_collected_sql, _source_text_for_hash
+ from .release_gate import (
+-    _bundle_fingerprints, _latest_deployed_copy, _load_env_state, _other_bundle_copies, _status_label,
++    _bundle_execution_plan, _bundle_fingerprints, _latest_deployed_copy, _load_env_state, _other_bundle_copies, _status_label,
+     _superseded_json,
+ )
+ 
+@@ -60,10 +60,14 @@ def cmd_list(repo_root: Path, fmt: str) -> int:
+             }
+             # ASHARIF 2026-11-25: effective status from the files and state/staging.json
+             try:
+-                _m, list_steps, _s, list_apps, _f = _load_and_validate_manifest(child, child.name)
++                _m, list_steps, list_schemas, list_apps, _f = _load_and_validate_manifest(child, child.name)
+                 current, app_shas = _bundle_fingerprints(repo_root, list_steps, list_apps)
+                 staging_state = _load_env_state(child, child.name, "staging")
+-                effective, mismatches = effective_status(data, current, app_shas, staging_state)
++                effective, mismatches = effective_status(
++                    data, current, app_shas, staging_state,
++                    superseded=[step.rel_file for step in list_steps if step.superseded_by is not None],
++                    execution_plan=_bundle_execution_plan(list_steps, list_schemas),
++                )
+                 entry["effectiveStatus"] = effective
+                 entry["notOnStaging"] = mismatches
+                 entry["label"] = _status_label(effective, mismatches, len(current) + len(app_shas), staging_state is not None)
+@@ -120,12 +124,15 @@ def cmd_status(
+     bundle_dir = _safe_bundle_dir(repo_root, slug)
+     if not bundle_dir.is_dir():
+         raise ReleaseError(f"release bundle not found: releases/{slug}")
+-    manifest, steps, _schemas, apps, _forbidden = _load_and_validate_manifest(bundle_dir, slug)
++    manifest, steps, schemas, apps, _forbidden = _load_and_validate_manifest(bundle_dir, slug)
+     current, app_shas = _bundle_fingerprints(repo_root, steps, apps)
+     states = {name: _load_env_state(bundle_dir, slug, name) for name in ENVIRONMENTS}
+     superseded_steps = [s for s in steps if s.superseded_by is not None]
+     superseded_files = [s.rel_file for s in superseded_steps]
+-    effective, _mismatches = effective_status(manifest, current, app_shas, states["staging"], superseded=superseded_files)
++    effective, _mismatches = effective_status(
++        manifest, current, app_shas, states["staging"], superseded=superseded_files,
++        execution_plan=_bundle_execution_plan(steps, schemas),
++    )
+ 
+     def mark(recorded: Any, sha: str, key: str) -> str:
+         if not isinstance(recorded, dict):
+diff --git a/scripts/release_gate.py b/scripts/release_gate.py
+index 373dfe2..3be4c57 100644
+--- a/scripts/release_gate.py
++++ b/scripts/release_gate.py
+@@ -40,6 +40,14 @@ def _load_env_partial(bundle_dir: Path, slug: str, env: str) -> dict[str, Any] |
+         raise ReleaseError(str(exc)) from exc
+ 
+ 
++def _bundle_execution_plan(steps: Sequence[BundleStep], schemas: Sequence[str]) -> list[dict[str, str]]:
++    # ASHARIF 2026-12-03: apply preserves section order; verify runs grouped by schema.
++    active = [step for step in steps if step.superseded_by is None]
++    ordered = [step for step in active if step.section != "verify"]
++    ordered.extend(step for schema in schemas for step in active if step.section == "verify" and step.schema == schema)
++    return [{"file": step.rel_file, "schema": step.schema, "section": step.section} for step in ordered]
++
++
+ def _bundle_fingerprints(
+     repo_root: Path,
+     steps: Sequence[BundleStep],
+diff --git a/scripts/release_preflight.py b/scripts/release_preflight.py
+index 87df0c1..e4de97b 100644
+--- a/scripts/release_preflight.py
++++ b/scripts/release_preflight.py
+@@ -18,8 +18,9 @@ from typing import Any
+ 
+ from .db_targets import Target
+ from .release_state import (
+-    PARTIAL_STALE_DAYS, database_conflicts, effective_status, record_age_days, recorded_databases, resumable_steps,
+-    select_steps,
++    PARTIAL_STALE_DAYS, StateError, database_conflicts, effective_status, legacy_identity_schemas,
++    partial_invalid_baseline,
++    record_age_days, recorded_execution_plan, resumable_steps, select_steps, state_identities,
+ )
+ from .sqlcl_session import bash_command
+ from .release_base import (
+@@ -36,7 +37,7 @@ from .release_git import (
+     _resolve_and_materialize_prod_apps,
+ )
+ from .release_gate import (
+-    _GateRefused, _bundle_fingerprints, _bundle_gate, _collect_step_items, _load_env_partial, _load_env_state,
++    _GateRefused, _bundle_execution_plan, _bundle_fingerprints, _bundle_gate, _collect_step_items, _load_env_partial, _load_env_state,
+     _superseded_json, _superseded_line,
+ )
+ 
+@@ -126,10 +127,12 @@ def _preflight_bundle(
+     current_shas, app_shas = _bundle_fingerprints(
+         repo_root, all_steps, apps, step_texts=pinned_step_texts, app_dirs=materialized_app_dirs
+     )
++    execution_plan = _bundle_execution_plan(all_steps, schemas)
+     to_apply, skipped = select_steps(current_shas, env_state, full=full or env == "prod")
+     # ASHARIF 2026-11-25: --resume skips the 01-ddl steps a failed run finished, while their text is unchanged.
+     partial = _load_env_partial(bundle_dir, slug, env)
+     resumed: list[str] = []
++    resume_baseline: dict[str, set[tuple[str, str]]] = {}
+     resume_changed: list[str] = []
+     if resume:
+         if env == "prod":
+@@ -144,6 +147,15 @@ def _preflight_bundle(
+         finished, resume_changed = resumable_steps(partial, current_shas, ddl_files)
+         resumed = [rel for rel in finished if rel in to_apply]
+         to_apply = [rel for rel in to_apply if rel not in set(resumed)]
++    # ASHARIF 2026-12-03: an unchanged file routed to a different schema cannot be reused.
++    routes = {step["file"]: step for step in execution_plan}
++    for record, reused in ((env_state, skipped), (partial, resumed)):
++        previous_plan = recorded_execution_plan(record)
++        if previous_plan is not None:
++            moved = [step["file"] for step in previous_plan if step["file"] in reused and routes[step["file"]] != step]
++            if moved:
++                raise ReleaseError("schema or section changed for completed steps: " + ", ".join(moved)
++                                   + "; rerun with --full or move the record aside")
+     recorded_steps = (env_state or {}).get("steps") or {}
+     drift_candidates = {
+         s.rel_file: s
+@@ -240,25 +252,35 @@ def _preflight_bundle(
+                         f"expected {step.base_sha256[:12]}..., live {live_sha[:12]}... (diff: {diff_path.relative_to(repo_root).as_posix()})"
+                     )
+ 
+-    # ASHARIF 2026-11-26: a state or partial record written on another database is refused, unless --full
+-    # (which replaces the state record). Never applied to prod: its gate compares files, not databases.
+-    if env != "prod" and not full:
+-        live_dbs = {schema: ident.get("db_unique_name", "") for schema, ident in identities.items()}
+-        recorded_state_dbs = recorded_databases(((env_state or {}).get("lastRun") or {}).get("identities"))
+-        for schema, recorded, now in database_conflicts(recorded_state_dbs, live_dbs):
++    # ASHARIF 2026-11-26: a state or partial record written on another database (or PDB) is refused, unless
++    # --full (which replaces the state record). Never applied to prod: its gate compares files, not databases.
++    live_targets = state_identities(identities)
++    if env != "prod" and env_state is not None and not full:
++        recorded_targets = (env_state.get("lastRun") or {}).get("identities")
++        legacy = legacy_identity_schemas(recorded_targets, live_targets)
++        if legacy:
++            gate.notes.append(
++                f"releases/{slug}/state/{env}.json has no CON_NAME for {', '.join(legacy)} (older record); "
++                "matched on DB_UNIQUE_NAME only. This run records the container."
++            )
++        for schema, recorded, now in database_conflicts(recorded_targets, live_targets, legacy_ok=True):
+             raise ReleaseError(
+                 f"releases/{slug}/state/{env}.json was recorded on database {recorded} (schema {schema}); "
+                 f"this target is {now}. Rerun with --full to apply every step (the record is then replaced), "
+                 "or move the state file aside."
+             )
+-    if env != "prod" and resume and partial is not None:
+-        live_dbs = {schema: ident.get("db_unique_name", "") for schema, ident in identities.items()}
+-        for schema, recorded, now in database_conflicts(recorded_databases(partial.get("identities")), live_dbs):
++    if resume and partial is not None:
++        for schema, recorded, now in database_conflicts(partial.get("identities"), live_targets):
+             raise ReleaseError(
+                 f"--resume: releases/{slug}/state/{env}.partial.json was recorded on database {recorded} "
+-                f"(schema {schema}); this target is {now}. Run without --resume (every step runs again), "
+-                "or move the partial record aside."
++                f"(schema {schema}); this target is {now}. Rerun with --full or move the partial record aside."
+             )
++        try:
++            resume_baseline = partial_invalid_baseline(partial, dict.fromkeys(
++                step.schema for step in all_steps
++            ))
++        except StateError as exc:
++            raise ReleaseError(str(exc)) from exc
+ 
+     run_set = set(to_apply) | set(drifted)
+     steps = [s for s in all_steps if s.section == "verify" or s.rel_file in run_set]
+@@ -282,7 +304,10 @@ def _preflight_bundle(
+         apps_to_deploy = list(apps)
+     staging_proof = "not-applicable"
+     if env == "prod":
+-        effective, mismatches = effective_status(manifest, current_shas, app_shas, staging_state, superseded=superseded_files)
++        effective, mismatches = effective_status(
++            manifest, current_shas, app_shas, staging_state,
++            superseded=superseded_files, execution_plan=execution_plan,
++        )
+         if effective == "staged":
+             staging_proof = "matched staging"
+         else:
+@@ -296,7 +321,9 @@ def _preflight_bundle(
+                 else:
+                     failures.append(
+                         "bundle differs from what staging received: " + ", ".join(mismatches)
+-                        + "; rerun staging, or pass --no-staging-proof"
++                        + "; " + ("re-run staging with --full" if any("execution plan" in item for item in mismatches)
++                                   else "rerun staging")
++                        + ", or pass --no-staging-proof"
+                     )
+ 
+     ords_steps = [s for s in steps if s.section == "ords"]
+@@ -427,6 +454,9 @@ def _preflight_bundle(
+         skipped=skipped_files,
+         drifted=drifted,
+         current_shas=current_shas,
++        bundle_steps=all_steps,
++        execution_plan=execution_plan,
++        resume_baseline=resume_baseline,
+         app_shas=app_shas,
+         apps_to_deploy=apps_to_deploy,
+         env_state=env_state,
+diff --git a/scripts/release_record.py b/scripts/release_record.py
+index 6ce15e0..f8f7b7f 100644
+--- a/scripts/release_record.py
++++ b/scripts/release_record.py
+@@ -17,7 +17,9 @@ from pathlib import Path
+ from typing import Any
+ 
+ from .db_targets import Target
+-from .release_state import merge_state, staging_mismatches, write_state
++from .release_state import (
++    database_conflicts, merge_state, recorded_execution_plan, staging_mismatches, state_identities, write_state,
++)
+ from .sqlcl_session import SqlclError, SqlclTimeout, bash_command
+ from .release_base import (
+     BundleStep, PreflightResult, ReleaseError, _read_json_object, _safe_bundle_dir, _utc_now, _write_json_lf,
+@@ -208,8 +210,24 @@ def _record_run_state(
+     }
+     if env == "prod" and pre.staging_proof != "matched staging":
+         run_info["stagingProof"] = pre.staging_proof
++    previous = pre.env_state
++    if previous is not None and database_conflicts(
++        (previous.get("lastRun") or {}).get("identities"), state_identities(identities), legacy_ok=True,
++    ):
++        previous = None
++    superseded = [step.rel_file for step in pre.superseded]
++    plan = pre.execution_plan
++    ddl_order = [step["file"] for step in plan if step["section"] == "ddl"]
++    resumed_in_order = not pre.resumed or (
++        recorded_execution_plan(pre.partial, superseded) == plan and pre.resumed == ddl_order[:len(pre.resumed)]
++    )
++    # ASHARIF 2026-12-03: a delta may retain proof, but cannot certify an order it skipped.
++    completed = set(pre.to_apply) | set(pre.resumed)
++    completed_plan = (completed == pre.current_shas.keys() and resumed_in_order) or (
++        recorded_execution_plan(previous, superseded) == plan
++    )
+     new_state = merge_state(
+-        pre.env_state,
++        previous,
+         slug=slug,
+         env=env,
+         current=pre.current_shas,
+@@ -219,7 +237,8 @@ def _record_run_state(
+         run=run_info,
+         at=at,
+         commit=release_commit,
+-        superseded=[s.rel_file for s in pre.superseded],
++        superseded=superseded,
++        execution_plan=plan if completed_plan else None,
+     )
+     write_state(bundle_dir, env, new_state)
+     if env == "staging" and not staging_mismatches(pre.current_shas, pre.app_shas, new_state):
+diff --git a/scripts/release_run.py b/scripts/release_run.py
+index 4522ab8..c63fe7d 100644
+--- a/scripts/release_run.py
++++ b/scripts/release_run.py
+@@ -15,7 +15,7 @@ from itertools import groupby
+ from pathlib import Path
+ from typing import Any
+ 
+-from .release_state import build_partial, clear_partial, write_partial
++from .release_state import build_partial, clear_partial, recorded_execution_plan, write_partial
+ from .release_base import (
+     BundleStep, INTERRUPTED_MESSAGE, PreflightResult, ReleaseError, ReleaseUsageError, _acquire_release_lock,
+     _parse_bundle_slug, _read_json_object, _safe_bundle_dir, _unique_run_id, _utc_now, _write_json_lf,
+@@ -160,7 +160,7 @@ def _phase_preflight(ctx: RunContext) -> None:
+         ctx.dev_skipped_apps = list(ctx.pre.apps)
+     if ctx.env == "prod" and ctx.no_staging_proof and ctx.staging_proof != "matched staging":
+         ctx.staging_proof = "skipped (--no-staging-proof)"
+-    ctx.before_invalids = {schema: set() for schema in ctx.schemas}
++    ctx.before_invalids = dict(ctx.pre.resume_baseline)
+     ctx.after_invalids = {schema: set() for schema in ctx.schemas}
+     ctx.new_invalids = {schema: [] for schema in ctx.schemas}
+     if ctx.failures:
+@@ -335,10 +335,10 @@ def _check_post_apply(ctx: RunContext, schema: str, post_payload: Mapping[str, A
+         )
+ 
+ 
+-def _apply_one_schema(ctx: RunContext, schema: str) -> None:
+-    """One schema: a read-only baseline session, then one apply session."""
+-    schema_apply_steps = [s for s in ctx.steps if s.schema == schema and s.section in {"ddl", "code", "ords"}]
+-    schema_code_steps = [s for s in schema_apply_steps if s.section == "code"]
++def _capture_before_invalids(ctx: RunContext, schema: str) -> None:
++    # ASHARIF 2026-12-03: resume compares against the observation made before the first write.
++    if schema in ctx.before_invalids:
++        return
+     # Read the invalid-object baseline in its own read-only session before any DDL runs (see _render_apply_driver).
+     before_sql = _render_before_invalids_driver(
+         ctx.targets[schema],
+@@ -364,6 +364,13 @@ def _apply_one_schema(ctx: RunContext, schema: str) -> None:
+         confirm_target=ctx.confirm_target,
+     )
+     ctx.before_invalids[schema] = _invalid_set(before_payload.get("invalids") or [])
++
++
++def _apply_one_schema(ctx: RunContext, schema: str) -> None:
++    """One schema: a read-only baseline session, then one apply session."""
++    schema_apply_steps = [s for s in ctx.steps if s.schema == schema and s.section in {"ddl", "code", "ords"}]
++    schema_code_steps = [s for s in schema_apply_steps if s.section == "code"]
++    _capture_before_invalids(ctx, schema)
+     driver_sql = _render_apply_driver(
+         ctx.targets[schema],
+         schema_apply_steps,
+@@ -399,33 +406,9 @@ def _apply_one_schema(ctx: RunContext, schema: str) -> None:
+ 
+ 
+ def _apply_schema_batches(ctx: RunContext, apply_schemas: list[str]) -> None:
+-    """Several schemas: baselines first, then consecutive same-schema batches by phase."""
+-    # 4a. Capture before invalid-object baselines for all touched schemas before any DDL runs.
++    """Capture baselines, apply consecutive same-schema batches, then check each touched schema."""
+     for schema in apply_schemas:
+-        driver_sql = _render_before_invalids_driver(
+-            ctx.targets[schema],
+-            confirm_target=ctx.confirm_target,
+-            preflight_con_name=ctx.identities[schema].get("con_name"),
+-        )
+-        output = _run_driver(
+-            ctx.runner,
+-            ctx.targets[schema],
+-            ctx.tmp_path / f"before-invalids-{schema}",
+-            "release-before-invalids.sql",
+-            driver_sql,
+-            phase="preconditions",
+-            environ=ctx.values,
+-        )
+-        before_payload = _extract_framed_json(output, "BEFORE_INVALID")
+-        before_identity = _verify_live_identity(before_payload.get("identity") or {}, ctx.targets[schema])
+-        _assert_matching_session_identity(
+-            before_identity,
+-            ctx.identities[schema],
+-            schema=schema,
+-            phase="preconditions",
+-            confirm_target=ctx.confirm_target,
+-        )
+-        ctx.before_invalids[schema] = _invalid_set(before_payload.get("invalids") or [])
++        _capture_before_invalids(ctx, schema)
+ 
+     # 4b. Execute strictly by phase (ddl -> code -> ords), grouping consecutive same-schema steps.
+     batch_num = 0
+@@ -471,8 +454,9 @@ def _apply_schema_batches(ctx: RunContext, apply_schemas: list[str]) -> None:
+                     )
+ 
+     # 4c. After all apply phases finish, check ALL_ERRORS and invalid-object delta per schema.
++    check_steps = [s for s in ctx.pre.bundle_steps if s.superseded_by is None] if ctx.resume else ctx.steps
+     for schema in apply_schemas:
+-        schema_code_steps = [s for s in ctx.steps if s.schema == schema and s.section == "code"]
++        schema_code_steps = [s for s in check_steps if s.schema == schema and s.section == "code"]
+         driver_sql = _render_post_apply_driver(
+             ctx.targets[schema],
+             schema_code_steps,
+@@ -501,14 +485,12 @@ def _phase_apply(ctx: RunContext) -> None:
+     ctx.apply_started = True
+     t2 = time.monotonic()
+     try:
+-        apply_schemas = [
+-            schema for schema in ctx.schemas
+-            if any(s.schema == schema and s.section in {"ddl", "code", "ords"} for s in ctx.steps)
+-        ]
+-        if len(apply_schemas) == 1:
+-            _apply_one_schema(ctx, apply_schemas[0])
+-        elif len(apply_schemas) > 1:
+-            _apply_schema_batches(ctx, apply_schemas)
++        touched = {step.schema for step in ctx.pre.bundle_steps}
++        check_schemas = [schema for schema in ctx.schemas if schema in touched]
++        if len(check_schemas) == 1 and not ctx.resume and any(s.section != "verify" for s in ctx.steps):
++            _apply_one_schema(ctx, check_schemas[0])
++        elif check_schemas:
++            _apply_schema_batches(ctx, check_schemas)
+         ctx.completed_phases.append("apply")
+     finally:
+         ctx.timings["apply"] = round(time.monotonic() - t2, 3)
+@@ -648,16 +630,24 @@ def _write_partial_record(ctx: RunContext, error: str) -> None:
+     if ctx.apply_started and ctx.pre is not None and ctx.env in ("dev", "staging"):
+         ddl_files = {s.rel_file for s in ctx.pre.steps if s.section == "ddl"}
+         finished_ddl = [rel for rel in ctx.pre.current_shas if rel in ctx.finished_steps and rel in ddl_files]
++        plan = ctx.pre.execution_plan
++        if ctx.resumed_files and (
++            recorded_execution_plan(ctx.pre.partial) != plan
++            or ctx.resumed_files != ctx.pre.ddl_files[:len(ctx.resumed_files)]
++        ):
++            plan = None
+         partial = build_partial(
+             slug=ctx.slug,
+             env=ctx.env,
+             current=ctx.pre.current_shas,
+             finished=[*ctx.resumed_files, *finished_ddl],
+-            previous=ctx.pre.partial,
++            previous=None,  # Only steps selected by this run's validated resume can carry forward.
+             at=_utc_now(),
+             commit=ctx.release_commit,
+             error=_short_error(error),
+             identities=ctx.identities,
++            before_invalids=ctx.before_invalids,
++            execution_plan=plan,
+         )
+         if partial["steps"]:
+             try:
+diff --git a/scripts/release_state.py b/scripts/release_state.py
+index 4e5e22e..c99e8b3 100644
+--- a/scripts/release_state.py
++++ b/scripts/release_state.py
+@@ -74,8 +74,7 @@ def app_source_sha256(repo_root: Path, app_id: int, app_dir: Path | None = None)
+     return digest.hexdigest()
+ 
+ 
+-# ASHARIF 2026-11-26: state and partial records name the database they were written on, per schema.
+-# A record with no name (older files) is never refused.
++# Status displays database names. Reuse of completed work also checks the container.
+ def recorded_databases(identities: Mapping[str, Any] | None) -> dict[str, str]:
+     """{schema: DB_UNIQUE_NAME} from a record's identities map; entries without a name are left out."""
+     out: dict[str, str] = {}
+@@ -86,13 +85,55 @@ def recorded_databases(identities: Mapping[str, Any] | None) -> dict[str, str]:
+     return out
+ 
+ 
+-def database_conflicts(recorded: Mapping[str, str], live: Mapping[str, str]) -> list[tuple[str, str, str]]:
+-    """(schema, recorded, live) for every schema whose recorded database differs from the live one."""
++def state_identities(identities: Mapping[str, Mapping[str, Any]]) -> dict[str, dict[str, str]]:
++    return {
++        schema: {"dbUniqueName": ident.get("db_unique_name", ""), "conName": ident.get("con_name", "")}
++        for schema, ident in identities.items()
++    }
++
++
++def legacy_identity_schemas(recorded: Mapping[str, Any] | None, live: Mapping[str, Any]) -> list[str]:
++    """Schemas whose recorded identity has no CON_NAME (written before 2026-12-03)."""
++    old = recorded if isinstance(recorded, Mapping) else {}
++    out = []
++    for schema in live:
++        entry = old.get(schema)
++        container = entry.get("conName") if isinstance(entry, Mapping) else None
++        if not (isinstance(container, str) and container.strip()):
++            out.append(schema)
++    return out
++
++
++def database_conflicts(
++    recorded: Mapping[str, Any] | None, live: Mapping[str, Any], *, legacy_ok: bool = False,
++) -> list[tuple[str, str, str]]:
++    """(schema, recorded, live) when either database or container is missing or differs.
++
++    legacy_ok (state records only): a recorded entry without CON_NAME is compared on DB_UNIQUE_NAME alone,
++    and one with no name at all is accepted, as before 2026-12-03. The next successful run rewrites it.
++    """
++    def identity(entry: Any) -> tuple[str, str]:
++        if not isinstance(entry, Mapping):
++            return "", ""
++        name, container = entry.get("dbUniqueName"), entry.get("conName")
++        return name.strip() if isinstance(name, str) else "", container.strip() if isinstance(container, str) else ""
++
++    def label(name: str, container: str) -> str:
++        return f"{name or 'missing DB_UNIQUE_NAME'} ({'CON_NAME=' + container if container else 'missing CON_NAME'})"
++
++    # ASHARIF 2026-12-03: DB_UNIQUE_NAME is shared by PDBs; legacy incomplete records fail closed.
++    old = recorded if isinstance(recorded, Mapping) else {}
+     out: list[tuple[str, str, str]] = []
+-    for schema, name in recorded.items():
+-        now = live.get(schema, "")
+-        if now and name.casefold() != now.casefold():
+-            out.append((schema, name, now))
++    for schema, entry in live.items():
++        previous = identity(old.get(schema))
++        current = identity(entry)
++        if legacy_ok and not previous[1]:
++            # ASHARIF 2026-12-03: heal older state records on the next run instead of forcing --full.
++            if previous[0] and current[0] and previous[0].casefold() != current[0].casefold():
++                out.append((schema, label(*previous), label(*current)))
++            continue
++        if not all((*previous, *current)) or tuple(v.casefold() for v in previous) != tuple(v.casefold() for v in current):
++            out.append((schema, label(*previous), label(*current)))
+     return out
+ 
+ 
+@@ -166,6 +207,19 @@ def select_steps(
+     return to_apply, skipped
+ 
+ 
++def recorded_execution_plan(
++    state: Mapping[str, Any] | None, superseded: Iterable[str] = (),
++) -> list[dict[str, str]] | None:
++    plan = (state or {}).get("executionPlan")
++    if not isinstance(plan, list) or any(
++        not isinstance(step, dict) or not all(isinstance(step.get(key), str) for key in ("file", "schema", "section"))
++        for step in plan
++    ):
++        return None
++    skip = set(superseded)
++    return [step for step in plan if step["file"] not in skip]
++
++
+ # ASHARIF 2026-11-30: a superseded step is never applied, so it is neither a mismatch nor a drift candidate.
+ def staging_mismatches(
+     current: Mapping[str, str],
+@@ -173,8 +227,9 @@ def staging_mismatches(
+     staging_state: Mapping[str, Any] | None,
+     *,
+     superseded: Iterable[str] = (),
++    execution_plan: list[dict[str, str]] | None = None,
+ ) -> list[str]:
+-    """Bundle files and apps whose current fingerprint differs from what staging received."""
++    """Bundle files, app fingerprints or execution plan that differ from what staging received."""
+     skip = set(superseded)
+     out = [rel for rel, sha in current.items() if rel not in skip and _recorded_sha(staging_state, rel) != sha]
+     apps = (staging_state or {}).get("apps") or {}
+@@ -182,6 +237,10 @@ def staging_mismatches(
+         entry = apps.get(str(app_id))
+         if not isinstance(entry, dict) or entry.get("sourceSha256") != sha:
+             out.append(f"app {app_id}")
++    if execution_plan is not None:
++        recorded = recorded_execution_plan(staging_state, skip)
++        if recorded != execution_plan:
++            out.append("missing execution plan" if recorded is None else "execution plan changed")
+     return out
+ 
+ 
+@@ -192,12 +251,16 @@ def effective_status(
+     staging_state: Mapping[str, Any] | None,
+     *,
+     superseded: Iterable[str] = (),
++    execution_plan: list[dict[str, str]] | None = None,
+ ) -> tuple[str, list[str]]:
+     """Status as the files show it: draft, staged, stale (staged but changed since) or deployed."""
+     status = manifest.get("status")
+     if status == "deployed":
+         return "deployed", []
+-    mismatches = staging_mismatches(current, app_shas, staging_state, superseded=superseded)
++    mismatches = staging_mismatches(
++        current, app_shas, staging_state, superseded=superseded,
++        execution_plan=execution_plan if status == "staged" else None,
++    )
+     if status == "staged":
+         return ("stale", mismatches) if mismatches else ("staged", [])
+     return "draft", mismatches
+@@ -216,6 +279,7 @@ def merge_state(
+     at: str,
+     commit: str,
+     superseded: Iterable[str] = (),
++    execution_plan: list[dict[str, str]] | None = None,
+ ) -> dict[str, Any]:
+     """New state after a successful run: applied files updated, skipped ones kept, removed ones dropped.
+ 
+@@ -244,6 +308,7 @@ def merge_state(
+         "slug": slug,
+         "env": env,
+         "lastRun": dict(run),
++        **({"executionPlan": execution_plan} if execution_plan is not None else {}),
+         "steps": steps,
+         "apps": apps,
+     }
+@@ -328,16 +393,19 @@ def build_partial(
+     commit: str,
+     error: str,
+     identities: Mapping[str, Mapping[str, Any]] | None = None,
++    before_invalids: Mapping[str, set[tuple[str, str]]] | None = None,
++    execution_plan: list[dict[str, str]] | None = None,
+ ) -> dict[str, Any]:
+     """Partial record after a failed run: earlier finished steps that still match, plus this run's finished steps.
+ 
+-    Earlier steps are carried over only when the earlier record names the same databases: a step finished
+-    on another database must not be skipped by --resume here.
++    Earlier steps are carried over only when the earlier record names the same database and PDB per schema.
+     """
+-    live = recorded_databases({schema: {"dbUniqueName": ident.get("db_unique_name", "")} for schema, ident in (identities or {}).items()})
+-    old = (previous or {}).get("steps") or {}
+-    if database_conflicts(recorded_databases((previous or {}).get("identities")), live):
+-        old = {}
++    live = state_identities(identities or {})
++    previous_targets = (previous or {}).get("identities")
++    old = {}
++    if live and isinstance(previous_targets, Mapping) and live.keys() == previous_targets.keys():
++        if not database_conflicts(previous_targets, live):
++            old = (previous or {}).get("steps") or {}
+     steps: dict[str, Any] = {}
+     for rel_file, entry in old.items():
+         if isinstance(entry, dict) and current.get(rel_file) == entry.get("sha256"):
+@@ -353,11 +421,30 @@ def build_partial(
+         "at": at,
+         "commit": commit,
+         "error": error[:500],
+-        "identities": {schema: {"dbUniqueName": name} for schema, name in live.items()},
++        "identities": live,
++        "beforeInvalids": {schema: sorted(objects) for schema, objects in (before_invalids or {}).items()},
++        **({"executionPlan": execution_plan} if execution_plan is not None else {}),
+         "steps": steps,
+     }
+ 
+ 
++def partial_invalid_baseline(partial: Mapping[str, Any], schemas: Iterable[str]) -> dict[str, set[tuple[str, str]]]:
++    raw = partial.get("beforeInvalids")
++    result = {}
++    for schema in schemas:
++        rows = raw.get(schema) if isinstance(raw, dict) else None
++        if not isinstance(rows, list) or any(
++            not isinstance(row, list) or len(row) != 2 or not all(isinstance(item, str) and item for item in row)
++            for row in rows
++        ):
++            raise StateError(
++                f"--resume: original invalid-object baseline missing or invalid for {schema}; "
++                "rerun with --full or move the partial record aside"
++            )
++        result[schema] = {(obj_type, name) for obj_type, name in rows}
++    return result
++
++
+ def write_partial(bundle_dir: Path, env: str, partial: Mapping[str, Any]) -> Path:
+     path = partial_path(bundle_dir, env)
+     path.parent.mkdir(parents=True, exist_ok=True)
+diff --git a/scripts/upgrade_apexlang.py b/scripts/upgrade_apexlang.py
+index 5a337cd..f36b160 100644
+--- a/scripts/upgrade_apexlang.py
++++ b/scripts/upgrade_apexlang.py
+@@ -95,13 +95,16 @@ end;
+ /
+ '''
+ 
+-    def execute(self, name, body, *, sentinel=None, export_schema=None):
++    def execute(self, name, body, *, sentinel=None, export_schema=None, writes=False):
+         directory = self.base / "runs" / name
+         directory.mkdir(parents=True, mode=0o700)
+         if export_schema is not None:
+             (directory / "apps" / export_schema).mkdir(parents=True)
+         driver = directory / "driver.sql"
+         driver.write_text(self.context() + body, encoding="utf-8")
++        # ASHARIF 2026-12-03: preserve the lock only once the writer can reach the target.
++        if writes:
++            self.import_attempted = True
+         result = run_sqlcl(self.target, driver, directory)
+         if re.search(r"(?im)^\s*(?:Unknown Command|Error starting at line|Error report -|(?:ORA|PLS|SP2|TNS|SQL)-\d+:)", result.output):
+             raise ValueError(f"conversion SQLcl phase failed; inspect private diagnostics: {directory}")
+@@ -151,8 +154,18 @@ end;
+         assertion = self.base / "assert-lock.sql"
+         assertion.write_text(assertion_sql(self.target, self.evidence), encoding="utf-8")
+         t = self.target
+-        body = "set define on\n@" + quoted(self.repo_root / "scripts/publish_app.sql") + " " + " ".join((t.schema, t.classification, t.expected_user, quoted(source), quoted(source / "deployments/dev.json"), str(self.app_id), self.approved, quoted(assertion))) + "\n"
+-        _, result = self.execute("import", body, sentinel=f"APEX_IMPORT_VERIFIED:{self.app_id}")
++        # ASHARIF 2026-12-03: match the full publish driver's positional UTF-8 hex identity.
++        identity = getattr(self, "lifecycle_before", {}).get("identity", {})
++        fields = ("db_unique_name", "service_name", "container_id", "container_name",
++                  "edition", "server_host", "session_user", "current_schema")
++        values = [identity.get(field) for field in fields]
++        if any(not isinstance(value, str) or not value.strip() for value in values):
++            raise ValueError("pre-publication identity is incomplete")
++        arguments = [t.schema, t.classification, t.expected_user, quoted(source),
++                     quoted(source / "deployments/dev.json"), str(self.app_id), self.approved, quoted(assertion)]
++        arguments.extend(value.encode("utf-8").hex().upper() for value in values)
++        body = "set define on\n@" + quoted(self.repo_root / "scripts/publish_app.sql") + " " + " ".join(arguments) + "\n"
++        _, result = self.execute("import", body, sentinel=f"APEX_IMPORT_VERIFIED:{self.app_id}", writes=True)
+         if "Import successful." not in [line.strip() for line in result.output.splitlines()]:
+             raise ValueError("files conversion import result unknown; native lock and original baseline retained")
+ 
+@@ -177,7 +190,8 @@ end;
+         observe_deployment(self.last_observation, exported / "deployments/default.json", self.descriptor)
+ 
+     def capture_lifecycle(self, run_dir):
+-        return capture_lifecycle(self.target, self.workspace, self.app_id, run_dir)
++        self.lifecycle_before = capture_lifecycle(self.target, self.workspace, self.app_id, run_dir)
++        return self.lifecycle_before
+ 
+     def restore_lifecycle(self, before, run_dir):
+         return restore_automations(self.target, self.workspace, self.app_id, before, run_dir)
+@@ -258,8 +272,11 @@ def upgrade_source(target, app_id: int, source_dir: Path, workspace: str,
+             if lifecycle_capture is not None:
+                 lifecycle_before = lifecycle_capture(run_dir / "lifecycle-before")
+                 report["lifecycleStatus"] = "captured"
+-            report["importAttempted"] = True
+-            backend.import_source(staged_input)
++            backend.import_attempted = False
++            try:
++                backend.import_source(staged_input)
++            finally:
++                report["importAttempted"] = backend.import_attempted
+             if lifecycle_before is not None:
+                 lifecycle_restore = getattr(backend, "restore_lifecycle", None)
+                 if lifecycle_restore is None:
+diff --git a/scripts/upgrade_template.py b/scripts/upgrade_template.py
+index f8d545b..f6564e2 100644
+--- a/scripts/upgrade_template.py
++++ b/scripts/upgrade_template.py
+@@ -569,8 +569,9 @@ def plan_upgrade(
+                 raise UpgradeError(f"pending {CONFLICT_SUFFIX} file already exists: {path}{CONFLICT_SUFFIX}")
+         actions.append(Action(kind, path, local))
+ 
++    # ASHARIF 2026-12-03: a downstream placeholder takes ownership before retired paths are removed.
+     for path, last in sorted(installed.items()):
+-        if path in current_files:
++        if path in current_files or path in placeholders:
+             continue
+         target = safe_project_path(project_root, path)
+         local_pair = sha256_pair(target)
+@@ -643,6 +644,7 @@ def apply_actions(
+     lock_hash is the lock file's hash when it was read (None when absent, ""
+     when not recorded); a lock changed since then is refused, not overwritten.
+     """
++    placeholders = {action.path for action in actions if action.kind in {"PLACEHOLDER", "KEEP-PLACEHOLDER"}}
+     writes: dict[str, tuple[bytes, int]] = {}
+     deletes: set[str] = set()
+     conflict_candidates: set[str] = set()
+@@ -665,6 +667,8 @@ def apply_actions(
+             writes[conflict_path] = _read_template_bytes(template_root, action.path)
+             planned_local[conflict_path] = None
+         elif action.kind == "DELETE":
++            if action.path in placeholders:
++                raise UpgradeError(f"upgrade plan also lists a deletion as a placeholder: {action.path}")
+             deletes.add(action.path)
+             if action.local != "":
+                 planned_local[action.path] = action.local
+@@ -814,6 +818,7 @@ def main(argv: list[str] | None = None) -> int:
+     parser.add_argument("--apex-release", choices=("26.1", "26.2"), help="explicitly choose the target template release; doctor still verifies the live instance")
+     parser.add_argument("--dry-run", action="store_true", help="print the plan without changing files")
+     args = parser.parse_args(argv)
++    installed = False
+ 
+     try:
+         if args.source is not None:
+@@ -905,6 +910,7 @@ def main(argv: list[str] | None = None) -> int:
+             if not args.dry_run:
+                 apply_actions(project_root, template_root, actions, source, commit, new_lock,
+                               lock_hash=lock_hash, lock_metadata=metadata)
++                installed = True
+                 _post_upgrade_sync(project_root, actions)
+             if release:
+                 print(f"Template targets APEX {release}; run team doctor to verify the live instance before APEX operations.")
+@@ -915,7 +921,10 @@ def main(argv: list[str] | None = None) -> int:
+         print(f"template upgrade error: {exc}", file=sys.stderr)
+         return 2
+     except KeyboardInterrupt:
+-        print("template upgrade interrupted; the project was left as it was", file=sys.stderr)
++        if installed:
++            print("template upgrade was installed; optional post-upgrade refresh was interrupted", file=sys.stderr)
++        else:
++            print("template upgrade interrupted; the project was left as it was", file=sys.stderr)
+         return 130
+ 
+     counts: dict[str, int] = {}
+diff --git a/scripts/workflow_skills.py b/scripts/workflow_skills.py
+index b50027f..6a45532 100644
+--- a/scripts/workflow_skills.py
++++ b/scripts/workflow_skills.py
+@@ -311,14 +311,17 @@ def setup(root: Path, selection: str, *, primary: str | None = None, catalog: di
+                 target.parent.mkdir(parents=True, exist_ok=True)
+                 if target.exists():
+                     raise SkillsError(f"unmanaged skill appeared during setup: {relative}")
+-                (staged / relative).rename(target)
++                # ASHARIF 2026-12-03: rollback must see a rename completed just before an interrupt.
+                 installed.append(relative)
++                (staged / relative).rename(target)
+             for name in (CONFIG, LOCK):
+                 os.replace(stage / name, safe(root, name))
+         except BaseException:
+             try:
+                 for relative in reversed(installed):
+-                    remove_tree(safe(root, relative))
++                    target = safe(root, relative)
++                    if target.exists() and not (staged / relative).exists():
++                        remove_tree(target)
+                 for relative in reversed(moved):
+                     backup = stage / "backup" / relative
+                     if backup.exists():
+diff --git a/tests/test_browser_mcp.py b/tests/test_browser_mcp.py
+index 73bf610..a0138d4 100644
+--- a/tests/test_browser_mcp.py
++++ b/tests/test_browser_mcp.py
+@@ -73,6 +73,36 @@ class BrowserMcpTests(unittest.TestCase):
+             for relative in paths
+         }
+ 
++    def test_literal_managed_table_refuses_duplicate_setup(self) -> None:
++        repo = self.make_repo()
++        path = repo / ".codex/config.toml"
++        path.parent.mkdir()
++        for header in ("[mcp_servers.'chrome-devtools']", "[ 'mcp_servers' . 'chrome-devtools' ]"):
++            with self.subTest(header=header):
++                path.write_text(header + '\ncommand = "npx"\nargs = ["original"]\n', encoding="utf-8")
++                before = self.config_files(repo)
++                result = self.run_setup(repo, "chrome")
++                self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
++                self.assertIn("outside the managed block", result.stderr)
++                self.assertEqual(self.config_files(repo), before)
++
++    @unittest.skipUnless(sys.version_info >= (3, 11), "tomllib unavailable")
++    def test_invalid_toml_refuses_setup_and_status(self) -> None:
++        repo = self.make_repo()
++        result = self.run_setup(repo, "chrome")
++        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
++        path = repo / ".codex/config.toml"
++        path.write_text("[unclosed\n", encoding="utf-8")
++        before = self.config_files(repo)
++        result = self.run_setup(repo, "chrome")
++        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
++        self.assertIn("TOML", result.stderr)
++        self.assertEqual(self.config_files(repo), before)
++        result = subprocess.run([sys.executable, str(SCRIPT), "--repo-root", str(repo), "status"],
++                                capture_output=True, text=True, check=False)
++        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
++        self.assertIn("TOML", result.stderr)
++
+     def test_setup_choice_writes_selected_servers(self) -> None:
+         repo = self.make_repo()
+         selected = {
+@@ -388,7 +418,7 @@ class BrowserMcpTests(unittest.TestCase):
+         )
+ 
+         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+-        self.assertEqual(json.loads((repo / ".browser-mcp-selection.json").read_text())['selection'], "firefox")
++        self.assertEqual(json.loads((repo / ".browser-mcp-selection.json").read_text(encoding="utf-8"))['selection'], "firefox")
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/tests/test_graphify_project.py b/tests/test_graphify_project.py
+index 7f4b5e2..ad10330 100644
+--- a/tests/test_graphify_project.py
++++ b/tests/test_graphify_project.py
+@@ -65,7 +65,7 @@ class GraphifyProjectTests(unittest.TestCase):
+ 
+     def test_existing_graph_without_local_environment_needs_attention(self):
+         graph=self.proj_a/'graphify-out';graph.mkdir()
+-        (graph/'graph.json').write_text('{"nodes":[]}')
++        (graph/'graph.json').write_text('{"nodes":[]}', encoding="utf-8")
+         self.assertEqual(inspect_graphify(self.proj_a)['status'],'stale')
+ 
+     def test_extract_requires_output_and_resolves_relative_output_from_project_root(self):
+@@ -441,6 +441,27 @@ class GraphifyProjectTests(unittest.TestCase):
+         self.assertEqual(result2["status"], "current")
+         self.assertTrue(result2.get("is_graph_current", False))
+ 
++    def test_deleted_or_ineligible_domain_nodes_refuse_refresh_and_offline_verify(self) -> None:
++        from scripts import graphify_project as project
++        from scripts.setup_graphify_apx import patch_graphify_dir
++        pkg_dir = self.write_mock_env(project_graphify_environment(self.proj_a))
++        self.assertTrue(patch_graphify_dir(pkg_dir, repo_root=self.proj_a))
++        (self.proj_a / "database").mkdir()
++        (self.proj_a / "database/notes.txt").write_text("outside eligible suffixes", encoding="utf-8")
++        out = self.proj_a / "graphify-out"
++        out.mkdir()
++        for stale_source in ("database/deleted.sql", "database/notes.txt"):
++            with self.subTest(stale_source=stale_source):
++                (out / "graph.json").write_text(json.dumps({"nodes": [{"id": "stale", "source_file": stale_source}]}), encoding="utf-8")
++                scan = mock.Mock(returncode=0, stdout=json.dumps({"files": [], "walk_errors": []}))
++                with mock.patch.object(project.subprocess, "run", return_value=scan):
++                    with self.assertRaisesRegex(ValueError, stale_source):
++                        project.refresh_corpus_receipt(self.proj_a)
++                with mock.patch.object(project, "_receipt_sources", return_value=set()):
++                    result = project.inspect_graphify(self.proj_a)
++                self.assertEqual(result["status"], "stale")
++                self.assertTrue(any(stale_source in reason for reason in result["reasons"]), result["reasons"])
++
+     def test_inspect_graphify_stale_when_graph_schema_malformed(self) -> None:
+         env_path = project_graphify_environment(self.proj_a)
+         pkg_dir = self.write_mock_env(env_path)
+diff --git a/tests/test_partial_publish.py b/tests/test_partial_publish.py
+index cea368b..09e00e4 100644
+--- a/tests/test_partial_publish.py
++++ b/tests/test_partial_publish.py
+@@ -21,12 +21,12 @@ class PartialPublishTests(unittest.TestCase):
+             root = Path(temporary); source, _ = self.fixture(root)
+             with self.assertRaisesRegex(ValueError, 'coordinated'):
+                 require_no_notice_cutoff(source)
+-            d = source / 'deployments/default.json'; data = json.loads(d.read_text())
+-            data['app']['sessionStateProtection']['allowUrlsCreatedAfter'] = '2026-10-01T00:00:00'; d.write_text(json.dumps(data))
+-            app = source / 'application.apx'; app.write_text(app.read_text().replace('    security {', '    sessionStateProtection {\n        allowUrlsCreatedAfter: "2026-10-01T00:00:00"\n    }\n    security {'))
++            d = source / 'deployments/default.json'; data = json.loads(d.read_text(encoding="utf-8"))
++            data['app']['sessionStateProtection']['allowUrlsCreatedAfter'] = '2026-10-01T00:00:00'; d.write_text(json.dumps(data), encoding="utf-8")
++            app = source / 'application.apx'; app.write_text(app.read_text(encoding="utf-8").replace('    security {', '    sessionStateProtection {\n        allowUrlsCreatedAfter: "2026-10-01T00:00:00"\n    }\n    security {'))
+             require_no_notice_cutoff(source, data)
+-            data['app']['sessionStateProtection']['allowUrlsCreatedAfter'] = '2026-10-02T00:00:00'; d.write_text(json.dumps(data))
+-            configured = json.loads((source / 'deployments/dev.json').read_text())
++            data['app']['sessionStateProtection']['allowUrlsCreatedAfter'] = '2026-10-02T00:00:00'; d.write_text(json.dumps(data), encoding="utf-8")
++            configured = json.loads((source / 'deployments/dev.json').read_text(encoding="utf-8"))
+             configured['app']['sessionStateProtection'] = {'allowUrlsCreatedAfter': '2026-10-01T00:00:00'}
+             with self.assertRaises(ValueError): require_no_notice_cutoff(source, configured)
+ 
+@@ -34,9 +34,9 @@ class PartialPublishTests(unittest.TestCase):
+         from scripts.partial_publish import require_no_notice_cutoff
+         with tempfile.TemporaryDirectory() as temporary:
+             source, _ = self.fixture(Path(temporary))
+-            d = source / 'deployments/default.json'; data = json.loads(d.read_text())
++            d = source / 'deployments/default.json'; data = json.loads(d.read_text(encoding="utf-8"))
+             data['app']['sessionStateProtection']['allowUrlsCreatedAfter'] = '2026-10-01T00:00:00'
+-            d.write_text(json.dumps(data))
++            d.write_text(json.dumps(data), encoding="utf-8")
+             configured = json.loads(json.dumps(data))
+             configured['app']['sessionStateProtection'].pop('checksumSalt')
+             with self.assertRaisesRegex(ValueError, 'explicit.*salt'):
+@@ -47,7 +47,7 @@ class PartialPublishTests(unittest.TestCase):
+         shutil.copytree(ROOT / 'tests/fixtures/apex_26_2/canonical_26_2', source)
+         from scripts.upgrade_apexlang import normalize_source
+         normalize_source(source)
+-        (source / 'deployments/dev.json').write_text('{"workspace":{"name":"DEMO"},"app":{"id":100,"databaseSession":{"parsingSchema":"DEMO"}}}\n')
++        (source / 'deployments/dev.json').write_text('{"workspace":{"name":"DEMO"},"app":{"id":100,"databaseSession":{"parsingSchema":"DEMO"}}}\n', encoding="utf-8")
+         return source, tree_hashes(source)
+ 
+     def test_only_existing_non_global_pages_can_be_selected(self):
+@@ -61,10 +61,10 @@ class PartialPublishTests(unittest.TestCase):
+         for change in ('edit', 'add', 'delete', 'descriptor', 'binary'):
+             with self.subTest(change=change), tempfile.TemporaryDirectory() as temporary:
+                 source, baseline = self.fixture(Path(temporary))
+-                if change == 'edit': (source / 'pages/p09999-login.apx').write_text('page 9999 (title: Dirty)\n')
+-                if change == 'add': (source / 'pages/new.apx').write_text('page 2 ()\n')
++                if change == 'edit': (source / 'pages/p09999-login.apx').write_text('page 9999 (title: Dirty)\n', encoding="utf-8")
++                if change == 'add': (source / 'pages/new.apx').write_text('page 2 ()\n', encoding="utf-8")
+                 if change == 'delete': (source / 'pages/p09999-login.apx').unlink()
+-                if change == 'descriptor': (source / 'deployments/dev.json').write_text('{}')
++                if change == 'descriptor': (source / 'deployments/dev.json').write_text('{}', encoding="utf-8")
+                 if change == 'binary': next(source.rglob('*.png')).write_bytes(b'changed')
+                 with self.assertRaisesRegex(ValueError, 'unselected'):
+                     select_page_files(source, ['pages/p00001-home.apx'], baseline)
+@@ -78,7 +78,7 @@ class PartialPublishTests(unittest.TestCase):
+         with tempfile.TemporaryDirectory() as temporary:
+             source, baseline = self.fixture(Path(temporary))
+             login = source / 'pages/p09999-login.apx'
+-            login.write_text(login.read_text().replace('page 9999 (', 'page 1 (', 1))
++            login.write_text(login.read_text(encoding="utf-8").replace('page 9999 (', 'page 1 (', 1))
+             with self.assertRaisesRegex(ValueError, 'ambiguous'):
+                 select_page_files(source, ['pages/p00001-home.apx', 'pages/p09999-login.apx'], baseline)
+ 
+@@ -86,7 +86,7 @@ class PartialPublishTests(unittest.TestCase):
+         with tempfile.TemporaryDirectory() as temporary:
+             source, baseline = self.fixture(Path(temporary))
+             page = source / 'pages/p00001-home.apx'
+-            page.write_text(page.read_text() + '\nbuildOption hidden-global (\n    name: Hidden global change\n)\n')
++            page.write_text(page.read_text(encoding="utf-8") + '\nbuildOption hidden-global (\n    name: Hidden global change\n)\n')
+             with self.assertRaisesRegex(ValueError, 'page-only'):
+                 select_page_files(source, ['pages/p00001-home.apx'], baseline)
+ 
+@@ -94,8 +94,8 @@ class PartialPublishTests(unittest.TestCase):
+         with tempfile.TemporaryDirectory() as temporary:
+             root = Path(temporary); source, baseline = self.fixture(root)
+             live = root / 'live'; shutil.copytree(source, live)
+-            selected = source / 'pages/p00001-home.apx'; selected.write_text(selected.read_text().replace('title: Home', 'title: My change'))
+-            unrelated = live / 'pages/p09999-login.apx'; unrelated.write_text(unrelated.read_text().replace('name: Login Page', 'name: Teammate change'))
++            selected = source / 'pages/p00001-home.apx'; selected.write_text(selected.read_text(encoding="utf-8").replace('title: Home', 'title: My change'))
++            unrelated = live / 'pages/p09999-login.apx'; unrelated.write_text(unrelated.read_text(encoding="utf-8").replace('name: Login Page', 'name: Teammate change'))
+             files = select_page_files(source, ['pages/p00001-home.apx'], baseline)
+             require_selected_pages_unchanged(live, files, baseline)
+             stage = stage_partial_source(live, source, files, root / 'stage')
+@@ -108,7 +108,7 @@ class PartialPublishTests(unittest.TestCase):
+             root = Path(temporary); source, baseline = self.fixture(root)
+             files = select_page_files(source, ['pages/p00001-home.apx'], baseline)
+             live = root / 'live'; shutil.copytree(source, live)
+-            (live / 'pages/p00001-home.apx').write_text('page 1 (title: Other editor)\n')
++            (live / 'pages/p00001-home.apx').write_text('page 1 (title: Other editor)\n', encoding="utf-8")
+             with self.assertRaisesRegex(ValueError, 'selected page'):
+                 require_selected_pages_unchanged(live, files, baseline)
+ 
+@@ -134,7 +134,7 @@ class PartialPublishTests(unittest.TestCase):
+             root = Path(temporary); source, baseline = self.fixture(root)
+             live = root / 'live'; shutil.copytree(source, live)
+             selected = source / 'pages/p00001-home.apx'
+-            selected.write_text(selected.read_text().replace('alias: HOME', 'alias: RENAMED'))
++            selected.write_text(selected.read_text(encoding="utf-8").replace('alias: HOME', 'alias: RENAMED'))
+             with self.assertRaisesRegex(ValueError, 'alias'):
+                 require_selected_pages_unchanged(live, (selected,), baseline)
+ 
+@@ -143,7 +143,7 @@ class PartialPublishTests(unittest.TestCase):
+             root = Path(temporary); source, _ = self.fixture(root)
+             observed = root / 'observed'; shutil.copytree(source, observed)
+             verify_partial_source(source, observed, None)
+-            (observed / 'shared-components/build-options.apx').write_text('buildOption unexpected ()\n')
++            (observed / 'shared-components/build-options.apx').write_text('buildOption unexpected ()\n', encoding="utf-8")
+             with self.assertRaisesRegex(ValueError, 'source'):
+                 verify_partial_source(source, observed, None)
+ 
+@@ -151,12 +151,12 @@ class PartialPublishTests(unittest.TestCase):
+         with tempfile.TemporaryDirectory() as temporary:
+             root = Path(temporary); source, _ = self.fixture(root)
+             observed = root / 'observed'; shutil.copytree(source, observed)
+-            d = observed / 'deployments/default.json'; data = json.loads(d.read_text())
+-            data['app'].setdefault('sessionStateProtection', {})['allowUrlsCreatedAfter'] = '2026-10-08T12:30:00'; d.write_text(json.dumps(data))
++            d = observed / 'deployments/default.json'; data = json.loads(d.read_text(encoding="utf-8"))
++            data['app'].setdefault('sessionStateProtection', {})['allowUrlsCreatedAfter'] = '2026-10-08T12:30:00'; d.write_text(json.dumps(data), encoding="utf-8")
+             verify_partial_source(source, observed, '2026-10-08T12:30:00')
+             with self.assertRaisesRegex(ValueError, 'cutoff'):
+                 verify_partial_source(source, observed, '2026-10-08T12:30:01')
+-            data['app']['runtime'] = {'debugging': False}; d.write_text(json.dumps(data))
++            data['app']['runtime'] = {'debugging': False}; d.write_text(json.dumps(data), encoding="utf-8")
+             with self.assertRaisesRegex(ValueError, 'deployment'):
+                 verify_partial_source(source, observed, '2026-10-08T12:30:00')
+ 
+@@ -175,25 +175,25 @@ class VerifiedSourceReplacementTests(unittest.TestCase):
+                         if (ROOT / 'scripts' / name).exists(): shutil.copyfile(ROOT / 'scripts' / name, scripts / name)
+                     shutil.copy2(ROOT / 'template-manifest.json', root / 'template-manifest.json')
+                     source = root / 'apps/DEMO/100'; source.mkdir(parents=True)
+-                    (source / 'application.apx').write_text('original\n')
++                    (source / 'application.apx').write_text('original\n', encoding="utf-8")
+                     subprocess.run(['git', 'init', '-q', str(root)], check=True)
+                     subprocess.run(['git', '-C', str(root), 'add', 'apps'], check=True)
+                     subprocess.run(['git', '-C', str(root), '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'commit', '-qm', 'Fixture'], check=True)
+-                    (source / 'application.apx').write_text('reviewed edit\n')
++                    (source / 'application.apx').write_text('reviewed edit\n', encoding="utf-8")
+                     stage = root / 'scratch/stage'; stage.mkdir(parents=True)
+-                    (stage / 'application.apx').write_text('verified canonical edit\n')
++                    (stage / 'application.apx').write_text('verified canonical edit\n', encoding="utf-8")
+                     receipt = root / 'scratch/source.json'
+-                    receipt.write_text(json.dumps({'schemaVersion': 1, 'relativeDirectory': 'apps/DEMO/100', 'sourceFiles': tree_hashes(source), 'baselineHash': None}))
+-                    if stale: (source / 'application.apx').write_text('new unpublished edit\n')
++                    receipt.write_text(json.dumps({'schemaVersion': 1, 'relativeDirectory': 'apps/DEMO/100', 'sourceFiles': tree_hashes(source), 'baselineHash': None}), encoding="utf-8")
++                    if stale: (source / 'application.apx').write_text('new unpublished edit\n', encoding="utf-8")
+                     command = [BASH, str(scripts / 'replace_mirror.sh'), '--verified-source', str(receipt), str(stage), 'apps/DEMO/100'] if engine == 'bash' else ['pwsh', '-NoProfile', '-File', str(scripts / 'replace_mirror.ps1'), '-VerifiedSource', str(receipt), str(stage), 'apps/DEMO/100']
+                     result = subprocess.run(command, cwd=root, capture_output=True, text=True)
+                     if stale:
+                         self.assertNotEqual(result.returncode, 0)
+                         self.assertIn('source changed', result.stdout + result.stderr)
+-                        self.assertEqual((source / 'application.apx').read_text(), 'new unpublished edit\n')
++                        self.assertEqual((source / 'application.apx').read_text(encoding="utf-8"), 'new unpublished edit\n')
+                     else:
+                         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+-                        self.assertEqual((source / 'application.apx').read_text(), 'verified canonical edit\n')
++                        self.assertEqual((source / 'application.apx').read_text(encoding="utf-8"), 'verified canonical edit\n')
+ 
+ class PartialBackend:
+     def __init__(self, root, live, fail=None):
+@@ -229,6 +229,7 @@ class PartialBackend:
+         self.calls.append('compile')
+         if self.fail == 'compile': raise ValueError('merged references invalid')
+     def import_pages(self, stage, selected, version, locks):
++        self.import_attempted = True
+         from scripts.record_export_state import AppState
+         self.calls.append('import')
+         if self.fail == 'import': raise ValueError('import result unknown')
+@@ -236,7 +237,7 @@ class PartialBackend:
+         shutil.rmtree(self.live); shutil.copytree(stage, self.live)
+         self.last_revision = AppState(True, None, 'Unexpected version' if self.fail == 'version' else version)
+         if self.fail == 'page-lock': self.last_page_locks = []
+-        if self.fail == 'unselected': (self.live / 'page-groups.apx').write_text('unexpected source\n')
++        if self.fail == 'unselected': (self.live / 'page-groups.apx').write_text('unexpected source\n', encoding="utf-8")
+ 
+ 
+ class PartialWorkflowTests(unittest.TestCase):
+@@ -250,7 +251,7 @@ class PartialWorkflowTests(unittest.TestCase):
+                 with self.assertRaisesRegex(ValueError,'lifecycle'):
+                     publish_partial(source,100,['pages/p00001-home.apx'],'DEMO',root/'run',backend,'ALICE')
+                 self.assertEqual((source/'apex-team-export.json').read_bytes(),baseline)
+-                report=json.loads((root/'run/partial.json').read_text())
++                report=json.loads((root/'run/partial.json').read_text(encoding="utf-8"))
+                 self.assertEqual(report['lockRetained'],failure=='lifecycle-after')
+                 self.assertEqual(report['sourceVerified'],failure=='lifecycle-after')
+                 self.assertEqual('import' in backend.calls,failure=='lifecycle-after')
+@@ -261,7 +262,7 @@ class PartialWorkflowTests(unittest.TestCase):
+             publish_partial(source,100,['pages/p00001-home.apx'],'DEMO',root/'run',backend,'ALICE')
+             self.assertLess(backend.calls.index('import'),backend.calls.index('automation-restore'))
+             self.assertLess(backend.calls.index('automation-restore'),backend.calls.index('export', backend.calls.index('import')))
+-            report=json.loads((root/'run/partial.json').read_text())
++            report=json.loads((root/'run/partial.json').read_text(encoding="utf-8"))
+             self.assertEqual(report['automationRestoreStatus'],'pass')
+     def prepare(self, root, fail=None, no_notice=False):
+         from scripts.record_export_state import marker_payload, AppState
+@@ -269,20 +270,20 @@ class PartialWorkflowTests(unittest.TestCase):
+         locks = []
+         if no_notice:
+             for file in ('deployments/dev.json', 'deployments/default.json'):
+-                path = source / file; data = json.loads(path.read_text())
++                path = source / file; data = json.loads(path.read_text(encoding="utf-8"))
+                 data['app'].setdefault('sessionStateProtection', {}).update({'allowUrlsCreatedAfter': '2026-10-01T00:00:00', 'checksumSalt': '0' * 64})
+-                path.write_text(json.dumps(data))
++                path.write_text(json.dumps(data), encoding="utf-8")
+             locks = [{'applicationId': 100, 'workspace': 'DEMO', 'pageId': 1, 'lockId': 123456, 'owner': 'DEMO', 'comment': 'Acquired before editing', 'lockedOn': '2026-10-08T12:30:00'}]
+-        (source / 'apex-team-export.json').write_text(json.dumps(marker_payload(100, AppState(True, None, 'Release 1.0'), source, locks)))
++        (source / 'apex-team-export.json').write_text(json.dumps(marker_payload(100, AppState(True, None, 'Release 1.0'), source, locks)), encoding="utf-8")
+         live = root / 'live'; shutil.copytree(source, live)
+         (live / 'apex-team-export.json').unlink()
+         app = live / 'application.apx'
+         import re
+-        app.write_text(re.sub(r'(?m)^(    name:.*)$', r'\1\n    version: "Current live base"', app.read_text(), count=1))
+-        page = source / 'pages/p00001-home.apx'; page.write_text(page.read_text().replace('title: Home', 'title: My edit'))
++        app.write_text(re.sub(r'(?m)^(    name:.*)$', r'\1\n    version: "Current live base"', app.read_text(encoding="utf-8"), count=1))
++        page = source / 'pages/p00001-home.apx'; page.write_text(page.read_text(encoding="utf-8").replace('title: Home', 'title: My edit'))
+         backend = PartialBackend(root, live, fail)
+         backend.last_page_locks = locks
+-        backend.descriptor = json.loads((source / 'deployments/dev.json').read_text())
++        backend.descriptor = json.loads((source / 'deployments/dev.json').read_text(encoding="utf-8"))
+         return source, backend
+ 
+     def test_no_team_notice_requires_baseline_locks_with_unchanged_identity(self):
+@@ -297,7 +298,7 @@ class PartialWorkflowTests(unittest.TestCase):
+                     self.assertNotIn('import', backend.calls)
+                 else:
+                     publish_partial(source, 100, ['pages/p00001-home.apx'], 'DEMO', root / 'run', backend, 'ALICE', no_team_notice=True)
+-                    self.assertTrue(json.loads((root / 'run/partial.json').read_text())['noTeamNoticeEligible'])
++                    self.assertTrue(json.loads((root / 'run/partial.json').read_text(encoding="utf-8"))['noTeamNoticeEligible'])
+ 
+     def test_notice_refuses_missing_foreign_or_changed_lock_before_import(self):
+         from scripts.partial_publish import publish_partial
+@@ -309,7 +310,7 @@ class PartialWorkflowTests(unittest.TestCase):
+                 if changed == 'comment': backend.last_page_locks[0]['comment'] = 'Replaced comment'
+                 if changed == 'time': backend.last_page_locks[0]['lockedOn'] = '2026-10-08T12:30:01'
+                 if changed == 'baseline':
+-                    p = source / 'apex-team-export.json'; data = json.loads(p.read_text()); data.pop('pageLocks'); p.write_text(json.dumps(data))
++                    p = source / 'apex-team-export.json'; data = json.loads(p.read_text(encoding="utf-8")); data.pop('pageLocks'); p.write_text(json.dumps(data), encoding="utf-8")
+                 marker = (source / 'apex-team-export.json').read_bytes()
+                 with self.assertRaises(ValueError):
+                     publish_partial(source, 100, ['pages/p00001-home.apx'], 'DEMO', root / 'run', backend, 'ALICE', no_team_notice=True)
+@@ -334,7 +335,7 @@ class PartialWorkflowTests(unittest.TestCase):
+                 publish_partial(source, 100, ['pages/p00001-home.apx'], 'DEMO', root / 'run', backend, 'ALICE', no_team_notice=True)
+             self.assertEqual((source / 'apex-team-export.json').read_bytes(), marker)
+             self.assertNotIn('release', backend.calls)
+-            self.assertTrue(json.loads((root / 'run/partial.json').read_text())['lockRetained'])
++            self.assertTrue(json.loads((root / 'run/partial.json').read_text(encoding="utf-8"))['lockRetained'])
+ 
+     def test_success_stamps_fresh_version_and_keeps_original_until_installation(self):
+         from scripts.partial_publish import publish_partial
+@@ -343,8 +344,8 @@ class PartialWorkflowTests(unittest.TestCase):
+             original = tree_hashes(source)
+             result = publish_partial(source, 100, ['pages/p00001-home.apx'], 'DEMO', root / 'run', backend, 'ALICE')
+             self.assertEqual(tree_hashes(source), original)
+-            self.assertIn('Current live base [ALICE-', (result / 'application.apx').read_text())
+-            self.assertEqual(json.loads((result / 'apex-team-export.json').read_text())['schemaVersion'], 2)
++            self.assertIn('Current live base [ALICE-', (result / 'application.apx').read_text(encoding="utf-8"))
++            self.assertEqual(json.loads((result / 'apex-team-export.json').read_text(encoding="utf-8"))['schemaVersion'], 2)
+             self.assertIn('release', backend.calls)
+             self.assertLess(backend.calls.index('compile'), backend.calls.index('import'))
+ 
+@@ -376,11 +377,29 @@ class PartialWorkflowTests(unittest.TestCase):
+                 with mock.patch.object(partial_module, 'tree_hashes', counting_hashes(counted, tree_hashes)):
+                     publish_partial(source, 100, ['pages/p00001-home.apx'], 'DEMO', root / 'run', backend, 'ALICE')
+                 counts[label] = len(counted)
+-                report = json.loads((root / 'run/partial.json').read_text())
++                report = json.loads((root / 'run/partial.json').read_text(encoding="utf-8"))
+                 self.assertEqual(report['status'], 'verified')
+                 self.assertEqual(report['changedLiveFiles'], sorted(['application.apx', *extra_names]))
+         self.assertEqual(counts['few'], counts['many'], counts)
+ 
++    def test_final_read_only_lock_failure_releases_application_lock(self):
++        from unittest import mock
++        from scripts.partial_publish import NativePartialBackend, publish_partial
++
++        with tempfile.TemporaryDirectory() as temporary:
++            root = Path(temporary)
++            source, backend = self.prepare(root)
++            backend.import_pages = NativePartialBackend.import_pages.__get__(backend)
++            backend.read_locks = mock.Mock(side_effect=ValueError("final lock read failed"))
++            backend.execute = mock.Mock()
++            with self.assertRaisesRegex(ValueError, "final lock read failed"):
++                publish_partial(source, 100, ["pages/p00001-home.apx"], "DEMO", root / "run", backend, "ALICE")
++            backend.execute.assert_not_called()
++            self.assertIn("release", backend.calls)
++            report = json.loads((root / "run/partial.json").read_text(encoding="utf-8"))
++            self.assertFalse(report["importAttempted"])
++            self.assertFalse(report["lockRetained"])
++
+     def test_prewrite_failure_releases_but_unknown_write_retains_native_lock(self):
+         from scripts.partial_publish import publish_partial
+         for failure in ('compile', 'import', 'stamp', 'version', 'unselected'):
+@@ -392,7 +411,7 @@ class PartialWorkflowTests(unittest.TestCase):
+                 self.assertEqual(tree_hashes(source), original)
+                 self.assertEqual((source / 'apex-team-export.json').read_bytes(), marker)
+                 self.assertEqual('release' in backend.calls, failure == 'compile')
+-                self.assertEqual(json.loads((root / 'run/partial.json').read_text())['lockRetained'], failure != 'compile')
++                self.assertEqual(json.loads((root / 'run/partial.json').read_text(encoding="utf-8"))['lockRetained'], failure != 'compile')
+ 
+ class PartialDriverTests(unittest.TestCase):
+     fixture = PartialPublishTests.fixture
+diff --git a/tests/test_publish_lifecycle_gate.py b/tests/test_publish_lifecycle_gate.py
+index 5d76911..9e74447 100644
+--- a/tests/test_publish_lifecycle_gate.py
++++ b/tests/test_publish_lifecycle_gate.py
+@@ -37,7 +37,7 @@ class PublishLifecycleGateTests(unittest.TestCase):
+                 fixture = test_publish_cli.PublishAppCliTests()
+                 runner, _, _, environment, app, state = fixture.make_stateful_dev_fixture(root)
+                 environment['PROJECT_ENV_FILE'] = str(root / '.env')
+-                (root / 'scripts/application_lifecycle.sql').write_text('-- fixture\n')
++                (root / 'scripts/application_lifecycle.sql').write_text('-- fixture\n', encoding="utf-8")
+                 # The capture refuses the way the 26.1 adapter does on an unsupported release: it names its
+                 # SQLcl diagnostics file on stderr and exits 2, as application_lifecycle.py does.
+                 (root / 'scripts/application_lifecycle.py').write_text(
+@@ -45,11 +45,11 @@ class PublishLifecycleGateTests(unittest.TestCase):
+                     'a=sys.argv;r=Path(a[a.index("--run-dir")+1]);r.mkdir(parents=True,exist_ok=True)\n'
+                     'if a[1]=="capture":\n'
+                     ' log=r/"sqlcl-output.log"\n'
+-                    ' log.write_text("ORA-20018: Lifecycle adapter requires APEX 26.1 or 26.2; found 26.3.0\\n")\n'
++                    ' log.write_text("ORA-20018: Lifecycle adapter requires APEX 26.1 or 26.2; found 26.3.0\\n", encoding="utf-8")\n'
+                     ' sys.stderr.write("lifecycle: SQLcl exited with status 2; diagnostics: "+str(log)+"\\n")\n'
+                     ' raise SystemExit(2)\n'
+                 )
+-                imports_before = (state / 'import-count.txt').read_text() if (state / 'import-count.txt').exists() else ''
++                imports_before = (state / 'import-count.txt').read_text(encoding="utf-8") if (state / 'import-count.txt').exists() else ''
+                 original = (app / 'apex-team-export.json').read_bytes()
+                 script = runner if engine == 'bash' else runner.with_suffix('.ps1')
+                 result = subprocess.run([*launcher, str(script), '100'], cwd=root, env=environment,
+@@ -57,7 +57,7 @@ class PublishLifecycleGateTests(unittest.TestCase):
+                 output = result.stdout + result.stderr
+                 self.assertNotEqual(result.returncode, 0, output)
+                 self.assertIn('nothing imported', output)
+-                imports_after = (state / 'import-count.txt').read_text() if (state / 'import-count.txt').exists() else ''
++                imports_after = (state / 'import-count.txt').read_text(encoding="utf-8") if (state / 'import-count.txt').exists() else ''
+                 self.assertEqual(imports_after, imports_before, 'a refused capture must not import')
+                 self.assertEqual((app / 'apex-team-export.json').read_bytes(), original)
+                 retained = list((root / 'scratch').glob('apex-publish*'))
+@@ -78,18 +78,18 @@ class PublishLifecycleGateTests(unittest.TestCase):
+             fixture = test_publish_cli.PublishAppCliTests()
+             runner, _, _, environment, app, state = fixture.make_stateful_dev_fixture(root)
+             environment['PROJECT_ENV_FILE'] = str(root / '.env')
+-            (root / 'scripts/application_lifecycle.sql').write_text('-- fixture\n')
++            (root / 'scripts/application_lifecycle.sql').write_text('-- fixture\n', encoding="utf-8")
+             # The same refusal as the test above: the capture names its SQLcl diagnostics file and exits 2.
+             (root / 'scripts/application_lifecycle.py').write_text(
+                 'import sys\nfrom pathlib import Path\n'
+                 'a=sys.argv;r=Path(a[a.index("--run-dir")+1]);r.mkdir(parents=True,exist_ok=True)\n'
+                 'if a[1]=="capture":\n'
+                 ' log=r/"sqlcl-output.log"\n'
+-                ' log.write_text("ORA-20018: Lifecycle adapter requires APEX 26.1 or 26.2; found 26.3.0\\n")\n'
++                ' log.write_text("ORA-20018: Lifecycle adapter requires APEX 26.1 or 26.2; found 26.3.0\\n", encoding="utf-8")\n'
+                 ' sys.stderr.write("lifecycle: SQLcl exited with status 2; diagnostics: "+str(log)+"\\n")\n'
+                 ' raise SystemExit(2)\n'
+             )
+-            imports_before = (state / 'import-count.txt').read_text() if (state / 'import-count.txt').exists() else ''
++            imports_before = (state / 'import-count.txt').read_text(encoding="utf-8") if (state / 'import-count.txt').exists() else ''
+             original = (app / 'apex-team-export.json').read_bytes()
+             script = runner.with_suffix('.ps1')
+             # The preference is set in the calling session and inherited by the script it invokes with &. First, a probe
+@@ -108,7 +108,7 @@ class PublishLifecycleGateTests(unittest.TestCase):
+             self.assertTrue(probe.exists(), 'the native-error preference did not make a non-zero native exit terminate on '
+                             'this PowerShell, so the capture case is not exercised: ' + output)
+             self.assertNotEqual(result.returncode, 0, output)
+-            imports_after = (state / 'import-count.txt').read_text() if (state / 'import-count.txt').exists() else ''
++            imports_after = (state / 'import-count.txt').read_text(encoding="utf-8") if (state / 'import-count.txt').exists() else ''
+             self.assertEqual(imports_after, imports_before, 'a refused capture must not import')
+             self.assertEqual((app / 'apex-team-export.json').read_bytes(), original)
+             retained = list((root / 'scratch').glob('apex-publish*'))
+@@ -131,15 +131,15 @@ class PublishLifecycleGateTests(unittest.TestCase):
+                     environment['LIFECYCLE_GATE_MODE'] = mode
+                     if mode == 'source-mismatch':
+                         environment['FAKE_EXPORT_MISMATCH'] = '1'
+-                    (root / 'scripts/application_lifecycle.sql').write_text('-- fixture\n')
++                    (root / 'scripts/application_lifecycle.sql').write_text('-- fixture\n', encoding="utf-8")
+                     (root / 'scripts/application_lifecycle.py').write_text(
+                         'import sys,json,os\nfrom pathlib import Path\n'
+                         'a=sys.argv;r=Path(a[a.index("--run-dir")+1]);r.mkdir(parents=True,exist_ok=True)\n'
+                         'if a[1]=="capture":\n'
+-                        ' (r/"lifecycle-snapshot.json").write_text(json.dumps({"identity":dict(zip(("db_unique_name","service_name","container_id","container_name","edition","server_host","session_user","current_schema"),("FREE","freepdb1","3","FREEPDB1","ORA$BASE","docker","DEMO","DEMO")))}))\n'
++                        ' (r/"lifecycle-snapshot.json").write_text(json.dumps({"identity":dict(zip(("db_unique_name","service_name","container_id","container_name","edition","server_host","session_user","current_schema"),("FREE","freepdb1","3","FREEPDB1","ORA$BASE","docker","DEMO","DEMO")))}), encoding="utf-8")\n'
+                         'if a[1]=="verify":\n'
+-                        ' (r/"lifecycle-report.json").write_text("attention: new workflow suspension")\n'
+-                        ' p=Path(a[a.index("--summary-path")+1]);d=json.loads(p.read_text());d["lifecycleStatus"]="attention";p.write_text(json.dumps(d))\n'
++                        ' (r/"lifecycle-report.json").write_text("attention: new workflow suspension", encoding="utf-8")\n'
++                        ' p=Path(a[a.index("--summary-path")+1]);d=json.loads(p.read_text(encoding="utf-8"));d["lifecycleStatus"]="attention";p.write_text(json.dumps(d), encoding="utf-8")\n'
+                         ' if os.environ["LIFECYCLE_GATE_MODE"]=="post-attention":raise SystemExit(2)\n'
+                         'if a[1]=="restore-automations" and os.environ["LIFECYCLE_GATE_MODE"]=="restore-failure":raise SystemExit(2)\n'
+                     )
+@@ -148,7 +148,7 @@ class PublishLifecycleGateTests(unittest.TestCase):
+                     result = subprocess.run([*launcher, str(script), '100'], cwd=root, env=environment,
+                                             text=True, capture_output=True)
+                     self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+-                    self.assertEqual((state / 'import-count.txt').read_text().strip(), '1')
++                    self.assertEqual((state / 'import-count.txt').read_text(encoding="utf-8").strip(), '1')
+                     self.assertEqual((app / 'apex-team-export.json').read_bytes(), original,
+                                      'failed lifecycle/source verification must not advance the DEV baseline')
+                     retained = list((root / 'scratch').glob('apex-publish*'))
+@@ -156,10 +156,44 @@ class PublishLifecycleGateTests(unittest.TestCase):
+                     self.assertTrue((retained[0] / 'lifecycle-before/lifecycle-snapshot.json').exists())
+                     transcript_name = 'sqlcl-output.log' if engine == 'bash' else 'import-transcript.log'
+                     self.assertTrue((retained[0] / transcript_name).exists(), 'the import transcript must survive cleanup')
+-                    summary = json.loads((retained[0] / 'publish-verification.json').read_text())
++                    summary = json.loads((retained[0] / 'publish-verification.json').read_text(encoding="utf-8"))
+                     self.assertEqual(summary['sourceVerified'], mode == 'post-attention')
+                     self.assertEqual(summary['lifecycleStatus'], 'attention' if mode == 'post-attention' else 'unavailable')
+ 
++    def assert_baseline_failure_retains_verified_import(self, launcher, extension):
++        with tempfile.TemporaryDirectory() as temporary:
++            root = Path(temporary)
++            fixture = test_publish_cli.PublishAppCliTests()
++            runner, _, _, environment, app, state = fixture.make_stateful_dev_fixture(root)
++            environment["PROJECT_ENV_FILE"] = str(root / ".env")
++            verifier = root / "scripts/verify_publish_state.py"
++            verifier.write_text(verifier.read_text(encoding="utf-8").replace(
++                'if __name__ == "__main__":',
++                'if __name__ == "__main__" and "--record-baseline" in sys.argv:\n    raise SystemExit(2)\n\n'
++                'if __name__ == "__main__":',
++            ))
++            original = (app / "apex-team-export.json").read_bytes()
++            result = subprocess.run([*launcher, str(runner.with_suffix(extension)), "100"],
++                                    cwd=root, env=environment, text=True, capture_output=True)
++            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
++            self.assertEqual((state / "import-count.txt").read_text(encoding="utf-8").strip(), "1")
++            self.assertEqual((app / "apex-team-export.json").read_bytes(), original)
++            retained = list((root / "scratch").glob("apex-publish*"))
++            self.assertEqual(len(retained), 1, result.stdout + result.stderr)
++            self.assertIn("target import verified", result.stderr)
++            self.assertIn("local baseline was NOT recorded", result.stderr)
++            self.assertIn(str(retained[0]), result.stderr)
++            self.assertTrue(json.loads((retained[0] / "publish-verification.json").read_text(encoding="utf-8"))["sourceVerified"])
++
++    def test_bash_baseline_failure_retains_verified_import(self):
++        self.assert_baseline_failure_retains_verified_import([BASH], ".sh")
++
++    def test_powershell_baseline_failure_retains_verified_import(self):
++        pwsh = _test_subprocess_safety.working_pwsh()
++        if not pwsh:
++            self.skipTest("PowerShell unavailable")
++        self.assert_baseline_failure_retains_verified_import([pwsh, "-NoProfile", "-File"], ".ps1")
++
+     def test_missing_lifecycle_helper_refuses_before_import_in_both_shells(self):
+         launchers = [('bash', [BASH])]
+         if _test_subprocess_safety.working_pwsh():
+diff --git a/tests/test_release.py b/tests/test_release.py
+index 92bf700..2bd19f4 100644
+--- a/tests/test_release.py
++++ b/tests/test_release.py
+@@ -2880,6 +2880,36 @@ class ReleaseBundleTests(unittest.TestCase):
+ 
+         return mock.patch.object(release_session, "_run_driver", stop)
+ 
++    def test_resume_checks_original_invalids_even_without_remaining_sql(self) -> None:
++        for remaining in (False, True):
++            with self.subTest(remaining=remaining):
++                slug = f"resume-invalid-{int(remaining)}"
++                bundle = self._make_two_ddl_bundle(slug)
++                path = bundle / "release.json"
++                manifest = json.loads(path.read_text(encoding="utf-8"))
++                manifest.update(code=[], verify=[])
++                if remaining:
++                    self._fail_at("01-ddl/002-add-note.sql")
++                path.write_text(json.dumps(manifest), encoding="utf-8")
++                invalids = [{"objectType": "VIEW", "objectName": "ORDERS_VIEW"}]
++                state = self._read_state()
++                state["envs"]["staging"]["beforeInvalids"] = []
++                state["envs"]["staging"]["afterInvalids"] = invalids
++                self._write_state(state)
++                self.assertEqual(self._stage(slug)[0], 1)
++                self._fail_at(None)
++                state = self._read_state()
++                state["envs"]["staging"]["beforeInvalids"] = invalids
++                self._write_state(state)
++                code, _, err = self._stage(slug, "--resume")
++                self.assertEqual(code, 1, err)
++                self.assertIn("ORDERS_VIEW", err)
++                self.assertFalse((bundle / "state/staging.json").exists())
++                self.assertFalse(any(call["driverName"] == "release-before-invalids.sql"
++                                     for call in self._read_state()["calls"]))
++                partial = json.loads((bundle / "state/staging.partial.json").read_text(encoding="utf-8"))
++                self.assertEqual(partial["beforeInvalids"]["APP_CODE"], [])
++
+     def test_interrupt_after_ddl_writes_the_resume_record(self) -> None:
+         bundle = self._make_two_ddl_bundle("ctrlc-rel")
+         with self._interrupt_driver("release-verify.sql"):
+@@ -2960,6 +2990,45 @@ class ReleaseBundleTests(unittest.TestCase):
+     def _run_staging(self, slug: str, db: str, *extra: str) -> tuple[int, str, str]:
+         return self._run_cli(["run", slug, "--env", "staging", "--confirm-target", db, *extra])
+ 
++    def test_completed_steps_are_bound_to_the_pdb(self) -> None:
++        for partial in (False, True):
++            with self.subTest(partial=partial):
++                slug = f"pdb-record-{int(partial)}"
++                bundle = self._make_two_ddl_bundle(slug)
++                state = self._read_state()
++                state["envs"]["staging"]["identity"]["con_name"] = "STAGEPDB"
++                self._write_state(state)
++                if partial:
++                    self._fail_at("01-ddl/002-add-note.sql")
++                self.assertEqual(self._stage(slug)[0], int(partial))
++                self._fail_at(None)
++                state = self._read_state()
++                state["envs"]["staging"]["identity"]["con_name"] = "OTHER_PDB"
++                self._write_state(state)
++                flags = ["--resume"] if partial else []
++                code, _, err = self._stage(slug, *flags)
++                self.assertEqual(code, 1, err)
++                self.assertIn("OTHER_PDB", err)
++                self.assertIn("--full", err)
++                filename = "staging.partial.json" if partial else "staging.json"
++                path = bundle / "state" / filename
++                receipt = json.loads(path.read_text(encoding="utf-8"))
++                holder = receipt if partial else receipt["lastRun"]
++                holder["identities"]["APP_CODE"].pop("conName", None)
++                path.write_text(json.dumps(receipt), encoding="utf-8")
++                code, out, err = self._stage(slug, *flags)
++                if partial:
++                    # --resume never trusts a partial record without a container name.
++                    self.assertEqual(code, 1, err)
++                    self.assertIn("missing CON_NAME", err)
++                    self.assertIn("--full", err)
++                else:
++                    # An older state record heals: matched on DB_UNIQUE_NAME, then rewritten with CON_NAME.
++                    self.assertEqual(code, 0, err)
++                    self.assertIn("has no CON_NAME for APP_CODE (older record)", out + err)
++                    healed = json.loads(path.read_text(encoding="utf-8"))["lastRun"]["identities"]["APP_CODE"]
++                    self.assertEqual(healed["conName"], "OTHER_PDB")
++
+     def test_state_from_another_database_is_refused_unless_full(self) -> None:
+         bundle = self._make_state_bundle("db-rel")
+         self.assertEqual(self._stage("db-rel")[0], 0)
+@@ -2968,8 +3037,8 @@ class ReleaseBundleTests(unittest.TestCase):
+         self._set_staging_db("STAGEDB2_UNQ")
+         code, out, err = self._run_cli(["check", "db-rel", "--env", "staging"])
+         self.assertEqual(code, 1)
+-        expected = ("releases/db-rel/state/staging.json was recorded on database STAGEDB_UNQ (schema APP_CODE); "
+-                    "this target is STAGEDB2_UNQ")
++        expected = ("releases/db-rel/state/staging.json was recorded on database STAGEDB_UNQ (CON_NAME=STAGEPDB) "
++                    "(schema APP_CODE); this target is STAGEDB2_UNQ (CON_NAME=STAGEPDB)")
+         self.assertIn(expected, out + err)
+         code, _, err = self._run_staging("db-rel", "STAGEDB2_UNQ")
+         self.assertEqual(code, 1)
+@@ -2983,11 +3052,13 @@ class ReleaseBundleTests(unittest.TestCase):
+         code, out, _ = self._run_cli(["status", "db-rel"])
+         self.assertEqual(code, 0)
+         self.assertIn("databases: dev -, staging STAGEDB2_UNQ, prod -", out)
+-        # A record written without a database name keeps working unchanged
++        # A record written without a database name keeps working and is rewritten with the identity.
+         st["lastRun"]["identities"] = {}
+         (bundle / "state" / "staging.json").write_text(json.dumps(st), encoding="utf-8", newline="\n")
+         code, _, err = self._run_staging("db-rel", "STAGEDB2_UNQ")
+         self.assertEqual(code, 0, err)
++        st = json.loads((bundle / "state" / "staging.json").read_text(encoding="utf-8"))
++        self.assertEqual(st["lastRun"]["identities"]["APP_CODE"]["conName"], "STAGEPDB")
+ 
+     def test_partial_record_from_another_database_refuses_resume(self) -> None:
+         bundle = self._make_two_ddl_bundle("db-partial-rel")
+@@ -2995,21 +3066,21 @@ class ReleaseBundleTests(unittest.TestCase):
+         self.assertEqual(self._stage("db-partial-rel")[0], 1)
+         partial_path = bundle / "state" / "staging.partial.json"
+         partial = json.loads(partial_path.read_text(encoding="utf-8"))
+-        self.assertEqual(partial["identities"], {"APP_CODE": {"dbUniqueName": "STAGEDB_UNQ"}})
++        self.assertEqual(partial["identities"], {"APP_CODE": {"dbUniqueName": "STAGEDB_UNQ", "conName": "STAGEPDB"}})
+         self._set_staging_db("STAGEDB2_UNQ")
+         self._fail_at(None)
+         code, _, err = self._run_staging("db-partial-rel", "STAGEDB2_UNQ", "--resume")
+         self.assertEqual(code, 1)
+         self.assertIn("--resume: releases/db-partial-rel/state/staging.partial.json was recorded on database "
+-                      "STAGEDB_UNQ (schema APP_CODE); this target is STAGEDB2_UNQ", err)
++                      "STAGEDB_UNQ (CON_NAME=STAGEPDB) (schema APP_CODE); this target is STAGEDB2_UNQ", err)
+         self.assertEqual(self._read_state()["appliedSteps"], [])
+-        # A partial record written without a database name still resumes
++        # A legacy partial record without target identity cannot authorize a resume.
+         partial.pop("identities")
+         partial_path.write_text(json.dumps(partial), encoding="utf-8", newline="\n")
+         code, _, err = self._run_staging("db-partial-rel", "STAGEDB2_UNQ", "--resume")
+-        self.assertEqual(code, 0, err)
+-        self.assertEqual(self._read_state()["appliedSteps"],
+-                         ["01-ddl/002-add-note.sql", "02-code/orders_pkg_package_body.sql"])
++        self.assertEqual(code, 1, err)
++        self.assertIn("missing DB_UNIQUE_NAME", err)
++        self.assertEqual(self._read_state()["appliedSteps"], [])
+ 
+     def test_plan_names_first_unfinished_ddl_and_flags_old_partial_records(self) -> None:
+         bundle = self._make_two_ddl_bundle("plan-age-rel")
+@@ -3152,6 +3223,44 @@ class ReleaseBundleTests(unittest.TestCase):
+         self.assertEqual(code, 1)
+         self.assertIn("differs from what staging received: 02-code/orders_pkg_package_body.sql", err)
+ 
++    def test_prod_refuses_unrehearsed_or_unrecorded_execution_plan(self) -> None:
++        self._git_init()
++        for change in ("order", "schema", "legacy"):
++            with self.subTest(change=change):
++                slug = f"prod-plan-{change}"
++                bundle = self._make_two_ddl_bundle(slug)
++                self.assertEqual(self._stage(slug)[0], 0)
++                manifest_path = bundle / "release.json"
++                state_path = bundle / "state/staging.json"
++                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
++                state = json.loads(state_path.read_text(encoding="utf-8"))
++                expected = [{"file": step["file"], "schema": step["schema"], "section": section}
++                            for section in ("ddl", "code", "ords", "verify") for step in manifest.get(section, [])]
++                self.assertEqual(state.get("executionPlan"), expected)
++                candidate = json.loads(json.dumps(manifest))
++                receipt = dict(state)
++                if change == "order":
++                    candidate["ddl"].reverse()
++                elif change == "schema":
++                    receipt["executionPlan"] = [{**expected[0], "schema": "APP_OTHER"}, *expected[1:]]
++                else:
++                    receipt.pop("executionPlan", None)
++                manifest_path.write_text(json.dumps(candidate), encoding="utf-8")
++                state_path.write_text(json.dumps(receipt), encoding="utf-8")
++                if change == "order":
++                    # A no-op staging delta must not certify the new order.
++                    self._reset_calls()
++                    code, _, err = self._stage(slug)
++                    self.assertEqual(code, 0, err)
++                    self.assertEqual(self._read_state()["appliedSteps"], [])
++                self._git_commit_all(f"changed {change} after staging")
++                code, _, err = self._run_cli([
++                    "run", slug, "--env", "prod", "--confirm-target", "PRODDB_UNQ",
++                ])
++                self.assertEqual(code, 1, err)
++                self.assertIn("execution plan", err)
++                self.assertIn("re-run staging", err)
++
+     def test_prod_no_staging_proof_records_override(self) -> None:
+         self._git_init()
+         bundle = self._make_state_bundle("prod-override-rel")
+diff --git a/tests/test_release_state.py b/tests/test_release_state.py
+index 0733704..0c25930 100644
+--- a/tests/test_release_state.py
++++ b/tests/test_release_state.py
+@@ -31,26 +31,44 @@ class ReleaseStateTests(unittest.TestCase):
+     def test_recorded_databases_skip_entries_without_a_name(self) -> None:
+         recorded = rs.recorded_databases({"A": {"dbUniqueName": "FREE"}, "B": {"dbUniqueName": ""}, "C": {}, "D": "x"})
+         self.assertEqual(recorded, {"A": "FREE"})
+-        self.assertEqual(rs.database_conflicts(recorded, {"A": "FREEX"}), [("A", "FREE", "FREEX")])
+-        self.assertEqual(rs.database_conflicts(recorded, {"A": "free"}), [])
+-        self.assertEqual(rs.database_conflicts(recorded, {}), [])
++
++    def test_database_conflicts_requires_database_and_container_per_schema(self) -> None:
++        recorded = {"A": {"dbUniqueName": "FREE", "conName": "PDB1"}}
++        self.assertEqual(rs.database_conflicts(recorded, {"A": {"dbUniqueName": "free", "conName": "pdb1"}}), [])
++        self.assertEqual(rs.database_conflicts(recorded, {"A": {"dbUniqueName": "FREE", "conName": "PDB2"}}),
++                         [("A", "FREE (CON_NAME=PDB1)", "FREE (CON_NAME=PDB2)")])
++        self.assertEqual(rs.database_conflicts({}, recorded),
++                         [("A", "missing DB_UNIQUE_NAME (missing CON_NAME)", "FREE (CON_NAME=PDB1)")])
++
++    def test_database_conflicts_legacy_state_records_match_on_database_only(self) -> None:
++        live = {"A": {"dbUniqueName": "FREE", "conName": "PDB2"}}
++        legacy = {"A": {"dbUniqueName": "free"}}
++        self.assertEqual(rs.database_conflicts(legacy, live, legacy_ok=True), [])
++        self.assertEqual(rs.database_conflicts({}, live, legacy_ok=True), [])
++        self.assertEqual(rs.database_conflicts({"A": {"dbUniqueName": "OTHER"}}, live, legacy_ok=True),
++                         [("A", "OTHER (missing CON_NAME)", "FREE (CON_NAME=PDB2)")])
++        # A record that names its container is still compared on both, and strict mode refuses legacy records.
++        self.assertEqual(len(rs.database_conflicts({"A": {"dbUniqueName": "FREE", "conName": "PDB1"}}, live,
++                                                   legacy_ok=True)), 1)
++        self.assertEqual(len(rs.database_conflicts(legacy, live)), 1)
++        self.assertEqual(rs.legacy_identity_schemas(legacy, live), ["A"])
+ 
+     def test_partial_from_another_database_keeps_no_finished_steps(self) -> None:
+         sha = _sha("ALTER TABLE t ADD (c NUMBER);\n")
+         current = {"01-ddl/001.sql": sha}
+         old = {
+             "steps": {"01-ddl/001.sql": {"sha256": sha, "at": "T", "commit": "c"}},
+-            "identities": {"APP": {"dbUniqueName": "OLD_DB"}},
++            "identities": {"APP": {"dbUniqueName": "OLD_DB", "conName": "PDB1"}},
+         }
+         other = rs.build_partial(
+             slug="rel-a", env="staging", current=current, finished=[], previous=old, at="T2", commit="c2",
+-            error="ORA-00904", identities={"APP": {"db_unique_name": "NEW_DB"}},
++            error="ORA-00904", identities={"APP": {"db_unique_name": "NEW_DB", "con_name": "PDB1"}},
+         )
+         self.assertEqual(other["steps"], {})
+-        self.assertEqual(other["identities"], {"APP": {"dbUniqueName": "NEW_DB"}})
++        self.assertEqual(other["identities"], {"APP": {"dbUniqueName": "NEW_DB", "conName": "PDB1"}})
+         same = rs.build_partial(
+             slug="rel-a", env="staging", current=current, finished=[], previous=old, at="T2", commit="c2",
+-            error="ORA-00904", identities={"APP": {"db_unique_name": "OLD_DB"}},
++            error="ORA-00904", identities={"APP": {"db_unique_name": "OLD_DB", "con_name": "PDB1"}},
+         )
+         self.assertEqual(list(same["steps"]), ["01-ddl/001.sql"])
+ 
+@@ -181,8 +199,9 @@ class ReleaseStateTests(unittest.TestCase):
+         bundle = self.root / "releases" / "rel"
+         current = {"01-ddl/a.sql": "s1", "01-ddl/b.sql": "s2", "02-code/c.sql": "s3"}
+         self.assertIsNone(rs.load_partial(bundle, "rel", "dev"))
++        identities = {"APP": {"db_unique_name": "FREE", "con_name": "PDB1"}}
+         partial = rs.build_partial(slug="rel", env="dev", current=current, finished=["01-ddl/a.sql"],
+-                                   previous=None, at="T1", commit="c1", error="ORA-00904")
++                                   previous=None, at="T1", commit="c1", error="ORA-00904", identities=identities)
+         rs.write_partial(bundle, "dev", partial)
+         loaded = rs.load_partial(bundle, "rel", "dev")
+         self.assertEqual(loaded["steps"], {"01-ddl/a.sql": {"sha256": "s1", "at": "T1", "commit": "c1"}})
+@@ -192,10 +211,10 @@ class ReleaseStateTests(unittest.TestCase):
+         self.assertEqual(rs.resumable_steps(loaded, edited, ddl), ([], ["01-ddl/a.sql"]))
+         # A second failure keeps earlier finished steps that still match and adds the new ones
+         again = rs.build_partial(slug="rel", env="dev", current=current, finished=["01-ddl/b.sql"],
+-                                 previous=loaded, at="T2", commit="c2", error="x")
++                                 previous=loaded, at="T2", commit="c2", error="x", identities=identities)
+         self.assertEqual(set(again["steps"]), {"01-ddl/a.sql", "01-ddl/b.sql"})
+         dropped = rs.build_partial(slug="rel", env="dev", current=edited, finished=[],
+-                                   previous=loaded, at="T2", commit="c2", error="x")
++                                   previous=loaded, at="T2", commit="c2", error="x", identities=identities)
+         self.assertEqual(dropped["steps"], {})
+         self.assertTrue(rs.clear_partial(bundle, "dev"))
+         self.assertFalse(rs.clear_partial(bundle, "dev"))
+diff --git a/tests/test_upgrade_apexlang.py b/tests/test_upgrade_apexlang.py
+index e6abfae..8206673 100644
+--- a/tests/test_upgrade_apexlang.py
++++ b/tests/test_upgrade_apexlang.py
+@@ -22,6 +22,7 @@ class Backend:
+         self.calls.append('drift')
+         if self.fail=='drift':raise ValueError('Builder drift')
+     def import_source(self,source):
++        self.import_attempted = True
+         self.calls.append('import')
+         if self.fail == 'interrupt':
+             raise KeyboardInterrupt
+@@ -30,7 +31,7 @@ class Backend:
+         if self.fail == 'revision':
+             self.last_revision = self.exports
+         path=self.fixture.parent/name;shutil.copytree(self.fixture,path)
+-        if self.fail=='unstable' and self.exports>1:(path/'application.apx').write_text(f'app CHANGED{self.exports} ()\n')
++        if self.fail=='unstable' and self.exports>1:(path/'application.apx').write_text(f'app CHANGED{self.exports} ()\n', encoding="utf-8")
+         if self.fail == 'translation-loss':
+             (path / 'generated-artifacts/translations.sql').write_bytes(b'corrupted repository')
+         if self.fail=='static-loss':
+@@ -48,11 +49,71 @@ class UpgradeApexlangTests(unittest.TestCase):
+         backend.target = Target("dev", "fake-dev", "DEMO", "DEMO", "development")
+         backend.workspace, backend.app_id = "TEAM", 100
+         context = backend.context()
+-        lock = (ROOT / "scripts/application_lock.sql").read_text()
++        lock = (ROOT / "scripts/application_lock.sql").read_text(encoding="utf-8")
+         predicate = re.compile(r"if (regexp_like\(.*?) then", re.DOTALL)
+         normalized = lambda source: " ".join(predicate.search(source).group(1).split())
+         self.assertEqual(normalized(context), normalized(lock))
+ 
++    def test_file_import_driver_matches_publish_sql_arguments(self):
++        import shlex
++        from types import SimpleNamespace
++        from unittest import mock
++        from scripts.db_targets import Target
++
++        with tempfile.TemporaryDirectory() as temporary:
++            root = Path(temporary)
++            backend = NativeBackend.__new__(NativeBackend)
++            backend.repo_root, backend.base = ROOT, root
++            backend.target = Target("dev", "fake-dev", "DEMO", "DEMO", "development")
++            backend.evidence, backend.app_id, backend.approved = object(), 100, "P.NONE."
++            backend.workspace = "TEAM"
++            identity = {
++                "db_unique_name": "FREE", "service_name": "service name", "container_id": "3",
++                "container_name": "FREEPDB1", "edition": "ORA$BASE", "server_host": "host",
++                "session_user": "DEMO", "current_schema": "DEMO",
++            }
++            backend.lifecycle_before = {"identity": identity}
++            imported = SimpleNamespace(output="Import successful.\nAPEX_IMPORT_VERIFIED:100\n")
++            with (
++                mock.patch("scripts.upgrade_apexlang.subprocess.run", return_value=SimpleNamespace(returncode=0)),
++                mock.patch("scripts.upgrade_apexlang.assertion_sql", return_value="-- guard"),
++                mock.patch("scripts.upgrade_apexlang.run_sqlcl", return_value=imported) as dispatch,
++            ):
++                backend.import_source(root)
++            dispatch.assert_called_once()
++            self.assertTrue(backend.import_attempted)
++            body = dispatch.call_args.args[1].read_text(encoding="utf-8")
++            args = shlex.split(next(line[1:] for line in body.splitlines() if line.startswith("@")))[1:]
++            definitions = re.findall(r"(?m)^DEFINE (\w+) = '&(\d+)'$", (ROOT / "scripts/publish_app.sql").read_text(encoding="utf-8"))
++            self.assertEqual([int(index) for _, index in definitions], list(range(1, len(args) + 1)))
++            for name, index in definitions[8:]:
++                self.assertEqual(bytes.fromhex(args[int(index) - 1]).decode(), identity[name.removeprefix("expected_")])
++
++    def test_file_import_with_missing_identity_releases_lock_before_dispatch(self):
++        from types import SimpleNamespace
++        from unittest import mock
++        from scripts.db_targets import Target
++
++        with tempfile.TemporaryDirectory() as temporary:
++            root = Path(temporary)
++            source, backend = self.fixture(root)
++            backend.repo_root, backend.base = ROOT, root
++            backend.target = Target("dev", "fake-dev", "DEMO", "DEMO", "development")
++            backend.evidence, backend.app_id, backend.approved = object(), 100, "P.NONE."
++            backend.lifecycle_before = {"identity": {}}
++            backend.capture_lifecycle = lambda _: backend.lifecycle_before
++            backend.import_source = NativeBackend.import_source.__get__(backend)
++            backend.execute = mock.Mock(side_effect=ValueError("unexpected writer dispatch"))
++            with mock.patch("scripts.upgrade_apexlang.subprocess.run", return_value=SimpleNamespace(returncode=0)):
++                with mock.patch("scripts.upgrade_apexlang.assertion_sql", return_value="-- guard"):
++                    with self.assertRaisesRegex(ValueError, "identity is incomplete"):
++                        upgrade_source(None, 100, source, "TEAM", "files", root / "run", backend=backend)
++            backend.execute.assert_not_called()
++            self.assertIn("release", backend.calls)
++            report = json.loads((root / "run/conversion.json").read_text(encoding="utf-8"))
++            self.assertFalse(report["importAttempted"])
++            self.assertFalse(report["lockRetained"])
++
+     def test_legacy_files_conversion_refuses_unqualified_overrides_before_write(self):
+         with tempfile.TemporaryDirectory() as temporary:
+             root = Path(temporary)
+@@ -71,13 +132,13 @@ class UpgradeApexlangTests(unittest.TestCase):
+             scripts.mkdir()
+             shutil.copyfile(ROOT / 'scripts/team.ps1', scripts / 'team.ps1')
+             shutil.copy2(ROOT / 'template-manifest.json', Path(temporary) / 'template-manifest.json')
+-            (scripts / 'upgrade_apexlang.ps1').write_text("Write-Output 'fixture conversion completed'\nexit 0\n")
++            (scripts / 'upgrade_apexlang.ps1').write_text("Write-Output 'fixture conversion completed'\nexit 0\n", encoding="utf-8")
+             result = subprocess.run(['pwsh', '-NoProfile', '-File', str(scripts / 'team.ps1'), 'upgrade-apexlang', '100', '--mode', 'builder'], capture_output=True, text=True)
+             self.assertIn('fixture conversion completed', result.stdout)
+             self.assertEqual(result.returncode, 0, result.stderr)
+ 
+     def test_powershell_wrapper_loads_python_resolver_in_its_own_scope(self):
+-        wrapper = (ROOT / 'scripts/upgrade_apexlang.ps1').read_text()
++        wrapper = (ROOT / 'scripts/upgrade_apexlang.ps1').read_text(encoding="utf-8")
+         load = ". (Join-Path $PSScriptRoot 'resolve_python.ps1')"
+         self.assertIn(load, wrapper)
+         self.assertLess(wrapper.index(load), wrapper.index('$python = Resolve-TeamPython'))
+@@ -86,7 +147,7 @@ class UpgradeApexlangTests(unittest.TestCase):
+         source=root/'source';canonical=root/'canonical'
+         shutil.copytree(ROOT/'tests/fixtures/apex_26_2/source_26_1',source)
+         shutil.copytree(ROOT/'tests/fixtures/apex_26_2/canonical_26_2',canonical)
+-        (source/'deployments/dev.json').write_text('{"authored":true}\n')
++        (source/'deployments/dev.json').write_text('{"authored":true}\n', encoding="utf-8")
+         return source,Backend(canonical,fail)
+ 
+     def run_upgrade(self,root,mode='builder',fail=None):
+@@ -122,7 +183,7 @@ class UpgradeApexlangTests(unittest.TestCase):
+     def test_upgrade_removes_obsolete_component_files(self):
+         with tempfile.TemporaryDirectory() as temporary:
+             source,_,stage=self.run_upgrade(Path(temporary))
+-            self.assertEqual(json.loads((stage/'.apex/apexlang.json').read_text())['mmdVersion'],'26.2.0+3479')
++            self.assertEqual(json.loads((stage/'.apex/apexlang.json').read_text(encoding="utf-8"))['mmdVersion'],'26.2.0+3479')
+             self.assertNotEqual(set(p.relative_to(source) for p in source.rglob('*.apx')),set(p.relative_to(stage) for p in stage.rglob('*.apx')))
+ 
+     def test_authored_descriptors_and_binary_assets_survive(self):
+@@ -143,7 +204,7 @@ class UpgradeApexlangTests(unittest.TestCase):
+         with tempfile.TemporaryDirectory() as temporary:
+             root = Path(temporary); source, backend = self.fixture(root)
+             shutil.rmtree(source); shutil.copytree(backend.fixture, source)
+-            page = source / 'pages/p00001-home.apx'; page.write_text(page.read_text().replace('title: Home', 'title: Required edit'))
++            page = source / 'pages/p00001-home.apx'; page.write_text(page.read_text(encoding="utf-8").replace('title: Home', 'title: Required edit'))
+             with self.assertRaisesRegex(ValueError, 'source bytes'):
+                 upgrade_source(None, 100, source, 'TEAM', 'files', root / 'run', backend=backend)
+             self.assertNotIn('release', backend.calls)
+@@ -177,7 +238,7 @@ class UpgradeApexlangTests(unittest.TestCase):
+             with self.assertRaises(KeyboardInterrupt):
+                 upgrade_source(None, 100, source, 'TEAM', 'files', root / 'run', backend=backend)
+             self.assertEqual(original, (source / 'application.apx').read_bytes())
+-            report = json.loads((root / 'run/conversion.json').read_text())
++            report = json.loads((root / 'run/conversion.json').read_text(encoding="utf-8"))
+             self.assertTrue(report['lockRetained'])
+             self.assertTrue(report['importAttempted'])
+             self.assertNotIn('release', backend.calls)
+diff --git a/tests/test_upgrade_template.py b/tests/test_upgrade_template.py
+index ce16c0f..25af42d 100644
+--- a/tests/test_upgrade_template.py
++++ b/tests/test_upgrade_template.py
+@@ -1179,6 +1179,42 @@ class UpgradeTemplateTests(unittest.TestCase):
+         self.assertIn("PLACEHOLDER AGENTS.project.md", result.stdout)
+         self.assertEqual(self.read("AGENTS.project.md"), "<!-- placeholder v2 -->\n")
+ 
++    def test_template_owned_file_becoming_placeholder_is_preserved(self) -> None:
++        self.adopt()
++        path = "scripts/old.sh"
++        manifest = {**MANIFEST, "upstream": str(self.template),
++                    "templateOwned": [name for name in MANIFEST["templateOwned"] if name != "scripts/**"]
++                    + ["scripts/tool.sh"],
++                    "projectOwned": [*MANIFEST["projectOwned"], path]}
++        self.release_v2({"template-manifest.json": json.dumps(manifest), path: "echo placeholder\n"})
++        result = self.upgrade()
++        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
++        self.assertIn(f"KEEP-PLACEHOLDER {path}", result.stdout)
++        self.assertNotIn(f"DELETE {path}", result.stdout)
++        self.assertEqual(self.read(path), "echo old\n")
++        self.assertNotIn(path, json.loads(self.read(".template-lock.json"))["files"])
++
++    def test_apply_refuses_delete_conflicting_with_placeholder(self) -> None:
++        path = "scripts/old.sh"
++        digest = hashlib.sha256((self.project / path).read_bytes()).hexdigest()
++        actions = [upgrade_engine.Action("DELETE", path, digest),
++                   upgrade_engine.Action("KEEP-PLACEHOLDER", path, digest)]
++        with self.assertRaisesRegex(upgrade_engine.UpgradeError, "placeholder"):
++            upgrade_engine.apply_actions(self.project, self.template, actions, str(self.template), "commit", {})
++        self.assertEqual(self.read(path), "echo old\n")
++
++    def test_interrupted_post_upgrade_refresh_reports_installed_files(self) -> None:
++        self.adopt()
++        self.release_v2({"scripts/tool.sh": "echo v2\n"})
++        errors = io.StringIO()
++        with patch.object(upgrade_engine, "_post_upgrade_sync", side_effect=KeyboardInterrupt):
++            with contextlib.redirect_stderr(errors), contextlib.redirect_stdout(io.StringIO()):
++                result = upgrade_engine.main(["--project-root", str(self.project), "--source", str(self.template)])
++        self.assertEqual(result, 130, errors.getvalue())
++        self.assertEqual(self.read("scripts/tool.sh"), "echo v2\n")
++        self.assertIn("upgrade was installed", errors.getvalue())
++        self.assertIn("refresh was interrupted", errors.getvalue())
++
+     def test_files_removed_upstream_are_deleted_only_when_unmodified(self) -> None:
+         self.adopt()
+         write(self.project, {"scripts/tool.sh": "echo ours\n"})
+diff --git a/tests/test_workflow_skills.py b/tests/test_workflow_skills.py
+index 227c77f..683bddf 100644
+--- a/tests/test_workflow_skills.py
++++ b/tests/test_workflow_skills.py
+@@ -204,6 +204,22 @@ class WorkflowSkillsTests(unittest.TestCase):
+         self.assertEqual(workflow_skills.status(self.root)["issues"], [])
+         self.assertFalse((self.root / ".claude/skills/tdd").exists())
+ 
++    def test_interrupt_after_new_skill_rename_removes_it_and_allows_retry(self):
++        target = (self.root / ".agents/skills/brainstorming").resolve()
++        rename = Path.rename
++
++        def interrupt_after_rename(path, destination):
++            result = rename(path, destination)
++            if result.resolve() == target:
++                raise KeyboardInterrupt
++            return result
++
++        with patch.object(Path, "rename", interrupt_after_rename), self.assertRaises(KeyboardInterrupt):
++            self.setup("superpowers")
++        self.assertFalse(target.exists())
++        self.assertEqual(workflow_skills.status(self.root)["selection"], "none")
++        self.assertEqual(self.setup("superpowers")["selection"], "superpowers")
++
+     def test_interrupt_after_skill_rename_restores_the_backup(self):
+         self.setup("superpowers")
+         original = (self.root / ".agents/skills/brainstorming/SKILL.md").read_bytes()
