@@ -65,7 +65,7 @@ class GraphifyProjectTests(unittest.TestCase):
 
     def test_existing_graph_without_local_environment_needs_attention(self):
         graph=self.proj_a/'graphify-out';graph.mkdir()
-        (graph/'graph.json').write_text('{"nodes":[]}')
+        (graph/'graph.json').write_text('{"nodes":[]}', encoding="utf-8")
         self.assertEqual(inspect_graphify(self.proj_a)['status'],'stale')
 
     def test_extract_requires_output_and_resolves_relative_output_from_project_root(self):
@@ -440,6 +440,27 @@ class GraphifyProjectTests(unittest.TestCase):
         result2 = inspect_graphify(self.proj_a)
         self.assertEqual(result2["status"], "current")
         self.assertTrue(result2.get("is_graph_current", False))
+
+    def test_deleted_or_ineligible_domain_nodes_refuse_refresh_and_offline_verify(self) -> None:
+        from scripts import graphify_project as project
+        from scripts.setup_graphify_apx import patch_graphify_dir
+        pkg_dir = self.write_mock_env(project_graphify_environment(self.proj_a))
+        self.assertTrue(patch_graphify_dir(pkg_dir, repo_root=self.proj_a))
+        (self.proj_a / "database").mkdir()
+        (self.proj_a / "database/notes.txt").write_text("outside eligible suffixes", encoding="utf-8")
+        out = self.proj_a / "graphify-out"
+        out.mkdir()
+        for stale_source in ("database/deleted.sql", "database/notes.txt"):
+            with self.subTest(stale_source=stale_source):
+                (out / "graph.json").write_text(json.dumps({"nodes": [{"id": "stale", "source_file": stale_source}]}), encoding="utf-8")
+                scan = mock.Mock(returncode=0, stdout=json.dumps({"files": [], "walk_errors": []}))
+                with mock.patch.object(project.subprocess, "run", return_value=scan):
+                    with self.assertRaisesRegex(ValueError, stale_source):
+                        project.refresh_corpus_receipt(self.proj_a)
+                with mock.patch.object(project, "_receipt_sources", return_value=set()):
+                    result = project.inspect_graphify(self.proj_a)
+                self.assertEqual(result["status"], "stale")
+                self.assertTrue(any(stale_source in reason for reason in result["reasons"]), result["reasons"])
 
     def test_inspect_graphify_stale_when_graph_schema_malformed(self) -> None:
         env_path = project_graphify_environment(self.proj_a)

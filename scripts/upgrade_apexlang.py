@@ -95,13 +95,16 @@ end;
 /
 '''
 
-    def execute(self, name, body, *, sentinel=None, export_schema=None):
+    def execute(self, name, body, *, sentinel=None, export_schema=None, writes=False):
         directory = self.base / "runs" / name
         directory.mkdir(parents=True, mode=0o700)
         if export_schema is not None:
             (directory / "apps" / export_schema).mkdir(parents=True)
         driver = directory / "driver.sql"
         driver.write_text(self.context() + body, encoding="utf-8")
+        # ASHARIF 2026-12-03: preserve the lock only once the writer can reach the target.
+        if writes:
+            self.import_attempted = True
         result = run_sqlcl(self.target, driver, directory)
         if re.search(r"(?im)^\s*(?:Unknown Command|Error starting at line|Error report -|(?:ORA|PLS|SP2|TNS|SQL)-\d+:)", result.output):
             raise ValueError(f"conversion SQLcl phase failed; inspect private diagnostics: {directory}")
@@ -151,8 +154,18 @@ end;
         assertion = self.base / "assert-lock.sql"
         assertion.write_text(assertion_sql(self.target, self.evidence), encoding="utf-8")
         t = self.target
-        body = "set define on\n@" + quoted(self.repo_root / "scripts/publish_app.sql") + " " + " ".join((t.schema, t.classification, t.expected_user, quoted(source), quoted(source / "deployments/dev.json"), str(self.app_id), self.approved, quoted(assertion))) + "\n"
-        _, result = self.execute("import", body, sentinel=f"APEX_IMPORT_VERIFIED:{self.app_id}")
+        # ASHARIF 2026-12-03: match the full publish driver's positional UTF-8 hex identity.
+        identity = getattr(self, "lifecycle_before", {}).get("identity", {})
+        fields = ("db_unique_name", "service_name", "container_id", "container_name",
+                  "edition", "server_host", "session_user", "current_schema")
+        values = [identity.get(field) for field in fields]
+        if any(not isinstance(value, str) or not value.strip() for value in values):
+            raise ValueError("pre-publication identity is incomplete")
+        arguments = [t.schema, t.classification, t.expected_user, quoted(source),
+                     quoted(source / "deployments/dev.json"), str(self.app_id), self.approved, quoted(assertion)]
+        arguments.extend(value.encode("utf-8").hex().upper() for value in values)
+        body = "set define on\n@" + quoted(self.repo_root / "scripts/publish_app.sql") + " " + " ".join(arguments) + "\n"
+        _, result = self.execute("import", body, sentinel=f"APEX_IMPORT_VERIFIED:{self.app_id}", writes=True)
         if "Import successful." not in [line.strip() for line in result.output.splitlines()]:
             raise ValueError("files conversion import result unknown; native lock and original baseline retained")
 
@@ -177,7 +190,8 @@ end;
         observe_deployment(self.last_observation, exported / "deployments/default.json", self.descriptor)
 
     def capture_lifecycle(self, run_dir):
-        return capture_lifecycle(self.target, self.workspace, self.app_id, run_dir)
+        self.lifecycle_before = capture_lifecycle(self.target, self.workspace, self.app_id, run_dir)
+        return self.lifecycle_before
 
     def restore_lifecycle(self, before, run_dir):
         return restore_automations(self.target, self.workspace, self.app_id, before, run_dir)
@@ -258,8 +272,11 @@ def upgrade_source(target, app_id: int, source_dir: Path, workspace: str,
             if lifecycle_capture is not None:
                 lifecycle_before = lifecycle_capture(run_dir / "lifecycle-before")
                 report["lifecycleStatus"] = "captured"
-            report["importAttempted"] = True
-            backend.import_source(staged_input)
+            backend.import_attempted = False
+            try:
+                backend.import_source(staged_input)
+            finally:
+                report["importAttempted"] = backend.import_attempted
             if lifecycle_before is not None:
                 lifecycle_restore = getattr(backend, "restore_lifecycle", None)
                 if lifecycle_restore is None:

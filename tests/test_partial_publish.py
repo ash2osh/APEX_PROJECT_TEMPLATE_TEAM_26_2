@@ -21,12 +21,12 @@ class PartialPublishTests(unittest.TestCase):
             root = Path(temporary); source, _ = self.fixture(root)
             with self.assertRaisesRegex(ValueError, 'coordinated'):
                 require_no_notice_cutoff(source)
-            d = source / 'deployments/default.json'; data = json.loads(d.read_text())
-            data['app']['sessionStateProtection']['allowUrlsCreatedAfter'] = '2026-10-01T00:00:00'; d.write_text(json.dumps(data))
-            app = source / 'application.apx'; app.write_text(app.read_text().replace('    security {', '    sessionStateProtection {\n        allowUrlsCreatedAfter: "2026-10-01T00:00:00"\n    }\n    security {'))
+            d = source / 'deployments/default.json'; data = json.loads(d.read_text(encoding="utf-8"))
+            data['app']['sessionStateProtection']['allowUrlsCreatedAfter'] = '2026-10-01T00:00:00'; d.write_text(json.dumps(data), encoding="utf-8")
+            app = source / 'application.apx'; app.write_text(app.read_text(encoding="utf-8").replace('    security {', '    sessionStateProtection {\n        allowUrlsCreatedAfter: "2026-10-01T00:00:00"\n    }\n    security {'))
             require_no_notice_cutoff(source, data)
-            data['app']['sessionStateProtection']['allowUrlsCreatedAfter'] = '2026-10-02T00:00:00'; d.write_text(json.dumps(data))
-            configured = json.loads((source / 'deployments/dev.json').read_text())
+            data['app']['sessionStateProtection']['allowUrlsCreatedAfter'] = '2026-10-02T00:00:00'; d.write_text(json.dumps(data), encoding="utf-8")
+            configured = json.loads((source / 'deployments/dev.json').read_text(encoding="utf-8"))
             configured['app']['sessionStateProtection'] = {'allowUrlsCreatedAfter': '2026-10-01T00:00:00'}
             with self.assertRaises(ValueError): require_no_notice_cutoff(source, configured)
 
@@ -34,9 +34,9 @@ class PartialPublishTests(unittest.TestCase):
         from scripts.partial_publish import require_no_notice_cutoff
         with tempfile.TemporaryDirectory() as temporary:
             source, _ = self.fixture(Path(temporary))
-            d = source / 'deployments/default.json'; data = json.loads(d.read_text())
+            d = source / 'deployments/default.json'; data = json.loads(d.read_text(encoding="utf-8"))
             data['app']['sessionStateProtection']['allowUrlsCreatedAfter'] = '2026-10-01T00:00:00'
-            d.write_text(json.dumps(data))
+            d.write_text(json.dumps(data), encoding="utf-8")
             configured = json.loads(json.dumps(data))
             configured['app']['sessionStateProtection'].pop('checksumSalt')
             with self.assertRaisesRegex(ValueError, 'explicit.*salt'):
@@ -47,7 +47,7 @@ class PartialPublishTests(unittest.TestCase):
         shutil.copytree(ROOT / 'tests/fixtures/apex_26_2/canonical_26_2', source)
         from scripts.upgrade_apexlang import normalize_source
         normalize_source(source)
-        (source / 'deployments/dev.json').write_text('{"workspace":{"name":"DEMO"},"app":{"id":100,"databaseSession":{"parsingSchema":"DEMO"}}}\n')
+        (source / 'deployments/dev.json').write_text('{"workspace":{"name":"DEMO"},"app":{"id":100,"databaseSession":{"parsingSchema":"DEMO"}}}\n', encoding="utf-8")
         return source, tree_hashes(source)
 
     def test_only_existing_non_global_pages_can_be_selected(self):
@@ -61,10 +61,10 @@ class PartialPublishTests(unittest.TestCase):
         for change in ('edit', 'add', 'delete', 'descriptor', 'binary'):
             with self.subTest(change=change), tempfile.TemporaryDirectory() as temporary:
                 source, baseline = self.fixture(Path(temporary))
-                if change == 'edit': (source / 'pages/p09999-login.apx').write_text('page 9999 (title: Dirty)\n')
-                if change == 'add': (source / 'pages/new.apx').write_text('page 2 ()\n')
+                if change == 'edit': (source / 'pages/p09999-login.apx').write_text('page 9999 (title: Dirty)\n', encoding="utf-8")
+                if change == 'add': (source / 'pages/new.apx').write_text('page 2 ()\n', encoding="utf-8")
                 if change == 'delete': (source / 'pages/p09999-login.apx').unlink()
-                if change == 'descriptor': (source / 'deployments/dev.json').write_text('{}')
+                if change == 'descriptor': (source / 'deployments/dev.json').write_text('{}', encoding="utf-8")
                 if change == 'binary': next(source.rglob('*.png')).write_bytes(b'changed')
                 with self.assertRaisesRegex(ValueError, 'unselected'):
                     select_page_files(source, ['pages/p00001-home.apx'], baseline)
@@ -78,7 +78,7 @@ class PartialPublishTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             source, baseline = self.fixture(Path(temporary))
             login = source / 'pages/p09999-login.apx'
-            login.write_text(login.read_text().replace('page 9999 (', 'page 1 (', 1))
+            login.write_text(login.read_text(encoding="utf-8").replace('page 9999 (', 'page 1 (', 1))
             with self.assertRaisesRegex(ValueError, 'ambiguous'):
                 select_page_files(source, ['pages/p00001-home.apx', 'pages/p09999-login.apx'], baseline)
 
@@ -86,7 +86,7 @@ class PartialPublishTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             source, baseline = self.fixture(Path(temporary))
             page = source / 'pages/p00001-home.apx'
-            page.write_text(page.read_text() + '\nbuildOption hidden-global (\n    name: Hidden global change\n)\n')
+            page.write_text(page.read_text(encoding="utf-8") + '\nbuildOption hidden-global (\n    name: Hidden global change\n)\n')
             with self.assertRaisesRegex(ValueError, 'page-only'):
                 select_page_files(source, ['pages/p00001-home.apx'], baseline)
 
@@ -94,8 +94,8 @@ class PartialPublishTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); source, baseline = self.fixture(root)
             live = root / 'live'; shutil.copytree(source, live)
-            selected = source / 'pages/p00001-home.apx'; selected.write_text(selected.read_text().replace('title: Home', 'title: My change'))
-            unrelated = live / 'pages/p09999-login.apx'; unrelated.write_text(unrelated.read_text().replace('name: Login Page', 'name: Teammate change'))
+            selected = source / 'pages/p00001-home.apx'; selected.write_text(selected.read_text(encoding="utf-8").replace('title: Home', 'title: My change'))
+            unrelated = live / 'pages/p09999-login.apx'; unrelated.write_text(unrelated.read_text(encoding="utf-8").replace('name: Login Page', 'name: Teammate change'))
             files = select_page_files(source, ['pages/p00001-home.apx'], baseline)
             require_selected_pages_unchanged(live, files, baseline)
             stage = stage_partial_source(live, source, files, root / 'stage')
@@ -108,7 +108,7 @@ class PartialPublishTests(unittest.TestCase):
             root = Path(temporary); source, baseline = self.fixture(root)
             files = select_page_files(source, ['pages/p00001-home.apx'], baseline)
             live = root / 'live'; shutil.copytree(source, live)
-            (live / 'pages/p00001-home.apx').write_text('page 1 (title: Other editor)\n')
+            (live / 'pages/p00001-home.apx').write_text('page 1 (title: Other editor)\n', encoding="utf-8")
             with self.assertRaisesRegex(ValueError, 'selected page'):
                 require_selected_pages_unchanged(live, files, baseline)
 
@@ -134,7 +134,7 @@ class PartialPublishTests(unittest.TestCase):
             root = Path(temporary); source, baseline = self.fixture(root)
             live = root / 'live'; shutil.copytree(source, live)
             selected = source / 'pages/p00001-home.apx'
-            selected.write_text(selected.read_text().replace('alias: HOME', 'alias: RENAMED'))
+            selected.write_text(selected.read_text(encoding="utf-8").replace('alias: HOME', 'alias: RENAMED'))
             with self.assertRaisesRegex(ValueError, 'alias'):
                 require_selected_pages_unchanged(live, (selected,), baseline)
 
@@ -143,7 +143,7 @@ class PartialPublishTests(unittest.TestCase):
             root = Path(temporary); source, _ = self.fixture(root)
             observed = root / 'observed'; shutil.copytree(source, observed)
             verify_partial_source(source, observed, None)
-            (observed / 'shared-components/build-options.apx').write_text('buildOption unexpected ()\n')
+            (observed / 'shared-components/build-options.apx').write_text('buildOption unexpected ()\n', encoding="utf-8")
             with self.assertRaisesRegex(ValueError, 'source'):
                 verify_partial_source(source, observed, None)
 
@@ -151,12 +151,12 @@ class PartialPublishTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); source, _ = self.fixture(root)
             observed = root / 'observed'; shutil.copytree(source, observed)
-            d = observed / 'deployments/default.json'; data = json.loads(d.read_text())
-            data['app'].setdefault('sessionStateProtection', {})['allowUrlsCreatedAfter'] = '2026-10-08T12:30:00'; d.write_text(json.dumps(data))
+            d = observed / 'deployments/default.json'; data = json.loads(d.read_text(encoding="utf-8"))
+            data['app'].setdefault('sessionStateProtection', {})['allowUrlsCreatedAfter'] = '2026-10-08T12:30:00'; d.write_text(json.dumps(data), encoding="utf-8")
             verify_partial_source(source, observed, '2026-10-08T12:30:00')
             with self.assertRaisesRegex(ValueError, 'cutoff'):
                 verify_partial_source(source, observed, '2026-10-08T12:30:01')
-            data['app']['runtime'] = {'debugging': False}; d.write_text(json.dumps(data))
+            data['app']['runtime'] = {'debugging': False}; d.write_text(json.dumps(data), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, 'deployment'):
                 verify_partial_source(source, observed, '2026-10-08T12:30:00')
 
@@ -175,25 +175,25 @@ class VerifiedSourceReplacementTests(unittest.TestCase):
                         if (ROOT / 'scripts' / name).exists(): shutil.copyfile(ROOT / 'scripts' / name, scripts / name)
                     shutil.copy2(ROOT / 'template-manifest.json', root / 'template-manifest.json')
                     source = root / 'apps/DEMO/100'; source.mkdir(parents=True)
-                    (source / 'application.apx').write_text('original\n')
+                    (source / 'application.apx').write_text('original\n', encoding="utf-8")
                     subprocess.run(['git', 'init', '-q', str(root)], check=True)
                     subprocess.run(['git', '-C', str(root), 'add', 'apps'], check=True)
                     subprocess.run(['git', '-C', str(root), '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'commit', '-qm', 'Fixture'], check=True)
-                    (source / 'application.apx').write_text('reviewed edit\n')
+                    (source / 'application.apx').write_text('reviewed edit\n', encoding="utf-8")
                     stage = root / 'scratch/stage'; stage.mkdir(parents=True)
-                    (stage / 'application.apx').write_text('verified canonical edit\n')
+                    (stage / 'application.apx').write_text('verified canonical edit\n', encoding="utf-8")
                     receipt = root / 'scratch/source.json'
-                    receipt.write_text(json.dumps({'schemaVersion': 1, 'relativeDirectory': 'apps/DEMO/100', 'sourceFiles': tree_hashes(source), 'baselineHash': None}))
-                    if stale: (source / 'application.apx').write_text('new unpublished edit\n')
+                    receipt.write_text(json.dumps({'schemaVersion': 1, 'relativeDirectory': 'apps/DEMO/100', 'sourceFiles': tree_hashes(source), 'baselineHash': None}), encoding="utf-8")
+                    if stale: (source / 'application.apx').write_text('new unpublished edit\n', encoding="utf-8")
                     command = [BASH, str(scripts / 'replace_mirror.sh'), '--verified-source', str(receipt), str(stage), 'apps/DEMO/100'] if engine == 'bash' else ['pwsh', '-NoProfile', '-File', str(scripts / 'replace_mirror.ps1'), '-VerifiedSource', str(receipt), str(stage), 'apps/DEMO/100']
                     result = subprocess.run(command, cwd=root, capture_output=True, text=True)
                     if stale:
                         self.assertNotEqual(result.returncode, 0)
                         self.assertIn('source changed', result.stdout + result.stderr)
-                        self.assertEqual((source / 'application.apx').read_text(), 'new unpublished edit\n')
+                        self.assertEqual((source / 'application.apx').read_text(encoding="utf-8"), 'new unpublished edit\n')
                     else:
                         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                        self.assertEqual((source / 'application.apx').read_text(), 'verified canonical edit\n')
+                        self.assertEqual((source / 'application.apx').read_text(encoding="utf-8"), 'verified canonical edit\n')
 
 class PartialBackend:
     def __init__(self, root, live, fail=None):
@@ -229,6 +229,7 @@ class PartialBackend:
         self.calls.append('compile')
         if self.fail == 'compile': raise ValueError('merged references invalid')
     def import_pages(self, stage, selected, version, locks):
+        self.import_attempted = True
         from scripts.record_export_state import AppState
         self.calls.append('import')
         if self.fail == 'import': raise ValueError('import result unknown')
@@ -236,7 +237,7 @@ class PartialBackend:
         shutil.rmtree(self.live); shutil.copytree(stage, self.live)
         self.last_revision = AppState(True, None, 'Unexpected version' if self.fail == 'version' else version)
         if self.fail == 'page-lock': self.last_page_locks = []
-        if self.fail == 'unselected': (self.live / 'page-groups.apx').write_text('unexpected source\n')
+        if self.fail == 'unselected': (self.live / 'page-groups.apx').write_text('unexpected source\n', encoding="utf-8")
 
 
 class PartialWorkflowTests(unittest.TestCase):
@@ -250,7 +251,7 @@ class PartialWorkflowTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'lifecycle'):
                     publish_partial(source,100,['pages/p00001-home.apx'],'DEMO',root/'run',backend,'ALICE')
                 self.assertEqual((source/'apex-team-export.json').read_bytes(),baseline)
-                report=json.loads((root/'run/partial.json').read_text())
+                report=json.loads((root/'run/partial.json').read_text(encoding="utf-8"))
                 self.assertEqual(report['lockRetained'],failure=='lifecycle-after')
                 self.assertEqual(report['sourceVerified'],failure=='lifecycle-after')
                 self.assertEqual('import' in backend.calls,failure=='lifecycle-after')
@@ -261,7 +262,7 @@ class PartialWorkflowTests(unittest.TestCase):
             publish_partial(source,100,['pages/p00001-home.apx'],'DEMO',root/'run',backend,'ALICE')
             self.assertLess(backend.calls.index('import'),backend.calls.index('automation-restore'))
             self.assertLess(backend.calls.index('automation-restore'),backend.calls.index('export', backend.calls.index('import')))
-            report=json.loads((root/'run/partial.json').read_text())
+            report=json.loads((root/'run/partial.json').read_text(encoding="utf-8"))
             self.assertEqual(report['automationRestoreStatus'],'pass')
     def prepare(self, root, fail=None, no_notice=False):
         from scripts.record_export_state import marker_payload, AppState
@@ -269,20 +270,20 @@ class PartialWorkflowTests(unittest.TestCase):
         locks = []
         if no_notice:
             for file in ('deployments/dev.json', 'deployments/default.json'):
-                path = source / file; data = json.loads(path.read_text())
+                path = source / file; data = json.loads(path.read_text(encoding="utf-8"))
                 data['app'].setdefault('sessionStateProtection', {}).update({'allowUrlsCreatedAfter': '2026-10-01T00:00:00', 'checksumSalt': '0' * 64})
-                path.write_text(json.dumps(data))
+                path.write_text(json.dumps(data), encoding="utf-8")
             locks = [{'applicationId': 100, 'workspace': 'DEMO', 'pageId': 1, 'lockId': 123456, 'owner': 'DEMO', 'comment': 'Acquired before editing', 'lockedOn': '2026-10-08T12:30:00'}]
-        (source / 'apex-team-export.json').write_text(json.dumps(marker_payload(100, AppState(True, None, 'Release 1.0'), source, locks)))
+        (source / 'apex-team-export.json').write_text(json.dumps(marker_payload(100, AppState(True, None, 'Release 1.0'), source, locks)), encoding="utf-8")
         live = root / 'live'; shutil.copytree(source, live)
         (live / 'apex-team-export.json').unlink()
         app = live / 'application.apx'
         import re
-        app.write_text(re.sub(r'(?m)^(    name:.*)$', r'\1\n    version: "Current live base"', app.read_text(), count=1))
-        page = source / 'pages/p00001-home.apx'; page.write_text(page.read_text().replace('title: Home', 'title: My edit'))
+        app.write_text(re.sub(r'(?m)^(    name:.*)$', r'\1\n    version: "Current live base"', app.read_text(encoding="utf-8"), count=1))
+        page = source / 'pages/p00001-home.apx'; page.write_text(page.read_text(encoding="utf-8").replace('title: Home', 'title: My edit'))
         backend = PartialBackend(root, live, fail)
         backend.last_page_locks = locks
-        backend.descriptor = json.loads((source / 'deployments/dev.json').read_text())
+        backend.descriptor = json.loads((source / 'deployments/dev.json').read_text(encoding="utf-8"))
         return source, backend
 
     def test_no_team_notice_requires_baseline_locks_with_unchanged_identity(self):
@@ -297,7 +298,7 @@ class PartialWorkflowTests(unittest.TestCase):
                     self.assertNotIn('import', backend.calls)
                 else:
                     publish_partial(source, 100, ['pages/p00001-home.apx'], 'DEMO', root / 'run', backend, 'ALICE', no_team_notice=True)
-                    self.assertTrue(json.loads((root / 'run/partial.json').read_text())['noTeamNoticeEligible'])
+                    self.assertTrue(json.loads((root / 'run/partial.json').read_text(encoding="utf-8"))['noTeamNoticeEligible'])
 
     def test_notice_refuses_missing_foreign_or_changed_lock_before_import(self):
         from scripts.partial_publish import publish_partial
@@ -309,7 +310,7 @@ class PartialWorkflowTests(unittest.TestCase):
                 if changed == 'comment': backend.last_page_locks[0]['comment'] = 'Replaced comment'
                 if changed == 'time': backend.last_page_locks[0]['lockedOn'] = '2026-10-08T12:30:01'
                 if changed == 'baseline':
-                    p = source / 'apex-team-export.json'; data = json.loads(p.read_text()); data.pop('pageLocks'); p.write_text(json.dumps(data))
+                    p = source / 'apex-team-export.json'; data = json.loads(p.read_text(encoding="utf-8")); data.pop('pageLocks'); p.write_text(json.dumps(data), encoding="utf-8")
                 marker = (source / 'apex-team-export.json').read_bytes()
                 with self.assertRaises(ValueError):
                     publish_partial(source, 100, ['pages/p00001-home.apx'], 'DEMO', root / 'run', backend, 'ALICE', no_team_notice=True)
@@ -334,7 +335,7 @@ class PartialWorkflowTests(unittest.TestCase):
                 publish_partial(source, 100, ['pages/p00001-home.apx'], 'DEMO', root / 'run', backend, 'ALICE', no_team_notice=True)
             self.assertEqual((source / 'apex-team-export.json').read_bytes(), marker)
             self.assertNotIn('release', backend.calls)
-            self.assertTrue(json.loads((root / 'run/partial.json').read_text())['lockRetained'])
+            self.assertTrue(json.loads((root / 'run/partial.json').read_text(encoding="utf-8"))['lockRetained'])
 
     def test_success_stamps_fresh_version_and_keeps_original_until_installation(self):
         from scripts.partial_publish import publish_partial
@@ -343,8 +344,8 @@ class PartialWorkflowTests(unittest.TestCase):
             original = tree_hashes(source)
             result = publish_partial(source, 100, ['pages/p00001-home.apx'], 'DEMO', root / 'run', backend, 'ALICE')
             self.assertEqual(tree_hashes(source), original)
-            self.assertIn('Current live base [ALICE-', (result / 'application.apx').read_text())
-            self.assertEqual(json.loads((result / 'apex-team-export.json').read_text())['schemaVersion'], 2)
+            self.assertIn('Current live base [ALICE-', (result / 'application.apx').read_text(encoding="utf-8"))
+            self.assertEqual(json.loads((result / 'apex-team-export.json').read_text(encoding="utf-8"))['schemaVersion'], 2)
             self.assertIn('release', backend.calls)
             self.assertLess(backend.calls.index('compile'), backend.calls.index('import'))
 
@@ -376,10 +377,28 @@ class PartialWorkflowTests(unittest.TestCase):
                 with mock.patch.object(partial_module, 'tree_hashes', counting_hashes(counted, tree_hashes)):
                     publish_partial(source, 100, ['pages/p00001-home.apx'], 'DEMO', root / 'run', backend, 'ALICE')
                 counts[label] = len(counted)
-                report = json.loads((root / 'run/partial.json').read_text())
+                report = json.loads((root / 'run/partial.json').read_text(encoding="utf-8"))
                 self.assertEqual(report['status'], 'verified')
                 self.assertEqual(report['changedLiveFiles'], sorted(['application.apx', *extra_names]))
         self.assertEqual(counts['few'], counts['many'], counts)
+
+    def test_final_read_only_lock_failure_releases_application_lock(self):
+        from unittest import mock
+        from scripts.partial_publish import NativePartialBackend, publish_partial
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source, backend = self.prepare(root)
+            backend.import_pages = NativePartialBackend.import_pages.__get__(backend)
+            backend.read_locks = mock.Mock(side_effect=ValueError("final lock read failed"))
+            backend.execute = mock.Mock()
+            with self.assertRaisesRegex(ValueError, "final lock read failed"):
+                publish_partial(source, 100, ["pages/p00001-home.apx"], "DEMO", root / "run", backend, "ALICE")
+            backend.execute.assert_not_called()
+            self.assertIn("release", backend.calls)
+            report = json.loads((root / "run/partial.json").read_text(encoding="utf-8"))
+            self.assertFalse(report["importAttempted"])
+            self.assertFalse(report["lockRetained"])
 
     def test_prewrite_failure_releases_but_unknown_write_retains_native_lock(self):
         from scripts.partial_publish import publish_partial
@@ -392,7 +411,7 @@ class PartialWorkflowTests(unittest.TestCase):
                 self.assertEqual(tree_hashes(source), original)
                 self.assertEqual((source / 'apex-team-export.json').read_bytes(), marker)
                 self.assertEqual('release' in backend.calls, failure == 'compile')
-                self.assertEqual(json.loads((root / 'run/partial.json').read_text())['lockRetained'], failure != 'compile')
+                self.assertEqual(json.loads((root / 'run/partial.json').read_text(encoding="utf-8"))['lockRetained'], failure != 'compile')
 
 class PartialDriverTests(unittest.TestCase):
     fixture = PartialPublishTests.fixture

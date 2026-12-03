@@ -329,6 +329,7 @@ import_running=false
 lock_recovery=""
 lock_held=false
 import_attempted=false
+baseline_pending=false
 # Set when the pre-publication lifecycle observation fails. Its message names the SQLcl diagnostics file,
 # so the scratch folder is kept for that file rather than deleted under the message.
 lifecycle_diagnostics=false
@@ -363,7 +364,7 @@ cleanup() {
         lock_held=false
       fi
     fi
-    if [ "$lock_held" = true ] || [ "$import_attempted" = true ] && [ -f "$lock_recovery/recovery.json" ]; then
+    if [ "$baseline_pending" = false ] && { [ "$lock_held" = true ] || [ "$import_attempted" = true ]; } && [ -f "$lock_recovery/recovery.json" ]; then
       printf 'publish: preserve lock recovery evidence at %s; inspect the live application and coordinate recovery before app-unlock.\n' "$lock_recovery/recovery.json" >&2
     fi
   fi
@@ -413,7 +414,10 @@ cleanup() {
       fi
     fi
   done
-  if [ "$import_attempted" = true ]; then
+  if [ "$baseline_pending" = true ]; then
+    printf 'publish: target import verified.\n' >&2
+    printf 'publish: local baseline was NOT recorded; diagnostics retained at %s\n' "$staging_dir" >&2
+  elif [ "$import_attempted" = true ]; then
     printf 'publish: unverified import diagnostics retained at %s\n' "$staging_dir" >&2
   elif [ "$lifecycle_diagnostics" = true ]; then
     printf 'publish: lifecycle diagnostics retained at %s\n' "$staging_dir" >&2
@@ -675,8 +679,11 @@ if [ "$app_environment" = dev ]; then
   python3 "$REPO_ROOT/scripts/application_lock.py" check "${lock_args[@]}"
   python3 "$REPO_ROOT/scripts/application_lock.py" release "${lock_args[@]}"
   lock_held=false
-  import_attempted=false
+  # ASHARIF 2026-12-03: keep verified import evidence until the local baseline is recorded.
+  baseline_pending=true
+  import_unverified=false
   python3 "$REPO_ROOT/scripts/verify_publish_state.py" "${verify_args[@]}" "${stability_args[@]}" --record-baseline
+  baseline_pending=false
 fi
 # Staging and production have no application lock block above; the import is verified here too (B3).
 import_attempted=false

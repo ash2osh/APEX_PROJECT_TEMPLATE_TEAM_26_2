@@ -22,6 +22,7 @@ class Backend:
         self.calls.append('drift')
         if self.fail=='drift':raise ValueError('Builder drift')
     def import_source(self,source):
+        self.import_attempted = True
         self.calls.append('import')
         if self.fail == 'interrupt':
             raise KeyboardInterrupt
@@ -30,7 +31,7 @@ class Backend:
         if self.fail == 'revision':
             self.last_revision = self.exports
         path=self.fixture.parent/name;shutil.copytree(self.fixture,path)
-        if self.fail=='unstable' and self.exports>1:(path/'application.apx').write_text(f'app CHANGED{self.exports} ()\n')
+        if self.fail=='unstable' and self.exports>1:(path/'application.apx').write_text(f'app CHANGED{self.exports} ()\n', encoding="utf-8")
         if self.fail == 'translation-loss':
             (path / 'generated-artifacts/translations.sql').write_bytes(b'corrupted repository')
         if self.fail=='static-loss':
@@ -48,10 +49,70 @@ class UpgradeApexlangTests(unittest.TestCase):
         backend.target = Target("dev", "fake-dev", "DEMO", "DEMO", "development")
         backend.workspace, backend.app_id = "TEAM", 100
         context = backend.context()
-        lock = (ROOT / "scripts/application_lock.sql").read_text()
+        lock = (ROOT / "scripts/application_lock.sql").read_text(encoding="utf-8")
         predicate = re.compile(r"if (regexp_like\(.*?) then", re.DOTALL)
         normalized = lambda source: " ".join(predicate.search(source).group(1).split())
         self.assertEqual(normalized(context), normalized(lock))
+
+    def test_file_import_driver_matches_publish_sql_arguments(self):
+        import shlex
+        from types import SimpleNamespace
+        from unittest import mock
+        from scripts.db_targets import Target
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            backend = NativeBackend.__new__(NativeBackend)
+            backend.repo_root, backend.base = ROOT, root
+            backend.target = Target("dev", "fake-dev", "DEMO", "DEMO", "development")
+            backend.evidence, backend.app_id, backend.approved = object(), 100, "P.NONE."
+            backend.workspace = "TEAM"
+            identity = {
+                "db_unique_name": "FREE", "service_name": "service name", "container_id": "3",
+                "container_name": "FREEPDB1", "edition": "ORA$BASE", "server_host": "host",
+                "session_user": "DEMO", "current_schema": "DEMO",
+            }
+            backend.lifecycle_before = {"identity": identity}
+            imported = SimpleNamespace(output="Import successful.\nAPEX_IMPORT_VERIFIED:100\n")
+            with (
+                mock.patch("scripts.upgrade_apexlang.subprocess.run", return_value=SimpleNamespace(returncode=0)),
+                mock.patch("scripts.upgrade_apexlang.assertion_sql", return_value="-- guard"),
+                mock.patch("scripts.upgrade_apexlang.run_sqlcl", return_value=imported) as dispatch,
+            ):
+                backend.import_source(root)
+            dispatch.assert_called_once()
+            self.assertTrue(backend.import_attempted)
+            body = dispatch.call_args.args[1].read_text(encoding="utf-8")
+            args = shlex.split(next(line[1:] for line in body.splitlines() if line.startswith("@")))[1:]
+            definitions = re.findall(r"(?m)^DEFINE (\w+) = '&(\d+)'$", (ROOT / "scripts/publish_app.sql").read_text(encoding="utf-8"))
+            self.assertEqual([int(index) for _, index in definitions], list(range(1, len(args) + 1)))
+            for name, index in definitions[8:]:
+                self.assertEqual(bytes.fromhex(args[int(index) - 1]).decode(), identity[name.removeprefix("expected_")])
+
+    def test_file_import_with_missing_identity_releases_lock_before_dispatch(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        from scripts.db_targets import Target
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source, backend = self.fixture(root)
+            backend.repo_root, backend.base = ROOT, root
+            backend.target = Target("dev", "fake-dev", "DEMO", "DEMO", "development")
+            backend.evidence, backend.app_id, backend.approved = object(), 100, "P.NONE."
+            backend.lifecycle_before = {"identity": {}}
+            backend.capture_lifecycle = lambda _: backend.lifecycle_before
+            backend.import_source = NativeBackend.import_source.__get__(backend)
+            backend.execute = mock.Mock(side_effect=ValueError("unexpected writer dispatch"))
+            with mock.patch("scripts.upgrade_apexlang.subprocess.run", return_value=SimpleNamespace(returncode=0)):
+                with mock.patch("scripts.upgrade_apexlang.assertion_sql", return_value="-- guard"):
+                    with self.assertRaisesRegex(ValueError, "identity is incomplete"):
+                        upgrade_source(None, 100, source, "TEAM", "files", root / "run", backend=backend)
+            backend.execute.assert_not_called()
+            self.assertIn("release", backend.calls)
+            report = json.loads((root / "run/conversion.json").read_text(encoding="utf-8"))
+            self.assertFalse(report["importAttempted"])
+            self.assertFalse(report["lockRetained"])
 
     def test_legacy_files_conversion_refuses_unqualified_overrides_before_write(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -71,13 +132,13 @@ class UpgradeApexlangTests(unittest.TestCase):
             scripts.mkdir()
             shutil.copyfile(ROOT / 'scripts/team.ps1', scripts / 'team.ps1')
             shutil.copy2(ROOT / 'template-manifest.json', Path(temporary) / 'template-manifest.json')
-            (scripts / 'upgrade_apexlang.ps1').write_text("Write-Output 'fixture conversion completed'\nexit 0\n")
+            (scripts / 'upgrade_apexlang.ps1').write_text("Write-Output 'fixture conversion completed'\nexit 0\n", encoding="utf-8")
             result = subprocess.run(['pwsh', '-NoProfile', '-File', str(scripts / 'team.ps1'), 'upgrade-apexlang', '100', '--mode', 'builder'], capture_output=True, text=True)
             self.assertIn('fixture conversion completed', result.stdout)
             self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_powershell_wrapper_loads_python_resolver_in_its_own_scope(self):
-        wrapper = (ROOT / 'scripts/upgrade_apexlang.ps1').read_text()
+        wrapper = (ROOT / 'scripts/upgrade_apexlang.ps1').read_text(encoding="utf-8")
         load = ". (Join-Path $PSScriptRoot 'resolve_python.ps1')"
         self.assertIn(load, wrapper)
         self.assertLess(wrapper.index(load), wrapper.index('$python = Resolve-TeamPython'))
@@ -86,7 +147,7 @@ class UpgradeApexlangTests(unittest.TestCase):
         source=root/'source';canonical=root/'canonical'
         shutil.copytree(ROOT/'tests/fixtures/apex_26_2/source_26_1',source)
         shutil.copytree(ROOT/'tests/fixtures/apex_26_2/canonical_26_2',canonical)
-        (source/'deployments/dev.json').write_text('{"authored":true}\n')
+        (source/'deployments/dev.json').write_text('{"authored":true}\n', encoding="utf-8")
         return source,Backend(canonical,fail)
 
     def run_upgrade(self,root,mode='builder',fail=None):
@@ -122,7 +183,7 @@ class UpgradeApexlangTests(unittest.TestCase):
     def test_upgrade_removes_obsolete_component_files(self):
         with tempfile.TemporaryDirectory() as temporary:
             source,_,stage=self.run_upgrade(Path(temporary))
-            self.assertEqual(json.loads((stage/'.apex/apexlang.json').read_text())['mmdVersion'],'26.2.0+3479')
+            self.assertEqual(json.loads((stage/'.apex/apexlang.json').read_text(encoding="utf-8"))['mmdVersion'],'26.2.0+3479')
             self.assertNotEqual(set(p.relative_to(source) for p in source.rglob('*.apx')),set(p.relative_to(stage) for p in stage.rglob('*.apx')))
 
     def test_authored_descriptors_and_binary_assets_survive(self):
@@ -143,7 +204,7 @@ class UpgradeApexlangTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); source, backend = self.fixture(root)
             shutil.rmtree(source); shutil.copytree(backend.fixture, source)
-            page = source / 'pages/p00001-home.apx'; page.write_text(page.read_text().replace('title: Home', 'title: Required edit'))
+            page = source / 'pages/p00001-home.apx'; page.write_text(page.read_text(encoding="utf-8").replace('title: Home', 'title: Required edit'))
             with self.assertRaisesRegex(ValueError, 'source bytes'):
                 upgrade_source(None, 100, source, 'TEAM', 'files', root / 'run', backend=backend)
             self.assertNotIn('release', backend.calls)
@@ -177,7 +238,7 @@ class UpgradeApexlangTests(unittest.TestCase):
             with self.assertRaises(KeyboardInterrupt):
                 upgrade_source(None, 100, source, 'TEAM', 'files', root / 'run', backend=backend)
             self.assertEqual(original, (source / 'application.apx').read_bytes())
-            report = json.loads((root / 'run/conversion.json').read_text())
+            report = json.loads((root / 'run/conversion.json').read_text(encoding="utf-8"))
             self.assertTrue(report['lockRetained'])
             self.assertTrue(report['importAttempted'])
             self.assertNotIn('release', backend.calls)
