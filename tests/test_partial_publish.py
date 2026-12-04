@@ -441,3 +441,44 @@ class PartialCliTests(unittest.TestCase):
                     self.assertNotEqual(result.returncode, 0)
                     self.assertIn(message, result.stdout + result.stderr)
                     self.assertNotIn('configuration file not found', result.stdout + result.stderr)
+
+
+class PartialWindowsShellTests(unittest.TestCase):
+    def test_msys_environment_keeps_nolog_literal_and_existing_exclusions(self):
+        from scripts.partial_publish import msys_safe_environment
+        self.assertEqual(msys_safe_environment({})['MSYS2_ARG_CONV_EXCL'], '/nolog')
+        self.assertEqual(msys_safe_environment({'MSYS2_ARG_CONV_EXCL': '--x=;/nolog'})['MSYS2_ARG_CONV_EXCL'], '--x=;/nolog')
+        self.assertEqual(msys_safe_environment({'MSYS2_ARG_CONV_EXCL': '--x='})['MSYS2_ARG_CONV_EXCL'], '--x=;/nolog')
+
+    def test_compiler_validation_launches_sqlcl_with_nolog_excluded_from_path_conversion(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as temporary:
+            backend = object.__new__(NativePartialBackend)
+            backend.base, backend.repo_root = Path(temporary) / 'run', ROOT
+            completed = subprocess.CompletedProcess([], 0, 'Validation successful\n', '')
+            with mock.patch('scripts.validate_app_source.validate_import_effects'), mock.patch('subprocess.run', return_value=completed) as run:
+                backend.validate_source(Path(temporary) / 'source')
+            command, environment = run.call_args.args[0], run.call_args.kwargs['env']
+            self.assertIn('/nolog', command[2])
+            self.assertIn('/nolog', environment['MSYS2_ARG_CONV_EXCL'].split(';'))
+
+
+class PartialRecoveryMessageTests(unittest.TestCase):
+    def test_early_failure_does_not_point_at_an_unwritten_recovery_directory(self):
+        import contextlib
+        import io
+        from scripts.partial_publish import main
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr):
+                code = main(['100', '--file', 'pages/p00001-home.apx', '--source-dir', str(root / 'missing'), '--repo-root', str(root), '--workspace', 'W', '--connection', 'c', '--schema', 'S', '--expected-user', 'S', '--classification', 'dev', '--developer', 'D', '--developer-name', 'D'])
+            self.assertEqual(code, 2)
+            self.assertIn('no recovery evidence was written', stderr.getvalue())
+            self.assertNotIn('inspect retained recovery evidence', stderr.getvalue())
+            self.assertFalse((root / 'scratch').exists())
+
+    def test_hint_names_the_directory_once_it_exists(self):
+        from scripts.partial_publish import recovery_hint
+        with tempfile.TemporaryDirectory() as temporary:
+            self.assertEqual(recovery_hint(Path(temporary)), f'inspect retained recovery evidence: {temporary}')
