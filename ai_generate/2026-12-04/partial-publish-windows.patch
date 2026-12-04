@@ -1,0 +1,99 @@
+diff --git a/scripts/partial_publish.py b/scripts/partial_publish.py
+index 5dfaea9..bcfa72b 100644
+--- a/scripts/partial_publish.py
++++ b/scripts/partial_publish.py
+@@ -61,6 +61,23 @@ def select_page_files(source_dir: Path, files: list[str], baseline_hashes: dict[
+     return tuple(selected)
+ 
+ 
++def msys_safe_environment(base=None) -> dict[str, str]:
++    # ASHARIF 2026-12-04: Git Bash rewrites a leading-slash argument such as /nolog
++    # into a Windows path before it reaches the native SQLcl; keep /nolog literal.
++    import os
++    environment = dict(os.environ if base is None else base)
++    excluded = [part for part in environment.get('MSYS2_ARG_CONV_EXCL', '').split(';') if part]
++    if '/nolog' not in excluded:
++        excluded.append('/nolog')
++    environment['MSYS2_ARG_CONV_EXCL'] = ';'.join(excluded)
++    return environment
++
++
++def recovery_hint(base: Path) -> str:
++    # ASHARIF 2026-12-04: name the recovery directory only when the run wrote one.
++    return f'inspect retained recovery evidence: {base}' if base.exists() else 'no recovery evidence was written'
++
++
+ def selected_relative(path: Path) -> str:
+     return 'pages/' + path.name
+ 
+@@ -337,7 +354,7 @@ class NativePartialBackend(NativeBackend):
+         driver.write_text('set define off\nwhenever oserror exit failure\nwhenever sqlerror exit failure\napex validate -input ' + quoted(source) + ' -deployment ' + quoted(source / 'deployments/dev.json') + '\nexit success rollback\n', encoding='utf-8')
+         stdin = directory / '.stdin'; stdin.touch(mode=0o600)
+         with stdin.open('r') as stream:
+-            result = subprocess.run([bash_command(), '-c', 'source "$1"; invoke_sqlcl_safe "$2" -S -noupdates -nohistory /nolog "$3"', 'bash', str(self.repo_root / 'scripts/sqlcl_safe.sh'), str(directory), '@' + str(driver)], stdin=stream, capture_output=True, text=True, timeout=300)
++            result = subprocess.run([bash_command(), '-c', 'source "$1"; invoke_sqlcl_safe "$2" -S -noupdates -nohistory /nolog "$3"', 'bash', str(self.repo_root / 'scripts/sqlcl_safe.sh'), str(directory), '@' + str(driver)], stdin=stream, capture_output=True, text=True, timeout=300, env=msys_safe_environment())
+         (directory / 'sqlcl-output.log').write_text(result.stdout + result.stderr, encoding='utf-8')
+         if result.returncode or 'Validation successful' not in result.stdout or re.search(r'(?im)^\s*(?:ORA-|PLS-|SP2-|Error|Unknown Command)', result.stdout):
+             raise ValueError('full merged-tree compilation failed; inspect private compiler diagnostics')
+@@ -424,10 +441,10 @@ def main(argv=None):
+             print('Verified page ownership and explicit cutoff satisfy the requested no-team-notice policy under the asserted separate-account guarded workflow.')
+         return 0
+     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+-        print(f'partial publish error: {exc}; inspect retained recovery evidence: {base}', file=sys.stderr)
++        print(f'partial publish error: {exc}; {recovery_hint(base)}', file=sys.stderr)
+         return 2
+     except KeyboardInterrupt:
+-        print(f'partial publish interrupted; original baseline/recovery evidence retained: {base}', file=sys.stderr)
++        print(f'partial publish interrupted; original baseline kept; {recovery_hint(base)}', file=sys.stderr)
+         return 130
+ 
+ 
+diff --git a/tests/test_partial_publish.py b/tests/test_partial_publish.py
+index 09e00e4..f62b5b7 100644
+--- a/tests/test_partial_publish.py
++++ b/tests/test_partial_publish.py
+@@ -441,3 +441,44 @@ class PartialCliTests(unittest.TestCase):
+                     self.assertNotEqual(result.returncode, 0)
+                     self.assertIn(message, result.stdout + result.stderr)
+                     self.assertNotIn('configuration file not found', result.stdout + result.stderr)
++
++
++class PartialWindowsShellTests(unittest.TestCase):
++    def test_msys_environment_keeps_nolog_literal_and_existing_exclusions(self):
++        from scripts.partial_publish import msys_safe_environment
++        self.assertEqual(msys_safe_environment({})['MSYS2_ARG_CONV_EXCL'], '/nolog')
++        self.assertEqual(msys_safe_environment({'MSYS2_ARG_CONV_EXCL': '--x=;/nolog'})['MSYS2_ARG_CONV_EXCL'], '--x=;/nolog')
++        self.assertEqual(msys_safe_environment({'MSYS2_ARG_CONV_EXCL': '--x='})['MSYS2_ARG_CONV_EXCL'], '--x=;/nolog')
++
++    def test_compiler_validation_launches_sqlcl_with_nolog_excluded_from_path_conversion(self):
++        import subprocess
++        with tempfile.TemporaryDirectory() as temporary:
++            backend = object.__new__(NativePartialBackend)
++            backend.base, backend.repo_root = Path(temporary) / 'run', ROOT
++            completed = subprocess.CompletedProcess([], 0, 'Validation successful\n', '')
++            with mock.patch('scripts.validate_app_source.validate_import_effects'), mock.patch('subprocess.run', return_value=completed) as run:
++                backend.validate_source(Path(temporary) / 'source')
++            command, environment = run.call_args.args[0], run.call_args.kwargs['env']
++            self.assertIn('/nolog', command[2])
++            self.assertIn('/nolog', environment['MSYS2_ARG_CONV_EXCL'].split(';'))
++
++
++class PartialRecoveryMessageTests(unittest.TestCase):
++    def test_early_failure_does_not_point_at_an_unwritten_recovery_directory(self):
++        import contextlib
++        import io
++        from scripts.partial_publish import main
++        with tempfile.TemporaryDirectory() as temporary:
++            root = Path(temporary)
++            stderr = io.StringIO()
++            with contextlib.redirect_stderr(stderr):
++                code = main(['100', '--file', 'pages/p00001-home.apx', '--source-dir', str(root / 'missing'), '--repo-root', str(root), '--workspace', 'W', '--connection', 'c', '--schema', 'S', '--expected-user', 'S', '--classification', 'dev', '--developer', 'D', '--developer-name', 'D'])
++            self.assertEqual(code, 2)
++            self.assertIn('no recovery evidence was written', stderr.getvalue())
++            self.assertNotIn('inspect retained recovery evidence', stderr.getvalue())
++            self.assertFalse((root / 'scratch').exists())
++
++    def test_hint_names_the_directory_once_it_exists(self):
++        from scripts.partial_publish import recovery_hint
++        with tempfile.TemporaryDirectory() as temporary:
++            self.assertEqual(recovery_hint(Path(temporary)), f'inspect retained recovery evidence: {temporary}')

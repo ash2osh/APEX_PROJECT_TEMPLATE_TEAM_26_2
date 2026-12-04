@@ -61,6 +61,23 @@ def select_page_files(source_dir: Path, files: list[str], baseline_hashes: dict[
     return tuple(selected)
 
 
+def msys_safe_environment(base=None) -> dict[str, str]:
+    # ASHARIF 2026-12-04: Git Bash rewrites a leading-slash argument such as /nolog
+    # into a Windows path before it reaches the native SQLcl; keep /nolog literal.
+    import os
+    environment = dict(os.environ if base is None else base)
+    excluded = [part for part in environment.get('MSYS2_ARG_CONV_EXCL', '').split(';') if part]
+    if '/nolog' not in excluded:
+        excluded.append('/nolog')
+    environment['MSYS2_ARG_CONV_EXCL'] = ';'.join(excluded)
+    return environment
+
+
+def recovery_hint(base: Path) -> str:
+    # ASHARIF 2026-12-04: name the recovery directory only when the run wrote one.
+    return f'inspect retained recovery evidence: {base}' if base.exists() else 'no recovery evidence was written'
+
+
 def selected_relative(path: Path) -> str:
     return 'pages/' + path.name
 
@@ -337,7 +354,7 @@ class NativePartialBackend(NativeBackend):
         driver.write_text('set define off\nwhenever oserror exit failure\nwhenever sqlerror exit failure\napex validate -input ' + quoted(source) + ' -deployment ' + quoted(source / 'deployments/dev.json') + '\nexit success rollback\n', encoding='utf-8')
         stdin = directory / '.stdin'; stdin.touch(mode=0o600)
         with stdin.open('r') as stream:
-            result = subprocess.run([bash_command(), '-c', 'source "$1"; invoke_sqlcl_safe "$2" -S -noupdates -nohistory /nolog "$3"', 'bash', str(self.repo_root / 'scripts/sqlcl_safe.sh'), str(directory), '@' + str(driver)], stdin=stream, capture_output=True, text=True, timeout=300)
+            result = subprocess.run([bash_command(), '-c', 'source "$1"; invoke_sqlcl_safe "$2" -S -noupdates -nohistory /nolog "$3"', 'bash', str(self.repo_root / 'scripts/sqlcl_safe.sh'), str(directory), '@' + str(driver)], stdin=stream, capture_output=True, text=True, timeout=300, env=msys_safe_environment())
         (directory / 'sqlcl-output.log').write_text(result.stdout + result.stderr, encoding='utf-8')
         if result.returncode or 'Validation successful' not in result.stdout or re.search(r'(?im)^\s*(?:ORA-|PLS-|SP2-|Error|Unknown Command)', result.stdout):
             raise ValueError('full merged-tree compilation failed; inspect private compiler diagnostics')
@@ -424,10 +441,10 @@ def main(argv=None):
             print('Verified page ownership and explicit cutoff satisfy the requested no-team-notice policy under the asserted separate-account guarded workflow.')
         return 0
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
-        print(f'partial publish error: {exc}; inspect retained recovery evidence: {base}', file=sys.stderr)
+        print(f'partial publish error: {exc}; {recovery_hint(base)}', file=sys.stderr)
         return 2
     except KeyboardInterrupt:
-        print(f'partial publish interrupted; original baseline/recovery evidence retained: {base}', file=sys.stderr)
+        print(f'partial publish interrupted; original baseline kept; {recovery_hint(base)}', file=sys.stderr)
         return 130
 
 

@@ -11,3 +11,17 @@ and non-`.apx` nodes are left alone. No database objects changed.
 - `.agents/rules/graphify.md` names the new check.
 
 Patch: `graph-check-stale.patch`.
+
+# 2026-12-04: selected-page publish on Windows (`partial_publish.py`)
+
+Found by the Windows APEX 26.2 live run of review findings 4-6 (findings 4, 5 and 6 passed there).
+No database objects changed.
+
+- Git Bash rewrote the compiler check's `/nolog` argument into a Windows path before it reached SQLcl, so
+  selected-page publish failed with `Bad Filename : set`. The SQLcl launch now passes `MSYS2_ARG_CONV_EXCL`
+  with `/nolog` added, keeping any exclusions already set. Harmless outside Git Bash.
+- An early failure printed "inspect retained recovery evidence: <path>" for a directory that was never
+  created. The message now names the directory only when it exists, otherwise says no evidence was written.
+- Tests: four new cases in `tests/test_partial_publish.py` (all fail without the fix). Not yet rerun on Windows.
+
+Patch: `partial-publish-windows.patch`.
