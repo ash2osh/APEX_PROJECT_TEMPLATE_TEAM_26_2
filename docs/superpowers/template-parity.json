@@ -3,10 +3,10 @@
   "files": {
     ".agents/rules/agent-safety.md": {
       "status": "intended",
-      "reason": "26.2 includes mandatory Oracle skills refresh, guarded partial publish and automation recovery. Both lines now document guarded DEV feature apply and selecting dated migrations for structural and data changes. Follow-up 2026-11-20 (Windows E2E): both lines let an agent pass --confirm-target for a DEV, staging or disposable target with the db_unique_name it read itself in that run; production still needs the developer-typed name. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts.",
+      "reason": "26.2 includes mandatory Oracle skills refresh, guarded partial publish and automation recovery. Both lines now document guarded DEV feature apply and selecting dated migrations for structural and data changes. Follow-up 2026-11-20 (Windows E2E): both lines let an agent pass --confirm-target for a DEV, staging or disposable target with the db_unique_name it read itself in that run; production still needs the developer-typed name. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts. Review 2026-12-07 (work-location question): both lines ask where unnamed ad-hoc work belongs (bundle, ai_generate/<date>/, scratch/adhoc/) and gate it in the contract test; each line trims its own AGENTS.md to stay under its byte ceiling.",
       "blobs": [
-        "1a6a1c7682e9fb6110541d804a346c0451993942",
-        "9e4bf194bf81eb394274c089c48106613744ed48"
+        "597ec2e8a05ddf08af7165929d155a322a8a3cea",
+        "62601b6e1703a9e0528f30bd7825f36d1ae7bc04"
       ]
     },
     ".agents/rules/graphify.md": {
@@ -107,10 +107,10 @@
     },
     "AGENTS.md": {
       "status": "intended",
-      "reason": "26.2 documents its SQLcl floor, native locks, partial publish, runtime verification, Oracle skills refresh, pinned Graphify and feature-first database workflow. Follow-up 2026-11-20 (Windows E2E): both lines let an agent pass --confirm-target for a DEV, staging or disposable target with the db_unique_name it read itself in that run; production still needs the developer-typed name. Follow-up 2026-11-21 (fast releases): both lines add feature release-plan, the production release tag (--no-release-tag), feature-first new-migration, staging-neutralize and the verify-local descriptor warnings. Review 2026-11-23: Both document rehearsal-reset and its staging acknowledgement. The APEX version and protected APEX workflows remain specific to the release. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts.",
+      "reason": "26.2 documents its SQLcl floor, native locks, partial publish, runtime verification, Oracle skills refresh, pinned Graphify and feature-first database workflow. Follow-up 2026-11-20 (Windows E2E): both lines let an agent pass --confirm-target for a DEV, staging or disposable target with the db_unique_name it read itself in that run; production still needs the developer-typed name. Follow-up 2026-11-21 (fast releases): both lines add feature release-plan, the production release tag (--no-release-tag), feature-first new-migration, staging-neutralize and the verify-local descriptor warnings. Review 2026-11-23: Both document rehearsal-reset and its staging acknowledgement. The APEX version and protected APEX workflows remain specific to the release. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts. Review 2026-12-07 (work-location question): both lines ask where unnamed ad-hoc work belongs (bundle, ai_generate/<date>/, scratch/adhoc/) and gate it in the contract test; each line trims its own AGENTS.md to stay under its byte ceiling.",
       "blobs": [
-        "78171d97457cd3812304eea5614241da4a6f9f55",
-        "15d7cc8ba132612dfd75e4fa5f2bfcf35c50197b"
+        "a342486a2d5ea824c7ebb016b630dde94271a241",
+        "6de6827648881faa6e24c63542a0ba0ab6410c81"
       ]
     },
     "AGENTS.project.md": {
@@ -587,10 +587,10 @@
     },
     "tests/test_documentation_contract.py": {
       "status": "intended",
-      "reason": "Release-specific documentation contracts: 26.1 pins its 26.1 clone and upgrade examples and its compare-env SQLcl 26.3 wording, while 26.2 pins its own automation and baseline wording. Rechecked 2026-11-19 on the review-fix branch: the shared changes (targets command, Daily choices, backup carry-over, local-readiness docs) are in both lines. Follow-up 2026-11-21 (table triggers and sequences): both pin the DEV read-order wording in docs/migration-rules.md. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts.",
+      "reason": "Release-specific documentation contracts: 26.1 pins its 26.1 clone and upgrade examples and its compare-env SQLcl 26.3 wording, while 26.2 pins its own automation and baseline wording. Rechecked 2026-11-19 on the review-fix branch: the shared changes (targets command, Daily choices, backup carry-over, local-readiness docs) are in both lines. Follow-up 2026-11-21 (table triggers and sequences): both pin the DEV read-order wording in docs/migration-rules.md. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts. Review 2026-12-07 (work-location question): both lines ask where unnamed ad-hoc work belongs (bundle, ai_generate/<date>/, scratch/adhoc/) and gate it in the contract test; each line trims its own AGENTS.md to stay under its byte ceiling.",
       "blobs": [
-        "1b28ee2794c0ead6d17c825b0affc3d6aded8d8e",
-        "84add25f886e4ff27d6f5a4857fd73a0ac67018a"
+        "31cbb92d9dfda057eff732a75eea961bcf5de3fd",
+        "d7ba05080bdc171317312839bf8130410d580851"
       ]
     },
     "tests/test_export_cli.py": {

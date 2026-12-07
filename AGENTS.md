@@ -6,10 +6,8 @@ SQLcl 26.3.0.0 or newer. APEX 26.1 projects use the separate
 repository follows its normal branch and pull-request process: its `main`
 is protected, so a change goes through a branch and a pull request, and
 `python3 scripts/pre_push_check.py` runs before the push (see
-[docs/ci-checks.md](docs/ci-checks.md)). That rule is for the template
-repository only; how a downstream repository handles its own `main` is its
-owner's choice. A project
-created from it gives each developer a separate Git repository; the team
+[docs/ci-checks.md](docs/ci-checks.md)); downstream repositories set their own
+`main` rules. A project created from it gives each developer a separate Git repository; the team
 shares its development Oracle database and APEX workspace, not Git history.
 Never exchange downstream commits or assume a colleague's repository changes
 are present locally. A Git branch does not isolate shared database or Builder
@@ -71,18 +69,17 @@ guidance in `AGENTS.project.md`, not in template-owned `AGENTS.md`/`CLAUDE.md`. 
   [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
 - Use numeric APEX application IDs in commands and descriptors. Store each
   app's APEXlang source and `deployments/{dev,staging,prod}.json` under
-  `apps/<parsing-schema>/<app-id>/`. `apps/templates/deployments/` has
-  descriptor examples. Each descriptor names the target workspace, numeric
-  app ID, and parsing schema explicitly.
+  `apps/<parsing-schema>/<app-id>/` (examples in `apps/templates/deployments/`).
+  Each descriptor names the target workspace, numeric app ID, and parsing schema
+  explicitly.
 - Keep APEXlang and SQL files in LF line endings. Review generated source and
   database mirror changes before committing.
 - The shared database is the runtime source of truth. Do not add custom team
   metadata tables, mutexes, checkout rosters, or database-backed release
   ledgers.
 
-Supported commands may use a SQLcl login different from the target schema;
-owner-only commands retain their owner-login checks. See
-[docs/login-acts-as-schema.md](docs/login-acts-as-schema.md).
+Commands may log in as a SQLcl user other than the target schema; owner-only
+commands keep their owner-login checks ([docs/login-acts-as-schema.md](docs/login-acts-as-schema.md)).
 
 ## Team workflow
 
@@ -134,6 +131,9 @@ owner-only commands retain their owner-login checks. See
   (`--no-staging-proof` only on the developer's word). Two bundles installing one
   object are refused until linked with `supersedes`/`supersededBy`. Read
   [docs/release-workflow.md](docs/release-workflow.md) before running one.
+  With no bundle named (data edits, ad-hoc SQL/PL/SQL), ask where the work belongs
+  before writing a bundle or script: `1- Bundle`, `2- Today's folder as a script`
+  (`ai_generate/<date>/`), `3- The scratch folder as disposable` (`scratch/adhoc/`).
 - **Release target confirmation:** `release run <bundle> --env <dev|staging|prod>
   --confirm-target <db_unique_name>` requires explicit user authorization for that
   write and fails closed if live `DB_UNIQUE_NAME` does not match. For DEV, staging or
@@ -182,19 +182,18 @@ owner-only commands retain their owner-login checks. See
   (`--yes` supplies it, records `acknowledgedBy: --yes`, and on production also needs
   `--confirm-target`); an ambiguous `run-once` is `unknown` and is never replayed.
   These commands never repair workflow or task state, and creating or deleting a
-  session may run the app's session code. See [README.md](README.md).
+  session may run the app's session code.
 
 ## Optional Tooling
 
-Browser MCPs are optional and selected per checkout with scripts/team.sh mcp setup. The choice is Chrome, Firefox, both, or none; scripts/team.sh mcp status shows it. Setup writes ignored local client configuration and starts no browser or MCP process. Codex loads project settings only for trusted checkouts. When Chrome's direct MCP is selected, never start or call the Chrome daemon for the same session. Follow docs/browser-mcp.md and the selected browser skill.
+Browser MCPs are optional and selected per checkout with scripts/team.sh mcp setup. The choice is Chrome, Firefox, both, or none; scripts/team.sh mcp status shows it. Setup writes ignored local client configuration and starts no browser or MCP process. When Chrome's direct MCP is selected, never start or call the Chrome daemon for the same session. Follow docs/browser-mcp.md and the selected browser skill.
 
 [Playwright acceptance testing](docs/playwright-testing.md) is optional for repeatable multi-user checks in DEV. Use the [Playwright skill](.agents/skills/playwright-browser-testing/SKILL.md) and follow project-owned browser rules.
 
 
 `graphify` (a knowledge-graph indexer writing the ignored `graphify-out/`) is
-optional; every script works without it, and the rules in
-[`.agents/rules/graphify.md`](.agents/rules/graphify.md) and
-[`.agents/workflows/graphify.md`](.agents/workflows/graphify.md) are gated on
+optional; every script works without it, and its [rules](.agents/rules/graphify.md)
+and [workflow](.agents/workflows/graphify.md) are gated on
 `graphify-out/graph.json` existing. Use only the project-isolated offline wrapper:
 `python3 scripts/graphify_project.py setup` (pinned packages in ignored
 `.venv-graphify/`, Python 3.12+), `verify` (read-only) and `extract` (rebuild). Never
@@ -250,9 +249,8 @@ background incremental `extract` (guards in the graphify rules).
 ## Template update check
 
 At the start of every new conversation, run `python3 scripts/check_template_update.py`
-once in the background (read-only; it compares the lock's commit with its
-`templateRef`). If it prints an update notice, include it once, in the first reply or
-the next progress update, without delaying a reply for it; otherwise stay silent.
+once in the background (read-only). If it prints an update notice, include it
+once, in the first reply or the next progress update, without delaying a reply for it; otherwise stay silent.
 Never run the upgrade or commit on your own initiative; the developer decides.
 
 ## Project instructions
