@@ -195,10 +195,10 @@
     },
     "docs/TROUBLESHOOTING.md": {
       "status": "intended",
-      "reason": "26.2 release-specific troubleshooting includes the offline Graphify update path and optional semantic context indexing; 26.1 maintains its own guidance. Rechecked 2026-11-19 on the review-fix branch: the shared changes (targets command, Daily choices, backup carry-over, local-readiness docs) are in both lines. Follow-up 2026-11-20 (Windows fixes): both list the Windows PowerShell 5.1 argument refusal. Follow-up 2026-11-20 (Windows fixes 2): both name pwsh before 7.3 and Legacy mode in the refusal row. Follow-up 2026-11-20 (Windows E2E): both have the lifecycle-capture refusal row naming the line's accepted APEX releases; 26.2 names the SQLcl 26.3.0.0 floor in the sql-not-found row. Follow-up 2026-11-20 (outside review): both describe the PowerShell 7.3+ refusal for .cmd/.bat programs (Windows or Legacy argument-passing mode). Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts.",
+      "reason": "26.2 release-specific troubleshooting includes the offline Graphify update path and optional semantic context indexing; 26.1 maintains its own guidance. Rechecked 2026-11-19 on the review-fix branch: the shared changes (targets command, Daily choices, backup carry-over, local-readiness docs) are in both lines. Follow-up 2026-11-20 (Windows fixes): both list the Windows PowerShell 5.1 argument refusal. Follow-up 2026-11-20 (Windows fixes 2): both name pwsh before 7.3 and Legacy mode in the refusal row. Follow-up 2026-11-20 (Windows E2E): both have the lifecycle-capture refusal row naming the line's accepted APEX releases; 26.2 names the SQLcl 26.3.0.0 floor in the sql-not-found row. Follow-up 2026-11-20 (outside review): both describe the PowerShell 7.3+ refusal for .cmd/.bat programs (Windows or Legacy argument-passing mode). Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts. Review 2026-12-22 (recompile after apply): the same sentence was added on both lines.",
       "blobs": [
-        "9489addb7351ff54b796e02186de34d65e196feb",
-        "34711d3cfa3d9efefde0ab784e27e61a6c4be9ee"
+        "b0f691a7f81be265f10c507fc61f2e152f56a1b6",
+        "70e330c3b3393e0d9bda09f38933d1f9399d0e83"
       ]
     },
     "docs/ci-checks.md": {
@@ -243,10 +243,10 @@
     },
     "docs/release-workflow.md": {
       "status": "intended",
-      "reason": "Shared Lean 6-step release contract and Codex Astra hardening notes match across both lines; the downstream upgrade instructions intentionally differ (26.1 supports one-pass external checkout upgrade; 26.2 uses the two-step bridge commit upgrade).",
+      "reason": "Shared Lean 6-step release contract and Codex Astra hardening notes match across both lines; the downstream upgrade instructions intentionally differ (26.1 supports one-pass external checkout upgrade; 26.2 uses the two-step bridge commit upgrade). Review 2026-12-22 (recompile after apply): the same sentence was added on both lines.",
       "blobs": [
-        "51095ab4733d449cdd1ceb2df42157e8ace1e996",
-        "9ea2a93e6211c37f224a21524951df981f0a1c15"
+        "fb912e17cafd1eaf8652c8537f4cbcd7f6005ef9",
+        "6ec134ad7fca02b1b8ff4ccffb8f08cd6970d6b1"
       ]
     },
     "docs/superpowers/plans/2026-10-13-migration-improvements.md": {
