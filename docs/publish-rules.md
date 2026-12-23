@@ -309,6 +309,7 @@ commit. Publish prints these steps when it stops here.
 
 | Message | Meaning |
 | --- | --- |
+| `SQLcl reported a client or database error, but the application import completed` | SQLcl printed an error and also both lines that prove the import. Publish did not restore the automations; check them with `scripts/team.sh automations check`, then follow the steps above. |
 | `post-import APEX export failed` | The verification export failed. |
 | `second post-import APEX export failed` | The second DEV export failed, so normalized source and revision stability could not be established. The old baseline and recovery evidence are retained. |
 | `automation restore did not verify` | The writer-session identity guard, automation enable, or same-target read-back did not verify. Review the saved restore report and private SQLcl evidence, confirm the live target and automation state, and reconcile source before any separately reviewed retry. |
