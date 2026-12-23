@@ -132,7 +132,7 @@ The current command interfaces for read-only database checks and release bundles
 scripts/team.sh query --env dev --connection tables --schema DEMO2 "SELECT table_name FROM user_tables"
 scripts/team.sh compare-env --from dev --to staging --format markdown
 scripts/team.sh release list
-scripts/team.sh release new <slug>
+scripts/team.sh release new <slug> --feature "Local qualification" --environments dev,staging --developer-chose-new
 scripts/team.sh release collect <slug> --from dev --schema DEMO2 --object "PACKAGE_BODY:PKG" --mode patch --target-env staging
 scripts/team.sh release check <slug> --env staging
 scripts/team.sh release run <slug> --env staging --confirm-target <db_unique_name>
