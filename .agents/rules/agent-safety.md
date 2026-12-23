@@ -33,6 +33,9 @@
   capture/edits; all ownership, salt, cutoff and verification gates apply.
   Ambiguous writes require team recovery communication. Git branches do not
   protect shared database state.
+- Before any change under `releases/` or to any release code, show the numbered
+  folder list with features and wait for the developer's number, also during the
+  session. A clear task or an approved plan is not an answer.
 - Do not create a release bundle automatically when the developer has not clearly
   named one (for example, data edits or ad-hoc SQL/PL/SQL). Before writing a
   bundle or script file for such work, ask where it belongs:
