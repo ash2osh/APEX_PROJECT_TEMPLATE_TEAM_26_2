@@ -473,7 +473,10 @@ if [ "$app_environment" != dev ] && [ "$confirm_target_given" = true ]; then
   fi
   observed_db_unique_name="$(python3 -c 'import sys; sys.stdout.write(bytes.fromhex(sys.argv[1]).decode("utf-8"))' "$expected_db_unique_name")" || \
     fail "--confirm-target: the observed db_unique_name could not be read; nothing imported"
-  if [ "$observed_db_unique_name" != "$confirm_target" ]; then
+  # ASHARIF 2026-12-23: compared as release run does: surrounding blanks and letter case do not matter
+  confirm_trimmed="${confirm_target#"${confirm_target%%[![:space:]]*}"}"
+  confirm_trimmed="${confirm_trimmed%"${confirm_trimmed##*[![:space:]]}"}"
+  if [ "${observed_db_unique_name,,}" != "${confirm_trimmed,,}" ]; then
     fail "--confirm-target '$confirm_target' does not match the observed db_unique_name '$observed_db_unique_name'; nothing imported"
   fi
 fi
@@ -555,7 +558,7 @@ if [ "$sqlcl_status" -ne 0 ]; then
 fi
 import_running=false
 cat "$sqlcl_output"
-if grep -Eq '(SP2|TNS|ORA|PLS|SQL)-[0-9]{4,5}:' "$sqlcl_output"; then
+if grep -Eq '(SP2|TNS|ORA|PLS|SQL)-[0-9]{4,5}:|SQLcl Error:' "$sqlcl_output"; then
   fail "SQLcl reported a client or database error during the application import"
 fi
 if ! grep -Eq "^[[:space:]]*APEX_IMPORT_VERIFIED:${app_id}[[:space:]]*$" "$sqlcl_output"; then
@@ -600,7 +603,7 @@ if [ "$verify_status" -ne 0 ]; then
   fail "post-import APEX export failed; the imported source was not verified"
 fi
 cat "$verify_sqlcl_output"
-if grep -Eq '(SP2|TNS|ORA|PLS|SQL)-[0-9]{4,5}:' "$verify_sqlcl_output"; then
+if grep -Eq '(SP2|TNS|ORA|PLS|SQL)-[0-9]{4,5}:|SQLcl Error:' "$verify_sqlcl_output"; then
   fail "SQLcl reported an error while verifying the post-import APEX source"
 fi
 
@@ -646,7 +649,7 @@ if [ "$app_environment" = dev ]; then
     fail "second post-import APEX export failed; the imported source was not verified as stable"
   fi
   cat "$stability_sqlcl_output"
-  if grep -Eq '(SP2|TNS|ORA|PLS|SQL)-[0-9]{4,5}:' "$stability_sqlcl_output"; then
+  if grep -Eq '(SP2|TNS|ORA|PLS|SQL)-[0-9]{4,5}:|SQLcl Error:' "$stability_sqlcl_output"; then
     fail "SQLcl reported an error during the second post-import APEX export"
   fi
   stability_dirs=()
