@@ -269,8 +269,8 @@
       "status": "intended",
       "reason": "Each template keeps its own maintenance list.",
       "blobs": [
-        "3a89a0836501d8f5b860995eef4aa84c07716c81",
-        "d43f8f2d12a2156383b154217ae69ee22bd350da"
+        "6d398a7e5c1baa1e1bed2264c3026282f8625fa8",
+        "10562e2920c3af40eae4d1c169ec0facf74517d1"
       ]
     },
     "docs/superpowers/plans/2026-10-13-migration-improvements.md": {
