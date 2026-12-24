@@ -55,16 +55,14 @@ index 1a7c970..dac92cf 100644
              if normalize_apx and relative.suffix == ".apx":
                  try:
 diff --git a/scripts/deploy.sh b/scripts/deploy.sh
-index b20a357..26edc79 100755
+index b20a357..dfbdb52 100755
 --- a/scripts/deploy.sh
 +++ b/scripts/deploy.sh
-@@ -129,6 +129,9 @@ printf 'Application: %s\nWorkspace: %s\nTarget Schema: %s\nConnection: %s\n' \
+@@ -129,6 +129,7 @@ printf 'Application: %s\nWorkspace: %s\nTarget Schema: %s\nConnection: %s\n' \
    "$app_id" "$workspace_name" "$parsing_schema" "${sqlcl_connection:-<not configured>}"
  
  if [ "$manual" = true ]; then
-+  if [ -z "$app_source_dir" ]; then
-+    python3 "$REPO_ROOT/scripts/check_app_committed.py" "$REPO_ROOT" "$app_dir" --env "$app_environment" --warn-only || true
-+  fi
++  python3 "$REPO_ROOT/scripts/check_app_committed.py" "$REPO_ROOT" "$app_dir" --env "$app_environment" --warn-only || true
    case "$app_environment" in
      staging)
        sqlcl_connection="${sqlcl_connection:-YOUR_STAGING_SQLCL_CONNECTION}"
@@ -88,16 +86,16 @@ index db71ff1..b4788ee 100644
  if ($expectedUser -cne $parsingSchema) {
    $actingAsBanner = "Acting as schema $parsingSchema through ALTER SESSION SET CURRENT_SCHEMA; login is $expectedUser."
 diff --git a/scripts/publish_app.sh b/scripts/publish_app.sh
-index 4d3ee1d..0038eda 100755
+index 4d3ee1d..5132e32 100755
 --- a/scripts/publish_app.sh
 +++ b/scripts/publish_app.sh
 @@ -254,6 +254,12 @@ if [ -z "$sqlcl_connection" ] || [ -z "$expected_user" ]; then
    esac
  fi
  
-+# ASHARIF 2026-12-24: production takes committed source only; staging gets a warning. A folder given with
-+# --app-source-dir is a copy release run made from a commit.
-+if [ "$app_environment" != dev ] && [ -z "$app_source_override" ]; then
++# ASHARIF 2026-12-24: production takes committed source only; staging gets a warning. The checker leaves out a folder
++# outside apps/, the copy release run made from a commit.
++if [ "$app_environment" != dev ]; then
 +  python3 "$REPO_ROOT/scripts/check_app_committed.py" "$REPO_ROOT" "$app_dir" --env "$app_environment" || exit $?
 +fi
 +
