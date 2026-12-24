@@ -103,7 +103,7 @@ index 4d3ee1d..5132e32 100755
  if [ "$expected_user" != "$parsing_schema" ]; then
    acting_as_banner="Acting as schema $parsing_schema through ALTER SESSION SET CURRENT_SCHEMA; login is $expected_user."
 diff --git a/scripts/verify_publish_state.py b/scripts/verify_publish_state.py
-index f624860..b66c660 100644
+index f624860..742b4c6 100644
 --- a/scripts/verify_publish_state.py
 +++ b/scripts/verify_publish_state.py
 @@ -25,6 +25,7 @@ from scripts.source_provenance import (
@@ -129,7 +129,18 @@ index f624860..b66c660 100644
      )
      if not mismatches:
          return cosmetic
-@@ -312,6 +315,7 @@ def main(argv: list[str] | None = None) -> int:
+@@ -284,6 +287,10 @@ def _write_publish_summary(path: Path, repo_root: Path, payload: dict) -> None:
+ 
+ 
+ def main(argv: list[str] | None = None) -> int:
++    # A Windows pipe is cp1252 by default; the import has succeeded, so a name it cannot show must not fail this check.
++    for stream in (sys.stdout, sys.stderr):
++        if hasattr(stream, "reconfigure"):
++            stream.reconfigure(errors="backslashreplace")
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("app_id", type=int)
+     parser.add_argument("source_dir", type=Path)
+@@ -312,6 +319,7 @@ def main(argv: list[str] | None = None) -> int:
      target_release: str | None = None
      summary: dict | None = None
      cosmetic_files: list[str] = []
@@ -137,7 +148,7 @@ index f624860..b66c660 100644
      try:
          target_release = _target_apex_release(args.target_apex_release_before, args.target_apex_release_after)
          source_dir = validate_app_source(args.repo_root, args.source_dir)
-@@ -345,7 +349,10 @@ def main(argv: list[str] | None = None) -> int:
+@@ -345,7 +353,10 @@ def main(argv: list[str] | None = None) -> int:
              observe_deployment(args.deployment_state, exported_dir / "deployments/default.json", deployment)
          try:
              cosmetic_files.extend(
@@ -149,7 +160,7 @@ index f624860..b66c660 100644
              )
              if args.stability_export_dir is not None:
                  stability_dir = args.stability_export_dir.resolve(strict=True)
-@@ -405,6 +412,9 @@ def main(argv: list[str] | None = None) -> int:
+@@ -405,6 +416,9 @@ def main(argv: list[str] | None = None) -> int:
          return 1
      if cosmetic_files:
          print("APEXlang cosmetic-only differences: " + ", ".join(sorted(set(cosmetic_files))))
