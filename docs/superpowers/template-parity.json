@@ -661,8 +661,8 @@
       "status": "intended",
       "reason": "Release-specific publish tests: 26.2 has 16 tests this line lacks (native-lock refusals, partial publish, strict bytes, workspace-user checks, refusing a first publish of an absent app before import); 26.1 has 4 it lacks (byte-exact drift guard, first import of an absent app) Follow-up 2026-11-20 (Windows fixes 2): 26.2 also asserts the lock recovery path stays on one line. Review 2026-11-23: The 26.2 test covers successful import cleanup under its application-lock recovery contract. The 26.1 suite exercises its own publish flow. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port. Reviewers' fixes 2026-12-24: the same change on both lines.",
       "blobs": [
-        "e734ce6d67d2cb7508845cd9954955958ef3e74c",
-        "28a2aa72e9de36bc63608a73c8a5f916c3c710e3"
+        "e8cb5796b40c8cfee24c0831663b8eb3f0b659d9",
+        "1f85efba25599b363a96a91eefaa429542141c21"
       ]
     },
     "tests/test_publish_lifecycle_gate.py": {
