@@ -75,6 +75,8 @@ python3 tools/template_parity.py ../APEX_PROJECT_TEMPLATE_26_1
 ```
 
 `python3 scripts/pre_push_check.py --install-hook` runs it on every `git push` (it never replaces an existing hook).
+In a project created from the template, a changed test that `unittest` cannot run is named in a `note:` line instead of
+failing: a template test whose shared helper the post-clone cleanup removed, or a test written for another runner.
 Install Ruff once with `python3 -m pip install 'ruff>=0.5'`.
 
 ## Portability rules (why CI fails when local runs pass)
@@ -104,7 +106,7 @@ own Git configuration. Windows itself is checked only in CI (`windows-offline`).
 
 ## Shared core files
 
-About 260 files under `scripts/`, `tools/` and `tests/` are identical in the 26.1 and 26.2 templates. Their single
+The files listed in `.core-stamp.json` (under `scripts/`, `tools/` and `tests/`) are identical in the 26.1 and 26.2 templates. Their single
 source is the [APEX_TEMPLATE_CORE](https://github.com/ash2osh/APEX_TEMPLATE_CORE) repository; `.core-stamp.json`
 lists each one with its SHA-256 and the core commit it came from. Do not edit them here:
 
