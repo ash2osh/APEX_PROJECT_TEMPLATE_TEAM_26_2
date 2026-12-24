@@ -1406,11 +1406,11 @@ class TeamCliTests(unittest.TestCase):
             "export_apps.sql", "verify_deployment_state.sql",
             "verify_db_access.sql",
             "normalize_apx.sh",
-            "record_export_state.py", "source_provenance.py", "apexlang_diff.py", "source_evidence.py",
+            "record_export_state.py", "source_provenance.py", "apexlang_diff.py", "automation_status.py", "source_evidence.py",
             "verify_publish_state.py",
             "apexlang_normalization.py",
             "stamp_publish_version.py",
-            "validate_app_source.py",
+            "validate_app_source.py", "check_app_committed.py",
             "path_utils.py",
         ):
             source = ROOT / "scripts" / name
@@ -1457,6 +1457,7 @@ class TeamCliTests(unittest.TestCase):
         )
         fake_sql.chmod(0o755)
         fake_sqlcl.add_launcher(fake_bin)
+        _test_subprocess_safety.commit_apps(root)
         return scripts / "deploy.sh", sql_log
 
     def run_deploy(self, script: Path, sql_log: Path, *args: str, input_text: str = ""):
@@ -1556,6 +1557,17 @@ class TeamCliTests(unittest.TestCase):
             self.assertTrue(verifier_lines)
             self.assertIn("--strict-bytes", verifier_lines[0])
             self.assertFalse(sql_log.exists())
+
+    def test_manual_deploy_warns_about_source_that_is_not_committed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            script, sql_log = self.make_deploy_checkout(Path(temporary))
+            (script.parents[1] / "apps/DEMO/100/new-page.apx").write_text("page 2 ()\n", encoding="utf-8", newline="\n")
+
+            result = self.run_deploy(script, sql_log, "--manual")
+
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("DBA runbook", result.stdout)
+            self.assertIn("of apps/DEMO/100 are not committed", result.stderr)
 
     def test_manual_deploy_runbook_removes_both_of_its_temporary_directories(self) -> None:
         # Step 2 sets an EXIT trap for SQLcl's directory; step 4 makes a second one for the

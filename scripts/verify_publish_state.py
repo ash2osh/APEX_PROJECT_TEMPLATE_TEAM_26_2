@@ -25,6 +25,7 @@ from scripts.source_provenance import (
 from scripts.stamp_publish_version import PUBLISH_TAG, VERSION_LINE, parse_version
 from scripts.validate_app_source import validate_app_source
 from scripts.deployment_descriptor import observe_deployment, read_descriptor
+from scripts.automation_status import StatusDifference
 from scripts.apexlang_diff import compare_source_files, display_path
 
 
@@ -74,12 +75,14 @@ def verify_source_bytes(
     deployment: dict | None = None,
     *,
     strict_bytes: bool = False,
+    automation_statuses: list[StatusDifference] | None = None,
 ) -> tuple[str, ...]:
     mismatches, cosmetic = compare_source_files(
         source_dir,
         exported_dir,
         deployment,
         normalize_apx=not strict_bytes,
+        automation_statuses=None if strict_bytes else automation_statuses,
     )
     if not mismatches:
         return cosmetic
@@ -284,6 +287,10 @@ def _write_publish_summary(path: Path, repo_root: Path, payload: dict) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # A Windows pipe is cp1252 by default; the import has succeeded, so a name it cannot show must not fail this check.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("app_id", type=int)
     parser.add_argument("source_dir", type=Path)
@@ -312,6 +319,7 @@ def main(argv: list[str] | None = None) -> int:
     target_release: str | None = None
     summary: dict | None = None
     cosmetic_files: list[str] = []
+    automation_statuses: list[StatusDifference] = []
     try:
         target_release = _target_apex_release(args.target_apex_release_before, args.target_apex_release_after)
         source_dir = validate_app_source(args.repo_root, args.source_dir)
@@ -345,7 +353,10 @@ def main(argv: list[str] | None = None) -> int:
             observe_deployment(args.deployment_state, exported_dir / "deployments/default.json", deployment)
         try:
             cosmetic_files.extend(
-                verify_source_bytes(source_dir, exported_dir, deployment, strict_bytes=args.strict_bytes)
+                verify_source_bytes(
+                    source_dir, exported_dir, deployment,
+                    strict_bytes=args.strict_bytes, automation_statuses=automation_statuses,
+                )
             )
             if args.stability_export_dir is not None:
                 stability_dir = args.stability_export_dir.resolve(strict=True)
@@ -405,6 +416,9 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if cosmetic_files:
         print("APEXlang cosmetic-only differences: " + ", ".join(sorted(set(cosmetic_files))))
+    if not args.record_baseline:  # publish runs this check twice on DEV; say it once
+        for status in automation_statuses:
+            print(status.notice())
     print(f"APEX_PUBLISH_SOURCE_VERIFIED:{args.app_id}")
     print(f"APEX_VERSION_PAIR:{summary['versionPair']} (source provenance {summary['sourceProvenanceStatus']})")
     return 0

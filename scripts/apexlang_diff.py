@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from scripts.automation_status import StatusDifference, schedule_status_difference
 from scripts.apexlang_normalization import NormalizationError, normalize_apexlang
 from scripts.deployment_descriptor import remap_subscription_source, source_projection
 
@@ -71,6 +72,13 @@ def collect_source_mismatches(
     return mismatches
 
 
+def _normalized_or_same(source: bytes) -> object:
+    try:
+        return normalize_apexlang(source)
+    except (NormalizationError, UnicodeDecodeError):
+        return source
+
+
 def compare_source_files(
     source_dir: Path,
     exported_dir: Path,
@@ -78,12 +86,15 @@ def compare_source_files(
     *,
     normalize_apx: bool = False,
     remap_observed_subscription: bool = False,
+    automation_statuses: list[StatusDifference] | None = None,
 ) -> tuple[tuple[SourceMismatch, ...], tuple[str, ...]]:
     """Compare source trees and report paths whose differences normalize away.
 
     File-set checks stay exact. By default content checks also stay byte-exact;
     callers may accept only the known APEXlang formatting changes. Deployment
-    overrides remain narrowly projected before normalization.
+    overrides remain narrowly projected before normalization. With
+    automation_statuses, an automation whose schedule status alone differs is
+    added to that list and is no mismatch.
     """
     source = source_files(source_dir)
     exported = source_files(exported_dir)
@@ -113,6 +124,12 @@ def compare_source_files(
             if remap_observed_subscription:
                 observed = remap_subscription_source(observed, deployment)
         if expected != observed:
+            if automation_statuses is not None:
+                status = schedule_status_difference(
+                    relative, expected, observed, normalize=_normalized_or_same if normalize_apx else None)
+                if status is not None:
+                    automation_statuses.append(status)
+                    continue
             compared_expected, compared_observed = expected, observed
             if normalize_apx and relative.suffix == ".apx":
                 try:
