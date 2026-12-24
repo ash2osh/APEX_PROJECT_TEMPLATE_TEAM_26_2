@@ -179,18 +179,18 @@
     },
     "ai_generate/2026-12-24/WALKTHROUGH.md": {
       "status": "intended",
-      "reason": "The same change record; only the sentence about live app deployment and the name of the other template differ. Reviewers' fixes 2026-12-24: the same change on both lines.",
+      "reason": "The same change record; only the sentence about live app deployment and the name of the other template differ. Reviewers' fixes 2026-12-24: the same change on both lines. Third look 2026-12-24: the same change on both lines.",
       "blobs": [
-        "2b865f93c24ed428e950333602b2983d9c137566",
-        "24d105b49b03299b9170f8c2a387b43a8f136345"
+        "72af77b21efd82430235856a6f75586523baade4",
+        "9b21451b192f36e9e9bd42281db6cc1c29cc0389"
       ]
     },
     "ai_generate/2026-12-24/review-fixes.patch": {
       "status": "intended",
-      "reason": "Each line's own patch of its template-owned scripts; 26.2 also changes apexlang_diff.py. Reviewers' fixes 2026-12-24: the same change on both lines.",
+      "reason": "Each line's own patch of its template-owned scripts; 26.2 also changes apexlang_diff.py. Reviewers' fixes 2026-12-24: the same change on both lines. Third look 2026-12-24: the same change on both lines.",
       "blobs": [
-        "1c855d04c611e47e47f03896d4dd7ecc4033b429",
-        "f68f4274a5ddc7d8bc79abe08c6d85670512fb2b"
+        "909d4079f385aad9901a41230e35407636ce35cc",
+        "a00d15832f130f351d33d160cec45dd7905c88df"
       ]
     },
     "docs/EXAMPLES.md": {
@@ -219,10 +219,10 @@
     },
     "docs/ci-checks.md": {
       "status": "intended",
-      "reason": "CI layout differs by release: 26.1 installs the Graphify extra in its latest-Python job, while 26.2 runs its own pinned graphify job and limits Windows tests to two workers. Follow-up 2026-11-20 (live and Windows checks): both point to the Windows verification page; after the Windows fixes both list the windows-powershell-51 job and the pre-push Git Bash and Windows PowerShell fallbacks. Follow-up 2026-11-21 (CI portability guards): both lines document the portability rules. Review 2026-11-23: Both cover the core stamp. Their Graphify jobs and toolchain remain release-specific. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port. Reviewers' fixes 2026-12-24: the same change on both lines.",
+      "reason": "CI layout differs by release: 26.1 installs the Graphify extra in its latest-Python job, while 26.2 runs its own pinned graphify job and limits Windows tests to two workers. Follow-up 2026-11-20 (live and Windows checks): both point to the Windows verification page; after the Windows fixes both list the windows-powershell-51 job and the pre-push Git Bash and Windows PowerShell fallbacks. Follow-up 2026-11-21 (CI portability guards): both lines document the portability rules. Review 2026-11-23: Both cover the core stamp. Their Graphify jobs and toolchain remain release-specific. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port. Reviewers' fixes 2026-12-24: the same change on both lines. Third look 2026-12-24: the same change on both lines.",
       "blobs": [
-        "1824975a07a5c5395be05b8c1e51ea624780b100",
-        "ef8ef8fa0c66672fbf780dd029cb51833e7b40e9"
+        "1a8acf0bfe9048edd7784e8b079ea08f5e3417ed",
+        "7f49a145722a800a465bf91f7e77cd8c2f5556dc"
       ]
     },
     "docs/compare-env.md": {
@@ -251,18 +251,18 @@
     },
     "docs/publish-rules.md": {
       "status": "intended",
-      "reason": "Release-specific publish rules: 26.2 documents native DEV locks, partial publish, normalized verification and runtime verification after import; 26.1 documents the no-lock race, the exact-bytes check and first publish of an absent app, which 26.2 refuses Rechecked 2026-11-19 on the review-fix branch: the shared changes (targets command, Daily choices, backup carry-over, local-readiness docs) are in both lines. Follow-up 2026-11-19: only 26.2 documents that a verified app-unlock closes earlier held lock records (26.1 has no application lock). Follow-up 2026-11-19 (pass 2): only 26.2 documents that app-unlock closes held run.* and publish.* records (26.1 has no application lock). Follow-up 2026-11-20 (Windows E2E): 26.2 points to the apex generate bootstrap. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port. Reviewers' fixes 2026-12-24: the same change on both lines.",
+      "reason": "Release-specific publish rules: 26.2 documents native DEV locks, partial publish, normalized verification and runtime verification after import; 26.1 documents the no-lock race, the exact-bytes check and first publish of an absent app, which 26.2 refuses Rechecked 2026-11-19 on the review-fix branch: the shared changes (targets command, Daily choices, backup carry-over, local-readiness docs) are in both lines. Follow-up 2026-11-19: only 26.2 documents that a verified app-unlock closes earlier held lock records (26.1 has no application lock). Follow-up 2026-11-19 (pass 2): only 26.2 documents that app-unlock closes held run.* and publish.* records (26.1 has no application lock). Follow-up 2026-11-20 (Windows E2E): 26.2 points to the apex generate bootstrap. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port. Reviewers' fixes 2026-12-24: the same change on both lines. Third look 2026-12-24: the same change on both lines.",
       "blobs": [
-        "17ca74583e61dbacf7c096a8a66ca94ca669fc5a",
-        "21f6c109c56d25793ada45d47f37da14e273b4a2"
+        "a6d02189a58b24df869206ee59efd8e6f0081c3f",
+        "3373c88e3d119497fcad2c99cd8b10fcd9e9faa3"
       ]
     },
     "docs/release-workflow.md": {
       "status": "intended",
-      "reason": "Shared Lean 6-step release contract and Codex Astra hardening notes match across both lines; the downstream upgrade instructions intentionally differ (26.1 supports one-pass external checkout upgrade; 26.2 uses the two-step bridge commit upgrade). Review 2026-12-22 (recompile after apply): the same sentence was added on both lines. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port. Reviewers' fixes 2026-12-24: the same change on both lines.",
+      "reason": "Shared Lean 6-step release contract and Codex Astra hardening notes match across both lines; the downstream upgrade instructions intentionally differ (26.1 supports one-pass external checkout upgrade; 26.2 uses the two-step bridge commit upgrade). Review 2026-12-22 (recompile after apply): the same sentence was added on both lines. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port. Reviewers' fixes 2026-12-24: the same change on both lines. Third look 2026-12-24: the same change on both lines.",
       "blobs": [
-        "265efacbaba82df772ea3e902b9a4b06c47a65b0",
-        "2275c841b62bfee97e18f6da37f897593d74b4ef"
+        "b8759acbe218ad6776022621dae7d996b8dfa08c",
+        "e6c6a8ba7d223741dc15af5eec28f1807d3a6812"
       ]
     },
     "docs/superpowers/maintenance-todo.md": {
@@ -523,10 +523,10 @@
     },
     "scripts/verify_publish_state.py": {
       "status": "feature",
-      "reason": "26.2 verifies a stable re-export with normalization and a publish summary. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port.",
+      "reason": "26.2 verifies a stable re-export with normalization and a publish summary. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port. Third look 2026-12-24: the same change on both lines.",
       "blobs": [
-        "b66c660fce40daff6379da6c7de7947371b3cf84",
-        "ac6331d5ee8d2534072cd3f8a434dfbb1cda495f"
+        "742b4c6360d2404399c8b38703788d2e45885712",
+        "9ce387da84f1ed04a00b8e75f9a28e4a9e1f5a7d"
       ]
     },
     "self_improve.md": {
@@ -731,10 +731,10 @@
     },
     "tests/test_verify_publish_state.py": {
       "status": "feature",
-      "reason": "Tests the 26.2-only verification. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port.",
+      "reason": "Tests the 26.2-only verification. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port. Third look 2026-12-24: the same change on both lines.",
       "blobs": [
-        "067394d455c974d3a43b1721c2cd64b417462797",
-        "cc2f791e237d43ffd5aa4d81dc77e851f1ff6798"
+        "e304f86514c77f7e659c1ce9af89b3ac0c88cbd6",
+        "4ccbe28d0453a1dc65de0a76bd21b8441fcb1003"
       ]
     },
     "tests/test_windows_support.py": {
