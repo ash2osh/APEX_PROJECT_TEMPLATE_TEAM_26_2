@@ -1,0 +1,263 @@
+diff --git a/.agents/rules/agent-safety.md b/.agents/rules/agent-safety.md
+index 8a3e81e..730fb3e 100644
+--- a/.agents/rules/agent-safety.md
++++ b/.agents/rules/agent-safety.md
+@@ -1,6 +1,6 @@
+ # Agent safety rules
+ 
+-- Follow the mandatory weekly Oracle skills refresh in `AGENTS.md`. Check
++- Follow the mandatory [weekly Oracle skills refresh](../../docs/oracle-skills-refresh.md). Check
+   SQLcl's `~/.dbtools/skills/skills.json` repository and relevant installation
+   dates/files at every task startup; automatically run `skills sync -force`
+   when due. Verify the current run without conflicts, reread native evidence
+@@ -61,6 +61,7 @@
+   the target and action lines are still printed, the native-lock, status and identity rechecks still run, the report shows
+   `acknowledgedBy: --yes`; on production it also needs `--confirm-target <db_unique_name>` and the agent supplies that name only
+   when the developer typed it for the run.
++- `SQLCL_RESTRICTED=0` in `.env` removes a protection from release runs. Set it only when the developer asks for it, never to get past a refusal.
+ - For standalone `deploy` and `staging-neutralize`, `-y` / `--yes` answers a staging or production `[y/N]` prompt only when the developer asked in the conversation for that run to be unattended. Production also needs `--confirm-target` with the name the developer typed for the run. For DEV, staging or a disposable/test target, an agent may also pass `--confirm-target`, but only with the `db_unique_name` it read from that same target in that run with a read-only query, and only when the developer asked for that run to be unattended (see `AGENTS.md`). The
+   `TEAM_ACK_FROM_STDIN` variable is retired and ignored; piped or redirected acknowledgments stay refused, and `--yes` is the recorded route.
+ - Use `scripts/team.sh compare-schema` with exact names or object prefixes for
+diff --git a/.claude/skills/initialize-project/SKILL.md b/.claude/skills/initialize-project/SKILL.md
+index 9a98d6d..d0bb1e1 100644
+--- a/.claude/skills/initialize-project/SKILL.md
++++ b/.claude/skills/initialize-project/SKILL.md
+@@ -248,9 +248,9 @@ or push it without an explicit instruction.
+ 
+ If the project was newly cloned from the template, direct the user to
+ [docs/GETTING_STARTED.md#post-clone-cleanup](../../../docs/GETTING_STARTED.md#post-clone-cleanup)
+-for file-level provenance review against `template-manifest.json` and `.template-lock.json`,
+-preserving project tests, plans, rules, and documentation rather than performing
+-broad directory sweeps.
++and its `scripts/team.sh clean-project`, which lists the inherited template files and keeps project
++tests, plans, rules and documentation. Show the developer that list; run it with `--apply` only when
++they say so. Never sweep whole directories.
+ 
+ ## Common mistakes
+ 
+diff --git a/.env.example b/.env.example
+index a89017f..994fc57 100644
+--- a/.env.example
++++ b/.env.example
+@@ -84,12 +84,17 @@ CODE_EXPECTED_USER=DEMO
+ # PROD_MIGRATION_SQLCL_CONNECTION=data-prod,api-prod
+ # PROD_MIGRATION_EXPECTED_USER=DATA_DEPLOYER,API_DEPLOYER
+ 
+-# Deployments keep a few SQLcl processes running and reuse their database sessions,
+-# instead of starting SQLcl for every script (see docs/sqlcl-sessions.md).
++# release run and compare-schema keep SQLcl processes running and reuse their database
++# sessions, instead of starting SQLcl for every script (see docs/sqlcl-sessions.md).
+ # 0 = one SQLcl per script. Readers: 1-4 concurrent read-only sessions per connection.
+ # SQLCL_PERSISTENT_SESSIONS=1
+ # SQLCL_POOL_MAX_READERS=2
+ 
++# 1 (default) = SQLcl itself refuses host commands, spooling and nested scripts while it applies
++# or verifies a release. 0 = it does not, and release files may use @file, @@file and START file.
++# See "What a bundle file may contain" in docs/release-workflow.md before you set 0.
++# SQLCL_RESTRICTED=1
++
+ # Optional ORDS (REST) metadata mirror profile for `backup-ords`. Leave all three
+ # commented out to keep ORDS disabled; configure all three or none. The saved
+ # connection must log in as the REST schema owner: ORDS_EXPECTED_USER must equal
+diff --git a/.graphifyignore b/.graphifyignore
+index c75901a..44cd9e3 100644
+--- a/.graphifyignore
++++ b/.graphifyignore
+@@ -9,6 +9,8 @@
+ /app_context/README.md
+ /database/**/manifest-code.txt
+ /database/**/manifest-tables.txt
++# Graphify names every index after its schema, so index files only add noise.
++/database/**/indexes/
+ 
+ /apps/**/.apex/
+ /apps/**/deployments/
+diff --git a/AGENTS.md b/AGENTS.md
+index 429bee6..3593def 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -13,8 +13,11 @@ Never exchange downstream commits or assume a colleague's repository changes
+ are present locally. A Git branch does not isolate shared database or Builder
+ state.
+ 
+-At the start of every agent task, follow the mandatory weekly Oracle skills
+-refresh below and report its status to the developer in the current chat.
++At the start of every agent task, follow the mandatory
++[weekly Oracle skills refresh](docs/oracle-skills-refresh.md) and report its status to the
++developer in the current chat: `python3 scripts/oracle_skills_status.py` reads the recorded
++dates; when they are seven days old, missing or invalid, sync the Oracle skills yourself. A failed
++or unverifiable refresh blocks Oracle and APEX implementation and live operations.
+ 
+ ## Conversation style
+ 
+@@ -209,49 +212,6 @@ skill or MCP. The corpus is a domain allowlist of `apps/`,
+ shared Builder state. When the graph exists, each new conversation starts a
+ background incremental `extract` (guards in the graphify rules).
+ 
+-## Mandatory weekly Oracle skills refresh
+-
+-- At the start of **every task**, including planning, reviews and non-database
+-  work, read SQLcl's user-local `~/.dbtools/skills/skills.json`. Resolve `~`
+-  against the current user's home on each platform. SQLcl owns this file;
+-  never copy it into a project, edit its dates, or create an extra timestamp file.
+-- Check the Oracle repository's `repositories[].lastSync` and the
+-  `installations[].installedAt` records for all Oracle skill roots in the actual
+-  skill directories loaded by this agent. Match expanded `targetPath` values,
+-  not only agent labels, and deduplicate identical records for a shared path.
+-  Conflicting duplicates are invalid. Discover expected roots from the synced
+-  Oracle catalog (currently `apex`, `db`, `fusion`, `graal` and `oci`); require
+-  each installation record and its installed `SKILL.md`. Do not use file mtimes
+-  or a fresh repository timestamp as proof of fresh installed skills.
+-- If the registry/catalog or required records/files are missing, unreadable or
+-  malformed, or any relevant UTC timestamp is invalid, in the future or seven
+-  days old or older, automatically refresh all Oracle roots. Start SQLcl without
+-  a database connection (`sql /nolog`), then issue `skills sync -force`.
+-  SQLcl MCP `skills_sync(force=true)` with all roots selected is equivalent.
+-  This instruction authorizes a due refresh; do not ask again.
+-- Check the current run completed successfully with no conflicts, then reread
+-  SQLcl's native registry and confirm the relevant repository/installation dates
+-  and installed files are current. Never manually advance or repair its records.
+-  Notify the developer in the **current chat**: "I automatically ran Oracle
+-  skills sync with -force and verified SQLcl's native installation dates."
+-  Include the verified date and available installation count.
+-- If already current, report "Oracle skills are current; recorded installation
+-  date: <date>." Use the oldest relevant installation date. Do not claim a new
+-  sync ran. The native registry does not persist a force flag or a complete-run
+-  conflict/success verdict; its dates establish freshness, not proof that an
+-  earlier run used `-force` or completed entirely without conflicts.
+-- A failed/conflicted run or unverifiable registry blocks Oracle/APEX
+-  implementation and live operations for this task; report it as failed or
+-  unavailable. Read-only investigation/planning may continue. SQLcl may advance
+-  some native dates during an unsuccessful run: those dates never override an
+-  observed failure in the current task. Do not synthesize a success receipt.
+-- Preserve project-authored `.agents/skills/` and `.claude/skills/`, compare Git
+-  status before/after refresh and report unexpected changes. This authorization
+-  covers Oracle-maintained installed skills only. Do not put credentials or
+-  full SQLcl logs in tracked files or status notifications.
+-- Use APEXlang skills matching the target release; do not mix 26.1 and 26.2.
+-  Notification does not authorize messages to teammates or external channels.
+-
+ ## Template update check
+ 
+ At the start of every new conversation, run `python3 scripts/check_template_update.py`
+diff --git a/scripts/graphify_apexlang_extractor.py b/scripts/graphify_apexlang_extractor.py
+index 2c60150..8b08aee 100644
+--- a/scripts/graphify_apexlang_extractor.py
++++ b/scripts/graphify_apexlang_extractor.py
+@@ -258,6 +258,9 @@ class DatabaseMirror:
+                     entry["tables"].setdefault(
+                         file.stem.upper(), make_id(file_id, schema_dir.name, file.stem)
+                     )
++            # Graphify finds no object in CREATE MATERIALIZED VIEW, so the file stands for it, as for a package.
++            for file in cls._sql_files(schema_dir / "materialized_views"):
++                entry["tables"].setdefault(file.stem.upper(), make_id(file.relative_to(root).with_suffix("").as_posix()))
+             for file in cls._sql_files(schema_dir / "packages"):
+                 name = file.stem.upper()
+                 for suffix in ("_SPEC", "_BODY"):
+@@ -1216,7 +1219,7 @@ def _augment_mirror_sql(path: Path, result: dict, mirror: DatabaseMirror) -> Non
+                 emit_dependencies(handler_id, handler_sql, line)
+         return
+ 
+-    if folder in {"packages", "views", "triggers", "functions", "procedures"}:
++    if folder in {"packages", "views", "triggers", "functions", "procedures", "materialized_views", "types"}:
+         owner_id = file_nid if folder == "packages" else _sql_object_node_id(result, path)
+         if folder == "packages" and path.stem.upper().endswith("_BODY"):
+             pkg_name = path.stem.upper()[: -len("_BODY")]
+diff --git a/scripts/team.ps1 b/scripts/team.ps1
+index 829057a..c8e7bb7 100644
+--- a/scripts/team.ps1
++++ b/scripts/team.ps1
+@@ -125,6 +125,8 @@ Commands:
+   skills setup none|superpowers|mattpocock|both [--primary superpowers|mattpocock]
+                                               Set up optional repository workflow packs
+   skills status [--format text|json]          Inspect repository workflow packs offline
++  clean-project [--apply]                     List what a new project inherited from the template but does not need;
++                                              with --apply, remove it (staged, not committed)
+   template-status [--format text|json] [--upstream --ref <ref>]
+                                               Inspect local template drift; fetch upstream only when requested
+   automations list|check|enable|disable|run-once <app_id> --env <env> --schema <schema>
+@@ -134,7 +136,7 @@ Commands:
+                                               Report, check, disable or undo a restored staging copy's jobs,
+                                               APEX automations and network grants (DBA alias)
+ Options:
+-  --schema <NAME>                             Run one configured schema (except upgrade-template, verify-local, template-status, targets, release, dev-test, skills, mcp and staging-neutralize)
++  --schema <NAME>                             Run one configured schema (except upgrade-template, verify-local, template-status, clean-project, targets, release, dev-test, skills, mcp and staging-neutralize)
+   --help                                      Show this help
+ Environment:
+   <ENV>_DBA_SQLCL_CONNECTION                   Read-only compare-env connection
+@@ -299,7 +301,7 @@ if ($Command -in @("--help", "-h")) {
+ 
+ # --schema NAME is the one selection channel: strip it and set PROJECT_SCHEMA so
+ # every child script's loader narrows to that schema.
+-if ($Command -notin @("upgrade-template", "verify-local", "template-status", "targets", "release", "dev-test", "skills", "mcp", "staging-neutralize")) {
++if ($Command -notin @("upgrade-template", "verify-local", "template-status", "clean-project", "targets", "release", "dev-test", "skills", "mcp", "staging-neutralize")) {
+   $schemaFiltered = @()
+   for ($index = 0; $index -lt $Arguments.Count; $index++) {
+     if ($Arguments[$index] -eq "--schema") {
+@@ -605,6 +607,15 @@ try {
+       }
+       Exit-Team $targetsStatus
+     }
++    "clean-project" {
++      . (Join-Path $PSScriptRoot "resolve_python.ps1")
++      $python = Resolve-TeamPython
++      if ($null -eq $python) { Fail "Python 3.10 or newer is required to clean the project" }
++      $repoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "..")).Path
++      Assert-NativeArguments -Target "Python" -TargetPath $python.Path -Values @($Arguments)
++      & $python.Path @($python.Prefix) (Join-Path $PSScriptRoot "clean_project.py") --project-root $repoRoot @Arguments
++      Exit-Team $LASTEXITCODE
++    }
+     "template-status" {
+       . (Join-Path $PSScriptRoot "resolve_python.ps1")
+       $python = Resolve-TeamPython
+diff --git a/scripts/team.sh b/scripts/team.sh
+index b93e4b4..ab0adee 100755
+--- a/scripts/team.sh
++++ b/scripts/team.sh
+@@ -73,6 +73,8 @@ Commands:
+   skills setup none|superpowers|mattpocock|both [--primary superpowers|mattpocock]
+                                               Set up optional repository workflow packs
+   skills status [--format text|json]          Inspect repository workflow packs offline
++  clean-project [--apply]                     List what a new project inherited from the template but does not need;
++                                              with --apply, remove it (staged, not committed)
+   template-status [--format text|json] [--upstream --ref <ref>]
+                                               Inspect local template drift; fetch upstream only when requested
+   automations list|check|enable|disable|run-once <app_id> --env <env> --schema <schema>
+@@ -82,7 +84,7 @@ Commands:
+                                               Report, check, disable or undo a restored staging copy's jobs,
+                                               APEX automations and network grants (DBA alias)
+ Options:
+-  --schema <NAME>                             Run one configured schema (except upgrade-template, verify-local, template-status, targets, release, dev-test, skills, mcp and staging-neutralize)
++  --schema <NAME>                             Run one configured schema (except upgrade-template, verify-local, template-status, clean-project, targets, release, dev-test, skills, mcp and staging-neutralize)
+   --help                                      Show this help
+ Environment:
+   <ENV>_DBA_SQLCL_CONNECTION                   Read-only compare-env connection
+@@ -124,7 +126,7 @@ command_name="$1"
+ shift
+ # --schema NAME is the one selection channel: strip it and export PROJECT_SCHEMA
+ # so every child script's loader narrows to that schema.
+-if [ "$command_name" != upgrade-template ] && [ "$command_name" != verify-local ] && [ "$command_name" != template-status ] && [ "$command_name" != targets ] && [ "$command_name" != release ] && [ "$command_name" != dev-test ] && [ "$command_name" != skills ] && [ "$command_name" != mcp ] && [ "$command_name" != staging-neutralize ]; then
++if [ "$command_name" != upgrade-template ] && [ "$command_name" != verify-local ] && [ "$command_name" != template-status ] && [ "$command_name" != clean-project ] && [ "$command_name" != targets ] && [ "$command_name" != release ] && [ "$command_name" != dev-test ] && [ "$command_name" != skills ] && [ "$command_name" != mcp ] && [ "$command_name" != staging-neutralize ]; then
+   schema_filtered=()
+   while [ "$#" -gt 0 ]; do
+     case "$1" in
+@@ -484,6 +486,19 @@ case "$command_name" in
+     exec python3 "$skills_script" --repo-root "$skills_root" "$@"
+     ;;
+ 
++  clean-project)
++    clean_script="$REPO_ROOT/scripts/clean_project.py"
++    clean_root="$REPO_ROOT"
++    case "$(uname -s 2>/dev/null)" in
++      MINGW*|MSYS*|CYGWIN*)
++        if command -v cygpath >/dev/null 2>&1; then
++          clean_script="$(cygpath -m "$clean_script")"
++          clean_root="$(cygpath -m "$REPO_ROOT")"
++        fi
++        ;;
++    esac
++    exec python3 "$clean_script" --project-root "$clean_root" "$@"
++    ;;
+   template-status)
+     drift_script="$REPO_ROOT/scripts/template_drift.py"
+     drift_root="$REPO_ROOT"

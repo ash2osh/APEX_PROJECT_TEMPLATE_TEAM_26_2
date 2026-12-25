@@ -19,6 +19,8 @@ INCLUDED_PATHS = (
     "apps/DEMO/102/pages/p00004-home.apx",
     "apps/DEMO/102/shared-components/lists.apx",
     "database/DEMO/tables/SAMPLE_RESTAURANT.sql",
+    "database/DEMO/materialized_views/SAMPLE_MV.sql",
+    "database/DEMO/types/SAMPLE_T_SPEC.sql",
     "app_context/102/context.md",
 )
 
@@ -35,6 +37,7 @@ EXCLUDED_PATHS = (
     "database/.gitkeep",
     "database/DEMO/manifest-code.txt",
     "database/DEMO/manifest-tables.txt",
+    "database/DEMO/indexes/SAMPLE_IX.sql",
     "app_context/README.md",
     "apps/DEMO/102/.apex/apexlang.json",
     "apps/DEMO/102/deployments/default.json",
@@ -81,6 +84,7 @@ class GraphifyCorpusTests(unittest.TestCase):
             "/database/.gitkeep",
             "/database/**/manifest-code.txt",
             "/database/**/manifest-tables.txt",
+            "/database/**/indexes/",
             "/app_context/README.md",
         }
         self.assertTrue(required.issubset(lines), sorted(required - lines))

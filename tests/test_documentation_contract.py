@@ -363,7 +363,7 @@ def team_commands() -> list[str]:
 
 
 class AgentContractSizeTests(unittest.TestCase):
-    CEILING = 23000  # bytes; AGENTS.md is loaded into every conversation
+    CEILING = 20500  # bytes; AGENTS.md is loaded into every conversation
 
     def test_agent_contract_stays_short_and_keeps_its_gates(self) -> None:
         raw = (ROOT / "AGENTS.md").read_bytes()
@@ -373,9 +373,17 @@ class AgentContractSizeTests(unittest.TestCase):
             "explicit user authorization", "--confirm-target", "never guessing or copying",
             "exact name the developer typed", "never compare a whole schema", "--no-staging-proof",
             "Use `--force` only when", "ask where the work belongs",
+            "At the start of every agent task", "docs/oracle-skills-refresh.md", "blocks Oracle and APEX implementation and live operations",
         ):
             with self.subTest(gate=gate):
                 self.assertIn(gate, text)
+
+    def test_the_weekly_skills_page_keeps_its_rules(self) -> None:
+        text = " ".join((ROOT / "docs" / "oracle-skills-refresh.md").read_text(encoding="utf-8").split())
+        for rule in ("~/.dbtools/skills/skills.json", "seven days old or older", "`skills sync -force`", "This instruction authorizes a due refresh",
+                     "Never manually advance or repair its records", "Notify the developer in the **current chat**", "do not mix 26.1 and 26.2"):
+            with self.subTest(rule=rule):
+                self.assertIn(rule, text)
 
 
 class TodoScaffoldTests(unittest.TestCase):

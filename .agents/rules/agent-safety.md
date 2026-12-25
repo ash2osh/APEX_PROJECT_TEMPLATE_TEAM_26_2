@@ -1,6 +1,6 @@
 # Agent safety rules
 
-- Follow the mandatory weekly Oracle skills refresh in `AGENTS.md`. Check
+- Follow the mandatory [weekly Oracle skills refresh](../../docs/oracle-skills-refresh.md). Check
   SQLcl's `~/.dbtools/skills/skills.json` repository and relevant installation
   dates/files at every task startup; automatically run `skills sync -force`
   when due. Verify the current run without conflicts, reread native evidence
@@ -61,6 +61,7 @@
   the target and action lines are still printed, the native-lock, status and identity rechecks still run, the report shows
   `acknowledgedBy: --yes`; on production it also needs `--confirm-target <db_unique_name>` and the agent supplies that name only
   when the developer typed it for the run.
+- `SQLCL_RESTRICTED=0` in `.env` removes a protection from release runs. Set it only when the developer asks for it, never to get past a refusal.
 - For standalone `deploy` and `staging-neutralize`, `-y` / `--yes` answers a staging or production `[y/N]` prompt only when the developer asked in the conversation for that run to be unattended. Production also needs `--confirm-target` with the name the developer typed for the run. For DEV, staging or a disposable/test target, an agent may also pass `--confirm-target`, but only with the `db_unique_name` it read from that same target in that run with a read-only query, and only when the developer asked for that run to be unattended (see `AGENTS.md`). The
   `TEAM_ACK_FROM_STDIN` variable is retired and ignored; piped or redirected acknowledgments stay refused, and `--yes` is the recorded route.
 - Use `scripts/team.sh compare-schema` with exact names or object prefixes for
