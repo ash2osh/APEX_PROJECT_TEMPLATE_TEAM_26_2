@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "coreCommit": "a3b92ee4ca98c2586d6a751fa2417fa76f6e8e9a",
+  "coreCommit": "4e817c255501211ffcfb0f094b72fa7b9d8330e0",
   "files": [
     {
       "path": "scripts/automation_status.py",
@@ -414,7 +414,7 @@
     },
     {
       "path": "scripts/stamp_publish_version.py",
-      "sha256": "f3fbb7057d2b4c28badf8cb6c342c4e6ceb7cf8ff87041f8955010e6247fe9aa",
+      "sha256": "f9e05c74cc6e86ef56f98fbb9cf34b03924826523c3ea86653662532bf4fcc4e",
       "executable": false
     },
     {
