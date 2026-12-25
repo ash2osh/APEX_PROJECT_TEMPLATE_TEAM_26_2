@@ -166,12 +166,13 @@ class OrdsDocumentationContractTests(unittest.TestCase):
         guide = (ROOT / "docs" / "ords-export.md").read_text(encoding="utf-8")
         for phrase in (
             "`database/<SCHEMA>/ords/schema.sql`", "REST export schema", "modules, templates, handlers", "roles and privileges",
-            "OAuth clients", "client secrets", "Application data", "SQLcl", "26.1", "ORDS 25.1", "verified empty",
+            "OAuth clients", "client secrets", "Application data", "SQLcl", "26.1", "26.3.0.0", "ORDS 25.1", "verified empty",
             "ALTER SESSION SET CURRENT_SCHEMA", "Verified against a live database", "CALL_RULES", "second export",
             "It exports; it never changes anything.", "ORDS is never modified",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, guide)
+        self.assertNotIn("(also the template's baseline)", guide)
 
     def test_every_entry_point_points_at_the_guide_and_lists_the_command(self) -> None:
         for path in ("README.md", "docs/TROUBLESHOOTING.md", "docs/known-limitations.md", "docs/GETTING_STARTED.md", "AGENTS.md"):

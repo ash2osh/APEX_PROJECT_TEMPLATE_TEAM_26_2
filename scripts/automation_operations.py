@@ -699,7 +699,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                         acknowledgedBy="--yes",
                         reason=terminal_confirm.PRODUCTION_NAME_REQUIRED + "; --yes alone is refused and no action was run",
                     )
-                elif args.confirm_target is not None and args.confirm_target != observed_db:
+                elif args.confirm_target is not None and (
+                    not isinstance(observed_db, str)
+                    or args.confirm_target.strip().casefold() != observed_db.strip().casefold()
+                ):
                     report = _action_result(
                         args.action,
                         "refused",

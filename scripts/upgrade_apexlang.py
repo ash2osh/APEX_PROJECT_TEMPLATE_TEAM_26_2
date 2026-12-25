@@ -54,6 +54,9 @@ class NativeBackend:
             raise ValueError("conversion descriptor identity differs from the selected target")
         if target.environment != "dev" or target.classification not in {"dev", "development", "test"}:
             raise ValueError("source conversion targets DEV only")
+        from scripts.db_targets import SQLCL_ALIAS, looks_like_production_identity
+        if not SQLCL_ALIAS.fullmatch(target.connection) or looks_like_production_identity(target.connection):
+            raise ValueError("source conversion requires a non-production saved SQLcl connection")
 
     def require_clean(self, source):
         validate_app_source(self.repo_root, source)
@@ -204,18 +207,14 @@ def normalize_source(root: Path) -> None:
     tree_hashes(root)  # Refuse links before modifying the private exported tree.
     for path in root.rglob("*.apx"):
         raw = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        if not raw:
+            continue
         path.write_bytes(raw.rstrip(b"\n") + b"\n")
 
 
 def preserve_authored(existing: Path, staged: Path) -> None:
-    for name in ("dev.json", "staging.json", "prod.json"):
-        source = existing / "deployments" / name
-        if source.is_symlink():
-            raise ValueError("authored deployment descriptor must not be a symbolic link")
-        if source.is_file():
-            destination = staged / "deployments" / name
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, destination)
+    from scripts.preserve_deployments import preserve_deployments
+    preserve_deployments(existing, staged)
 
 
 def upgrade_source(target, app_id: int, source_dir: Path, workspace: str,

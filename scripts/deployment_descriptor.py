@@ -204,7 +204,14 @@ def source_projection(raw: bytes, expected: dict) -> bytes:
     if "name" not in expected["app"]:
         return raw
     lines = raw.splitlines(keepends=True)
-    matches = [index for index, line in enumerate(lines) if re.match(rb"^    name: ", line)]
+    matches = []
+    fenced = False
+    for index, line in enumerate(lines):
+        if len(re.findall(rb'(?<!\\)```', line)) % 2 == 1:
+            fenced = not fenced
+            continue
+        if not fenced and re.match(rb"^    name: ", line):
+            matches.append(index)
     if len(matches) != 1:
         raise DescriptorError("cannot isolate the qualified application name override")
     del lines[matches[0]]

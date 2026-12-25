@@ -74,8 +74,8 @@ missing-context result as a reason to complete, cancel, or recreate a task.
 
 ## References
 
-- [APEX_SESSION API](https://docs.oracle.com/en/database/oracle/apex/26.1/aeapi/APEX_SESSION.html)
-- [APEX_SESSION.CREATE_SESSION](https://docs.oracle.com/en/database/oracle/apex/26.1/aeapi/CREATE_SESSION-Procedure.html)
-- [APEX_UTIL.FIND_SECURITY_GROUP_ID](https://docs.oracle.com/en/database/oracle/apex/26.1/aeapi/FIND_SECURITY_GROUP_ID-Function.html)
-- [APEX_UTIL.SET_SECURITY_GROUP_ID](https://docs.oracle.com/en/database/oracle/apex/26.1/aeapi/SET_SECURITY_GROUP_ID-Procedure.html)
-- [APEX_WORKFLOW API](https://docs.oracle.com/en/database/oracle/apex/26.1/aeapi/APEX_WORKFLOW.html)
+- [APEX_SESSION API](https://docs.oracle.com/en/database/oracle/apex/26.2/aeapi/APEX_SESSION.html)
+- [APEX_SESSION.CREATE_SESSION](https://docs.oracle.com/en/database/oracle/apex/26.2/aeapi/CREATE_SESSION-Procedure.html)
+- [APEX_UTIL.FIND_SECURITY_GROUP_ID](https://docs.oracle.com/en/database/oracle/apex/26.2/aeapi/FIND_SECURITY_GROUP_ID-Function.html)
+- [APEX_UTIL.SET_SECURITY_GROUP_ID](https://docs.oracle.com/en/database/oracle/apex/26.2/aeapi/SET_SECURITY_GROUP_ID-Procedure.html)
+- [APEX_WORKFLOW API](https://docs.oracle.com/en/database/oracle/apex/26.2/aeapi/APEX_WORKFLOW.html)

@@ -17,7 +17,7 @@ commits. Git branches do not isolate shared Builder or database state.
    which numeric app ID will be published and check for in-progress Builder
    work. Run `scripts/team.sh publish <numeric-app-id> --env dev`; the drift
    guard refuses to overwrite Builder edits newer than the local export. After
-   import, publish re-exports the app, verifies exact APEXlang file bytes, and
+   import, publish re-exports the app, verifies normalized APEXlang equality (`--strict-bytes` for exact bytes), and
    advances the DEV baseline only when the live revision stayed stable.
    Publish first stamps `[DEVELOPER_NAME-YYYY-MM-DDrNNN]` onto the app
    version; the guard compares the live version to catch a teammate's

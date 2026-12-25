@@ -17,8 +17,12 @@ from pathlib import Path
 # The documented command must not leave local import caches behind.
 sys.dont_write_bytecode = True
 
-from graphify_apexlang_extractor import parse_apexlang
-from setup_graphify_apx import graphify_console_interpreter
+try:
+    from scripts.graphify_apexlang_extractor import parse_apexlang
+    from scripts.setup_graphify_apx import graphify_console_interpreter
+except ImportError:
+    from graphify_apexlang_extractor import parse_apexlang
+    from setup_graphify_apx import graphify_console_interpreter
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,8 +47,13 @@ with tempfile.TemporaryDirectory(prefix="graphify-coverage.") as cache:
 def get_graphify_interpreter(root: Path = ROOT) -> str | None:
     """Resolve Graphify interpreter, preferring project-isolated .venv-graphify."""
     env_dir = root / ".venv-graphify"
+    if env_dir.is_symlink():
+        raise RuntimeError("Graphify environment '.venv-graphify' is a symbolic link, which is not supported")
     if env_dir.is_dir():
+        env_dir.resolve().relative_to(root.resolve())
         py = env_dir / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
+        if py.is_symlink():
+            raise RuntimeError("Graphify interpreter inside '.venv-graphify' must not be a symbolic link")
         if py.is_file():
             return str(py)
     return graphify_console_interpreter()

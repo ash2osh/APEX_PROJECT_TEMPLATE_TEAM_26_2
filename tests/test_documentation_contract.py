@@ -547,6 +547,43 @@ class GuideContractTests(unittest.TestCase):
         troubleshooting = (ROOT / "docs" / "TROUBLESHOOTING.md").read_text(encoding="utf-8")
         self.assertIn("## Local readiness", troubleshooting)
 
+    def test_env_example_documents_all_allowed_local_config_keys(self) -> None:
+        from scripts.local_config import ALLOWED_KEYS
+
+        example = (ROOT / ".env.example").read_text(encoding="utf-8")
+        documented = set(re.findall(r"(?m)^#?\s*([A-Z][A-Z0-9_]+)=", example))
+        self.assertEqual(sorted(ALLOWED_KEYS - documented), [])
+
+    def test_docs_and_skills_match_current_release_publish_and_skill_contracts(self) -> None:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        for subcommand in ("list", "new", "collect", "check", "run", "status", "adopt", "order"):
+            self.assertIn(f"scripts/team.sh release {subcommand}", readme)
+        for flag in ("--full", "--resume", "--allow-unbacked-ords", "--no-staging-proof"):
+            self.assertIn(flag, readme)
+        self.assertIn("<tables\\|code\\|apex\\|ords\\|migration>", readme)
+        skills = sorted(p.name for p in (ROOT / ".agents" / "skills").iterdir() if p.is_dir())
+        skills_section = readme[readme.index("**APEX and database skills**"):readme.index("**Optional workflow packs:**")]
+        for skill in skills:
+            self.assertIn(f"| `{skill}` |", skills_section)
+        self.assertIn(f"{len(skills)} APEX, database, browser and initialization skills", (ROOT / "docs" / "workflow-skills.md").read_text(encoding="utf-8"))
+
+        team_flow = (ROOT / ".agents" / "workflows" / "team-flow.md").read_text(encoding="utf-8")
+        self.assertIn("--strict-bytes", team_flow)
+        self.assertNotIn("verifies exact APEXlang file bytes", team_flow)
+
+        acts_as = (ROOT / "docs" / "login-acts-as-schema.md").read_text(encoding="utf-8")
+        self.assertIn("| `deploy` |", acts_as)
+        publish_row = next(line for line in acts_as.splitlines() if line.startswith("| `publish` |"))
+        self.assertNotIn("staging", publish_row)
+        self.assertNotIn("production", publish_row)
+
+        for root_dir in (ROOT / ".agents" / "skills", ROOT / ".claude" / "skills"):
+            for skill_file in root_dir.rglob("SKILL.md"):
+                # apex-background documents measured APEX 26.1 probe findings (findings-apex-26.1.md).
+                if skill_file.parent.name == "apex-background":
+                    continue
+                self.assertNotIn("/apex/26.1/", skill_file.read_text(encoding="utf-8"), str(skill_file))
+
 
 if __name__ == "__main__":
     unittest.main()

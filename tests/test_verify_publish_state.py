@@ -505,6 +505,26 @@ class VerifyPublishStateTests(unittest.TestCase):
             self.assertIn("target APEX release changed", result.stderr)
             self.assertEqual(marker_path.read_bytes(), marker)
 
+    def test_publish_tag_ignores_fenced_version_line_and_record_baseline_preserves_lifecycle(self) -> None:
+        from scripts.verify_publish_state import _existing_lifecycle_status, publish_tag
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            app = root / "application.apx"
+            app.write_text(
+                'app SAMPLE (\n'
+                '    source: ```\n'
+                '    version: "1.0 [FAKE-2026-01-01r001]"\n'
+                '    ```\n'
+                '    version: "1.0 [REAL-2026-12-25r001]"\n'
+                ')\n',
+                encoding="utf-8",
+            )
+            self.assertEqual(publish_tag(app), "[REAL-2026-12-25r001]")
+            summary = root / "summary.json"
+            summary.write_text(json.dumps({"schemaVersion": 1, "lifecycleStatus": "pass"}), encoding="utf-8")
+            self.assertEqual(_existing_lifecycle_status(summary), "pass")
+
 
 if __name__ == "__main__":
     unittest.main()

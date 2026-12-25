@@ -49,6 +49,23 @@ class StaleGraphSourceTests(unittest.TestCase):
         status, output = self.run_check(["apps/DEMO/102/pages/page.apx", "docs/notes.md", "/elsewhere/x.apx"])
         self.assertEqual(0, status, output)
 
+    def test_module_invocation_works_and_symlinked_venv_refused(self):
+        import subprocess
+        proc = subprocess.run(
+            [sys.executable, "-m", "scripts.check_graphify_apx", "--help"],
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=False,
+        )
+        self.assertEqual(0, proc.returncode, proc.stderr)
+        from scripts import check_graphify_apx
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            target = Path(tmp) / "elsewhere"
+            root.mkdir()
+            target.mkdir()
+            (root / ".venv-graphify").symlink_to(target, target_is_directory=True)
+            with self.assertRaisesRegex(RuntimeError, "symbolic link"):
+                check_graphify_apx.get_graphify_interpreter(root)
+
 
 if __name__ == "__main__":
     unittest.main()

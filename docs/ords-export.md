@@ -50,7 +50,7 @@ and under `production` it only reads, like every other command here.
 
 | Requirement | Detail |
 | --- | --- |
-| SQLcl | **26.1 or newer** (also the template's baseline). Checked from `sql -V` before any export session opens; an older release is refused with `SQLcl <release> is not supported for the ORDS export: SQLcl 26.1 or newer is required`. The export uses SQLcl's `REST export schema` command. |
+| SQLcl | **26.1 or newer** for ORDS export (APEX 26.2 operations in this template require SQLcl 26.3.0.0 or newer). Checked from `sql -V` before any export session opens; an older release is refused with `SQLcl <release> is not supported for the ORDS export: SQLcl 26.1 or newer is required`. The export uses SQLcl's `REST export schema` command. |
 | ORDS in the database | Installed, with `ORDS_METADATA.ORDS_EXPORT.EXPORT_SCHEMA` available to the schema owner. Oracle documents the schema export API (`ORDS_EXPORT_ADMIN`, and `ORDS_EXPORT` compatible with it) from **ORDS 25.1**. The template checks that the function exists rather than a version number, and SQLcl's own `Failed to execute the ORDS export function` message is reported as an unsupported ORDS release. |
 | Python | 3.10 or newer, as for the other helpers. Needed only when an ORDS profile is configured. |
 

@@ -111,7 +111,7 @@ or falls back to a full import.
 ## Runtime verification after import
 
 Full and selected-page publish capture scoped public automation, workflow and
-task state before import, then observe it again after exact source verification.
+task state before import, then observe it again after source verification.
 Staging/production deployment uses the same gate on its explicit descriptor
 target. A new target may be verified absent before initial promotion; it must be
 visible after import. Missing context or incomplete reads are unavailable, never
@@ -349,8 +349,10 @@ requested bootstrap import, before the normal publish workflow. Its commands are
 Export the live
 app through the template to obtain its canonical source and database baseline,
 then merge your authored changes. SQLcl starter files can contain an extra blank line
-at the end and an empty deinstall reference that a canonical export removes;
-exact byte verification intentionally refuses differences. Generate using the
+at the end, an empty deinstall reference (`supporting-objects/deinstall-script.sql`),
+or other formatting differences that a canonical export rewrites; default publish
+accepts normalized EOF blank lines and an empty `deinstall-script.sql`, while
+`--strict-bytes` and any remaining non-cosmetic differences are intentionally refused. Generate using the
 matching connected APEX 26.2 context rather than mixing release-specific syntax.
 
 ## Example

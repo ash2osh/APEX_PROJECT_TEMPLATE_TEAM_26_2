@@ -708,27 +708,44 @@ def extract_graphify(repo_root: Path, extra_args: list[str], target_env: Path | 
         return 1
 
     # Security check: do not permit output arguments escaping repo graphify-out
-    output_path = repo_root / 'graphify-out'
-    for idx, arg in enumerate(extra_args):
-        if arg in ("--output", "-o", "--out") and idx + 1 < len(extra_args):
-            out_val = Path(extra_args[idx + 1])
-            if not out_val.is_absolute(): out_val = repo_root / out_val
-            try:
-                out_val.resolve().relative_to((repo_root / "graphify-out").resolve())
-            except ValueError:
-                print(f"Error: Custom extract output path '{out_val}' escapes project 'graphify-out'.", file=sys.stderr)
+    canonical_dir = repo_root / "graphify-out"
+    if canonical_dir.is_symlink():
+        print("Error: Graphify output cannot be a symbolic link.", file=sys.stderr)
+        return 1
+    canonical_out = canonical_dir.resolve()
+    output_path = canonical_dir
+    idx = 0
+    while idx < len(extra_args):
+        arg = extra_args[idx]
+        raw_out: str | None = None
+        if arg in ("--output", "-o", "--out"):
+            if idx + 1 >= len(extra_args):
+                print(f"Error: Missing value for output option '{arg}'.", file=sys.stderr)
                 return 1
-            output_path = out_val
+            raw_out = extra_args[idx + 1]
+            idx += 1
         elif arg.startswith(("--output=", "-o=", "--out=")):
-            out_val = Path(arg.split("=", 1)[1])
-            if not out_val.is_absolute(): out_val = repo_root / out_val
+            raw_out = arg.split("=", 1)[1]
+        elif arg.startswith("-o") and len(arg) > 2:
+            raw_out = arg[2:]
+        if raw_out is not None:
+            if not raw_out:
+                print("Error: Output path cannot be empty.", file=sys.stderr)
+                return 1
+            out_val = Path(raw_out)
+            if not out_val.is_absolute():
+                out_val = repo_root / out_val
+            if out_val.is_symlink():
+                print("Error: Graphify output cannot be a symbolic link.", file=sys.stderr)
+                return 1
             try:
-                out_val.resolve().relative_to((repo_root / "graphify-out").resolve())
+                out_val.resolve().relative_to(canonical_out)
             except ValueError:
                 print(f"Error: Custom extract output path '{out_val}' escapes project 'graphify-out'.", file=sys.stderr)
                 return 1
             output_path = out_val
-    if output_path.resolve() != (repo_root / 'graphify-out').absolute():
+        idx += 1
+    if output_path.resolve() != canonical_out:
         print('Error: Extraction requires the canonical project graphify-out directory.', file=sys.stderr)
         return 1
     if output_path.is_symlink():

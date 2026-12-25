@@ -552,6 +552,15 @@ class AutomationOperationTests(unittest.TestCase):
                     operations.main(argv)
                 self.assertEqual(cm.exception.code, 2)
 
+    def test_automation_sql_cleans_session_on_error_and_confirm_target_is_trimmed_case_insensitive(self) -> None:
+        sql = (Path(__file__).resolve().parents[1] / "scripts" / "automation_operations.sql").read_text(encoding="utf-8")
+        self.assertIn("v_action_committed", sql)
+        self.assertIn("v_session_deleted", sql)
+        self.assertIn("ROLLBACK;", sql)
+        self.assertIn("session_privs", sql)
+        py_src = (Path(__file__).resolve().parents[1] / "scripts" / "automation_operations.py").read_text(encoding="utf-8")
+        self.assertIn("args.confirm_target.strip().casefold() != observed_db.strip().casefold()", py_src)
+
 
 if __name__ == "__main__":
     unittest.main()

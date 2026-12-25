@@ -82,7 +82,7 @@ not run.
 
 ## References
 
-- [APEX_WORKFLOW API](https://docs.oracle.com/en/database/oracle/apex/26.1/aeapi/APEX_WORKFLOW.html)
-- [Workflow reimport FAQ](https://docs.oracle.com/en/database/oracle/apex/26.1/htmdb/workflow-faqs.html)
-- [Importing vs. deleting an application](https://docs.oracle.com/en/database/oracle/apex/26.1/apxdc/importing-vs-deleting-application.html)
-- [Managing automations](https://docs.oracle.com/en/database/oracle/apex/26.1/htmdb/managing-automations.html)
+- [APEX_WORKFLOW API](https://docs.oracle.com/en/database/oracle/apex/26.2/aeapi/APEX_WORKFLOW.html)
+- [Workflow reimport FAQ](https://docs.oracle.com/en/database/oracle/apex/26.2/htmdb/workflow-faqs.html)
+- [Importing vs. deleting an application](https://docs.oracle.com/en/database/oracle/apex/26.2/apxdc/importing-vs-deleting-application.html)
+- [Managing automations](https://docs.oracle.com/en/database/oracle/apex/26.2/htmdb/managing-automations.html)

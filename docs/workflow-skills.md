@@ -1,6 +1,6 @@
 # Optional workflow skills
 
-The template ships its 11 APEX, database, browser and initialization skills.
+The template ships its 13 APEX, database, browser and initialization skills.
 General engineering workflow packs are optional. A new project starts with
 `none`; the Oracle skills refresh and all project safety rules still apply.
 

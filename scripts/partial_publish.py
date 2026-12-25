@@ -326,7 +326,8 @@ from scripts.upgrade_apexlang import NativeBackend, quoted, literal, normalize_s
 class NativePartialBackend(NativeBackend):
     def capture_lifecycle(self):
         from scripts.application_lifecycle import capture_lifecycle
-        return capture_lifecycle(self.target, self.workspace, self.app_id, self.base / 'lifecycle-before')
+        self.lifecycle_before = capture_lifecycle(self.target, self.workspace, self.app_id, self.base / 'lifecycle-before')
+        return self.lifecycle_before
 
     def verify_lifecycle(self, before):
         from scripts.application_lifecycle import verify_after_import
@@ -356,7 +357,8 @@ class NativePartialBackend(NativeBackend):
         with stdin.open('r') as stream:
             result = subprocess.run([bash_command(), '-c', 'source "$1"; invoke_sqlcl_safe "$2" -S -noupdates -nohistory /nolog "$3"', 'bash', str(self.repo_root / 'scripts/sqlcl_safe.sh'), str(directory), '@' + str(driver)], stdin=stream, capture_output=True, text=True, timeout=300, env=msys_safe_environment())
         (directory / 'sqlcl-output.log').write_text(result.stdout + result.stderr, encoding='utf-8')
-        if result.returncode or 'Validation successful' not in result.stdout or re.search(r'(?im)^\s*(?:ORA-|PLS-|SP2-|Error|Unknown Command)', result.stdout):
+        combined_output = result.stdout + "\n" + result.stderr
+        if result.returncode or 'Validation successful' not in result.stdout or re.search(r'(?im)^\s*(?:ORA-|PLS-|SP2-|Error|Unknown Command)', combined_output):
             raise ValueError('full merged-tree compilation failed; inspect private compiler diagnostics')
 
     def read_locks(self):
@@ -368,6 +370,17 @@ class NativePartialBackend(NativeBackend):
 
     def import_pages(self, stage, selected, version, locks):
         from scripts.application_lock import assertion_sql
+        from scripts.db_targets import ORACLE_IDENTIFIER
+        identity = getattr(self, 'lifecycle_before', None)
+        identity_map = identity.get('identity', {}) if isinstance(identity, dict) else {}
+        required_fields = (
+            'db_unique_name', 'service_name', 'container_id', 'container_name',
+            'edition', 'server_host', 'session_user', 'current_schema',
+        )
+        if any(not isinstance(identity_map.get(field), str) or not identity_map.get(field) for field in required_fields):
+            raise ValueError('pre-publication identity is incomplete')
+        if not ORACLE_IDENTIFIER.fullmatch(self.target.schema):
+            raise ValueError('invalid parsing schema identifier')
         current = selected_lock_rows(self.read_locks(), selected, self.app_id, self.workspace, self.evidence.developer)
         if current != locks:
             raise ValueError('selected Builder locks changed immediately before import')
@@ -377,14 +390,20 @@ class NativePartialBackend(NativeBackend):
         shutil.copytree(stage, actual)
         (actual / 'application.apx').write_bytes(self.live_application_bytes)
         actual_selected = tuple(actual / selected_relative(path) for path in selected)
+        hex_args = ' '.join(identity_map[field].encode('utf-8').hex().upper() for field in required_fields)
+        identity_guard = (
+            f"ALTER SESSION SET CURRENT_SCHEMA = {self.target.schema};\n"
+            f"set define on\n@{quoted(self.repo_root / 'scripts/publish_identity_guard.sql')} {hex_args}\nset define off\n"
+        )
         guard = assertion_sql(self.target, self.evidence) + page_lock_guard(self.app_id, actual_selected, locks)
         expected = literal(self.last_revision.version or '')
         revision_guard = f"declare v varchar2(255);begin select version into v from apex_applications where application_id={self.app_id};if nvl(v,chr(0))<>nvl({expected},chr(0)) then raise_application_error(-20085,'Live application version changed during partial preflight');end if;end;\n/\n"
         driver = build_partial_driver(actual_selected, actual / 'deployments/dev.json', self.app_id, version)
         command, update = driver.split('set define on\n', 1)
-        body = guard + revision_guard + command + guard + revision_guard + 'set define on\n' + update + guard + f'prompt APEX_PARTIAL_IMPORT_VERIFIED:{self.app_id}\nexit success commit\n'
+        body = identity_guard + guard + revision_guard + command + guard + revision_guard + 'set define on\n' + update + guard + f'prompt APEX_PARTIAL_IMPORT_VERIFIED:{self.app_id}\nexit success commit\n'
         _, result = self.execute('page-import', body, sentinel=f'APEX_PARTIAL_IMPORT_VERIFIED:{self.app_id}', writes=True)
-        if 'Import successful.' not in [line.strip() for line in result.output.splitlines()]:
+        lines = [line.strip() for line in result.output.splitlines()]
+        if 'PUBLISH_IDENTITY_VERIFIED' not in lines or 'Import successful.' not in lines:
             raise ValueError('selected import did not report success; baseline/native lock retained')
 
 
