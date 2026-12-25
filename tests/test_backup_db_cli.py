@@ -100,12 +100,12 @@ class BackupDbCliTests(unittest.TestCase):
             "manifest_mode=\"${FAKE_BACKUP_MANIFEST:-valid}\"\n"
             "if [[ \"$scope\" == tables ]]; then\n"
             "  if [[ \"$manifest_mode\" == all-zero ]]; then\n"
-            "    printf 'SEQUENCE=0\\nTABLE=0\\nTRIGGER=0\\n' > \"$manifest\"\n"
+            "    printf 'INDEX=0\\nMATERIALIZED VIEW=0\\nSEQUENCE=0\\nTABLE=0\\nTRIGGER=0\\n' > \"$manifest\"\n"
             "  elif [[ \"$manifest_mode\" == crlf-padded ]]; then\n"
-            "    printf ' \\tSEQUENCE=0 \\t\\r\\n  \\tTABLE=1 \\t\\r\\nTRIGGER=0\\r\\n \\t\\r\\n' > \"$manifest\"\n"
+            "    printf ' \\tINDEX=0 \\t\\r\\nMATERIALIZED VIEW=0\\r\\nSEQUENCE=0\\r\\n  \\tTABLE=1 \\t\\r\\nTRIGGER=0\\r\\n \\t\\r\\n' > \"$manifest\"\n"
             "    printf 'CREATE FAKE OBJECT;\\n' > \"database/$spool_schema/$scope_dir/FAKE_TABLE.sql\"\n"
             "  else\n"
-            "    printf 'SEQUENCE=0\\nTABLE=1\\nTRIGGER=0\\n' > \"$manifest\"\n"
+            "    printf 'INDEX=0\\nMATERIALIZED VIEW=0\\nSEQUENCE=0\\nTABLE=1\\nTRIGGER=0\\n' > \"$manifest\"\n"
             "    printf 'CREATE FAKE OBJECT;\\n' > \"database/$spool_schema/$scope_dir/FAKE_TABLE.sql\"\n"
             "  fi\n"
             "else\n"
@@ -122,23 +122,23 @@ class BackupDbCliTests(unittest.TestCase):
             "    negative) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=-0\\nVIEW=1\\n' > \"$manifest\" ;;\n"
             "    plus) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=+0\\nVIEW=1\\n' > \"$manifest\" ;;\n"
             "    decimal) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0.0\\nVIEW=1\\n' > \"$manifest\" ;;\n"
-            "    duplicate) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nTRIGGER=0\\nVIEW=1\\n' > \"$manifest\" ;;\n"
-            "    duplicate-zero) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nVIEW=1\\n' > \"$manifest\" ;;\n"
+            "    duplicate) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nTRIGGER=0\\nTYPE=0\\nTYPE BODY=0\\nVIEW=1\\n' > \"$manifest\" ;;\n"
+            "    duplicate-zero) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nTYPE=0\\nTYPE BODY=0\\nVIEW=1\\n' > \"$manifest\" ;;\n"
             "    missing) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nVIEW=1\\n' > \"$manifest\" ;;\n"
             "    unknown) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nUNKNOWN=0\\nVIEW=1\\n' > \"$manifest\" ;;\n"
-            "    multiple-separators) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nVIEW=1=0\\n' > \"$manifest\" ;;\n"
-            "    overflow-80) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nVIEW=99999999999999999999999999999999999999999999999999999999999999999999999999999999\\n' > \"$manifest\" ;;\n"
-            "    overflow-sum) printf 'FUNCTION=1\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nVIEW=9223372036854775807\\n' > \"$manifest\" ;;\n"
-            "    mismatch-count) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nVIEW=2\\n' > \"$manifest\" ;;\n"
-            "    all-zero) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nVIEW=0\\n' > \"$manifest\" ;;\n"
-            "    crlf-padded) printf ' \\tFUNCTION=0 \\t\\r\\nPACKAGE=0\\r\\nPACKAGE BODY=0\\r\\nPROCEDURE=0\\r\\nSYNONYM=0\\r\\nTRIGGER=0\\r\\nVIEW=1 \\t\\r\\n \\t\\r\\n' > \"$manifest\" ;;\n"
-            "    leading-eight) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nVIEW=08\\n' > \"$manifest\" ;;\n"
-            '    ascii-padded) printf \'\\v\\f FUNCTION \\f = \\v0 \\f\\v\\r\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nVIEW=1\\n\\v\\f\\n\' > "$manifest" ;;\n'
-            '    unicode-space) printf \'\\302\\240FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nVIEW=1\\n\' > "$manifest" ;;\n'
-            '    unicode-separator) printf \'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nVIEW=1\\342\\200\\250\' > "$manifest" ;;\n'
-            '    bom) printf \'\\357\\273\\277FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nVIEW=1\\n\' > "$manifest" ;;\n'
-            '    bare-cr) printf \'FUNCTION=0\\rPACKAGE=0\\rPACKAGE BODY=0\\rPROCEDURE=0\\rSYNONYM=0\\rTRIGGER=0\\rVIEW=1\\r\' > "$manifest" ;;\n'
-            "    *) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nVIEW=1\\n' > \"$manifest\" ;;\n"
+            "    multiple-separators) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nTYPE=0\\nTYPE BODY=0\\nVIEW=1=0\\n' > \"$manifest\" ;;\n"
+            "    overflow-80) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nTYPE=0\\nTYPE BODY=0\\nVIEW=99999999999999999999999999999999999999999999999999999999999999999999999999999999\\n' > \"$manifest\" ;;\n"
+            "    overflow-sum) printf 'FUNCTION=1\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nTYPE=0\\nTYPE BODY=0\\nVIEW=9223372036854775807\\n' > \"$manifest\" ;;\n"
+            "    mismatch-count) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nTYPE=0\\nTYPE BODY=0\\nVIEW=2\\n' > \"$manifest\" ;;\n"
+            "    all-zero) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nTYPE=0\\nTYPE BODY=0\\nVIEW=0\\n' > \"$manifest\" ;;\n"
+            "    crlf-padded) printf ' \\tFUNCTION=0 \\t\\r\\nPACKAGE=0\\r\\nPACKAGE BODY=0\\r\\nPROCEDURE=0\\r\\nSYNONYM=0\\r\\nTRIGGER=0\\r\\nTYPE=0\\r\\nTYPE BODY=0\\r\\nVIEW=1 \\t\\r\\n \\t\\r\\n' > \"$manifest\" ;;\n"
+            "    leading-eight) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nTYPE=0\\nTYPE BODY=0\\nVIEW=08\\n' > \"$manifest\" ;;\n"
+            '    ascii-padded) printf \'\\v\\f FUNCTION \\f = \\v0 \\f\\v\\r\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nTYPE=0\\nTYPE BODY=0\\nVIEW=1\\n\\v\\f\\n\' > "$manifest" ;;\n'
+            '    unicode-space) printf \'\\302\\240FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nTYPE=0\\nTYPE BODY=0\\nVIEW=1\\n\' > "$manifest" ;;\n'
+            '    unicode-separator) printf \'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nTYPE=0\\nTYPE BODY=0\\nVIEW=1\\342\\200\\250\' > "$manifest" ;;\n'
+            '    bom) printf \'\\357\\273\\277FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nTYPE=0\\nTYPE BODY=0\\nVIEW=1\\n\' > "$manifest" ;;\n'
+            '    bare-cr) printf \'FUNCTION=0\\rPACKAGE=0\\rPACKAGE BODY=0\\rPROCEDURE=0\\rSYNONYM=0\\rTRIGGER=0\\rTYPE=0\\rTYPE BODY=0\\rVIEW=1\\r\' > "$manifest" ;;\n'
+            "    *) printf 'FUNCTION=0\\nPACKAGE=0\\nPACKAGE BODY=0\\nPROCEDURE=0\\nSYNONYM=0\\nTRIGGER=0\\nTYPE=0\\nTYPE BODY=0\\nVIEW=1\\n' > \"$manifest\" ;;\n"
             "  esac\n"
             "fi\n"
             "if [[ -n \"${FAKE_MANIFEST_TABLES:-}\" && \"$scope\" == tables ]]; then printf '%s' \"$FAKE_MANIFEST_TABLES\" > \"$manifest\"; fi\n"
@@ -201,10 +201,10 @@ class BackupDbCliTests(unittest.TestCase):
     def assert_dollar_schema_mirror_installed(self, script: Path, output: str) -> None:
         mirror = script.parents[1] / "database" / "DEMO$"
         self.assertTrue(mirror.is_dir(), output)
-        self.assertEqual((mirror / "manifest-tables.txt").read_text(encoding="utf-8"), "SEQUENCE=0\nTABLE=1\nTRIGGER=0\n")
+        self.assertEqual((mirror / "manifest-tables.txt").read_text(encoding="utf-8"), "INDEX=0\nMATERIALIZED VIEW=0\nSEQUENCE=0\nTABLE=1\nTRIGGER=0\n")
         self.assertEqual(
             (mirror / "manifest-code.txt").read_text(encoding="utf-8"),
-            "FUNCTION=0\nPACKAGE=0\nPACKAGE BODY=0\nPROCEDURE=0\nSYNONYM=0\nTRIGGER=0\nVIEW=1\n",
+            "FUNCTION=0\nPACKAGE=0\nPACKAGE BODY=0\nPROCEDURE=0\nSYNONYM=0\nTRIGGER=0\nTYPE=0\nTYPE BODY=0\nVIEW=1\n",
         )
         self.assertTrue((mirror / "tables" / "FAKE_TABLE.sql").is_file())
         self.assertTrue((mirror / "views" / "FAKE_VIEW.sql").is_file())
@@ -306,7 +306,7 @@ class BackupDbCliTests(unittest.TestCase):
         "manifest-tables.txt": b"OLD TABLE MANIFEST\n",
         "manifest-code.txt": b"OLD CODE MANIFEST\n",
     }
-    FAKE_CODE_MANIFEST = "FUNCTION=0\nPACKAGE=0\nPACKAGE BODY=0\nPROCEDURE=0\nSYNONYM=0\nTRIGGER=0\nVIEW=1\n"
+    FAKE_CODE_MANIFEST = "FUNCTION=0\nPACKAGE=0\nPACKAGE BODY=0\nPROCEDURE=0\nSYNONYM=0\nTRIGGER=0\nTYPE=0\nTYPE BODY=0\nVIEW=1\n"
 
     def set_env_values(self, script: Path, values: dict[str, str]) -> None:
         env_path = script.parents[1] / ".env"
@@ -350,7 +350,7 @@ class BackupDbCliTests(unittest.TestCase):
                 current = self.snapshot(mirror)
                 # The tables scope ran, so it is replaced whole.
                 self.assertEqual(current["tables/FAKE_TABLE.sql"], b"CREATE FAKE OBJECT;\n", output)
-                self.assertEqual(current["manifest-tables.txt"], b"SEQUENCE=0\nTABLE=1\nTRIGGER=0\n", output)
+                self.assertEqual(current["manifest-tables.txt"], b"INDEX=0\nMATERIALIZED VIEW=0\nSEQUENCE=0\nTABLE=1\nTRIGGER=0\n", output)
                 self.assertNotIn("tables/OLD_TABLE.sql", current)
                 # The code scope did not run: its outputs and manifest are carried over unchanged.
                 for relative in ("views/OLD_VIEW.sql", "packages/OLD_PACKAGE.sql", "manifest-code.txt"):
@@ -395,7 +395,7 @@ class BackupDbCliTests(unittest.TestCase):
                 current = self.snapshot(mirror)
                 self.assertEqual(current["tables/FAKE_TABLE.sql"], b"CREATE FAKE OBJECT;\n", output)
                 self.assertEqual(current["views/FAKE_VIEW.sql"], b"CREATE FAKE OBJECT;\n", output)
-                self.assertEqual(current["manifest-tables.txt"], b"SEQUENCE=0\nTABLE=1\nTRIGGER=0\n", output)
+                self.assertEqual(current["manifest-tables.txt"], b"INDEX=0\nMATERIALIZED VIEW=0\nSEQUENCE=0\nTABLE=1\nTRIGGER=0\n", output)
                 self.assertEqual(current["manifest-code.txt"], self.FAKE_CODE_MANIFEST.encode(), output)
                 for stale in ("tables/OLD_TABLE.sql", "views/OLD_VIEW.sql", "packages/OLD_PACKAGE.sql"):
                     self.assertNotIn(stale, current, f"{wrapper}: {stale} should be replaced")
@@ -460,7 +460,7 @@ class BackupDbCliTests(unittest.TestCase):
                     extra_env={
                         "FAKE_SHARED_TRIGGER": "1",
                         # Each scope's manifest counts the shared trigger, so only the merge can refuse it.
-                        "FAKE_MANIFEST_TABLES": "SEQUENCE=0\nTABLE=1\nTRIGGER=1\n",
+                        "FAKE_MANIFEST_TABLES": "INDEX=0\nMATERIALIZED VIEW=0\nSEQUENCE=0\nTABLE=1\nTRIGGER=1\n",
                         "FAKE_MANIFEST_CODE": self.FAKE_CODE_MANIFEST.replace("TRIGGER=0", "TRIGGER=1"),
                     },
                 )
