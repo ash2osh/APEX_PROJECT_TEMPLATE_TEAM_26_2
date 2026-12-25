@@ -68,3 +68,13 @@ class QualificationTests(unittest.TestCase):
             with self.subTest(path=path),self.assertRaises(ValueError):
                 qualify.qualify(self.target,path,repo_root=self.root,runner=self.runner,version_reader=lambda p:'26.3.0.0')
         self.assertEqual(self.scripts,[]);self.assertEqual((existing/'keep').read_text(),'keep')
+    def test_relative_output_resolves_against_repo_root(self):
+        import os
+        with tempfile.TemporaryDirectory() as other:
+            previous=os.getcwd()
+            try:
+                os.chdir(other)
+                candidate=qualify._output_path(Path('scratch/rel-run'),self.root)
+            finally:
+                os.chdir(previous)
+        self.assertEqual(candidate,self.root.resolve()/'scratch'/'rel-run')

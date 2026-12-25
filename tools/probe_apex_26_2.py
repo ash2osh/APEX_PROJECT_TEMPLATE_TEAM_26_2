@@ -469,7 +469,7 @@ end;
         text,count=re.subn(r'(?m)^app [^\s]+ \(', 'app '+self.alias+' (', application,count=1)
         if count!=1:raise ProbeError('fixture requires one application declaration')
         (staged/'application.apx').write_text(text,encoding='utf-8')
-        runtime=REPO_ROOT/'tests/fixtures/lifecycle/runtime'
+        runtime=REPO_ROOT/'tools/fixtures/lifecycle/runtime'
         for name,kind in [('automation','automations'),('workflow','workflows'),('task','task-definitions')]:
             destination=staged/'shared-components'/kind;destination.mkdir(exist_ok=True)
             contents=(runtime/(name+'.apx')).read_text(encoding='utf-8')

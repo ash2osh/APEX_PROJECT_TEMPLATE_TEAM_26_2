@@ -18,10 +18,10 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 PROJECT_ENV_FILE="${PROJECT_ENV_FILE:-$REPO_ROOT/.env}"
 source "$REPO_ROOT/scripts/load_env.sh" "$PROJECT_ENV_FILE"
 [ -n "${APEX_WORKSPACE_USERNAME:-}" ] || fail 'set APEX_WORKSPACE_USERNAME to the existing Builder developer/admin login'
-PROJECT_ENV_FILE="$PROJECT_ENV_FILE" "$REPO_ROOT/scripts/check_db_target.sh" write apex
 description="$(PROJECT_ENV_FILE="$PROJECT_ENV_FILE" "$REPO_ROOT/scripts/publish_app.sh" "$app_id" --env dev --describe)"
 mapfile -t target <<< "$description"
 [ "${#target[@]}" -eq 6 ] || fail 'could not resolve the application DEV descriptor'
+PROJECT_ENV_FILE="$PROJECT_ENV_FILE" "$REPO_ROOT/scripts/check_db_target.sh" write apex "${target[2]}"
 mkdir -p "$REPO_ROOT/.sync-state/application-locks/$app_id"
 recovery="$(mktemp -d "$REPO_ROOT/.sync-state/application-locks/$app_id/run.XXXXXX")"
 exec python3 "$REPO_ROOT/scripts/application_lock.py" "$operation" --app-id "$app_id" \

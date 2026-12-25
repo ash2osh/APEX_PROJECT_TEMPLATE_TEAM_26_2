@@ -1,5 +1,7 @@
 import copy
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -60,3 +62,37 @@ class VerifyDeploymentTests(unittest.TestCase):
         self.assertEqual(transformed, raw.replace(b'master: @/200/sample', b'master: @/300/sample'))
         code = b'process code (\n    plsqlCode: ```\n    subscription {\n        master: @/200/sample\n    }\n```\n)\n'
         self.assertEqual(remap_subscription_source(code, expected), code)
+
+    def test_verify_deployment_state_sql_contract_and_source_projection_skips_fences(self):
+        from scripts.deployment_descriptor import source_projection
+
+        sql = (Path(__file__).resolve().parents[1] / 'scripts' / 'verify_deployment_state.sql').read_text(encoding='utf-8')
+        self.assertIn('SET LONG 2000000000', sql)
+        self.assertIn('SET LONGCHUNKSIZE 32767', sql)
+        self.assertIn('COALESCE(', sql)
+        self.assertIn("TO_CLOB('[]')", sql)
+        self.assertIn('RETURNING CLOB', sql)
+
+        raw = b'app X (\n    source: ```\n    name: Fake\n    ```\n    name: Real\n)\n'
+        projected = source_projection(raw, {'app': {'name': 'Override'}})
+        self.assertIn(b'    name: Fake\n', projected)
+        self.assertNotIn(b'    name: Real\n', projected)
+
+    def test_source_projection_reads_every_key_form_that_opens_a_fence(self):
+        for opener in (b'    "k": ```sql\n', b'    9k: ```\n', b'    $k: ```\n', b'    /* c */ k: ```\n'):
+            with self.subTest(opener=opener):
+                raw = b'app X (\n' + opener + b'    name: Fake\n    ```\n    name: Real\n)\n'
+                self.assertEqual(source_projection(raw, {'app': {'name': 'Override'}}),
+                                 raw.replace(b'    name: Real\n', b''))
+
+    def test_source_projection_ignores_backticks_inside_values_and_keeps_bytes(self):
+        expected = {'app': {'name': 'Override'}}
+        for newline in (b'\n', b'\r\n'):
+            with self.subTest(newline=newline):
+                raw = newline.join((b'app X (', b'    comments: "a ``` b"', b'    // note', b'    name: Real',
+                                    b'    title: "\xff\xfe\x85"', b')', b''))
+                self.assertEqual(source_projection(raw, expected), raw.replace(b'    name: Real' + newline, b''))
+        command = subprocess.run(
+            [sys.executable, str(Path(__file__).resolve().parents[1] / 'scripts/deployment_descriptor.py'), '--help'],
+            capture_output=True, text=True, encoding='utf-8', check=False)
+        self.assertEqual(command.returncode, 0, command.stderr)

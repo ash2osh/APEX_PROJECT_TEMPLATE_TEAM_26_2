@@ -50,13 +50,11 @@
     "docs/template-feedback.md",
     "pyproject.toml",
     "scripts/**",
-    "scripts/read_only_query.py",
-    "self_improve.md",
     "template-manifest.json",
     "tests/**",
-    "tests/test_read_only_query.py",
     "tools/chrome_devtools_client.py",
     "tools/chrome_mcp_daemon.py",
+    "tools/fixtures/**",
     "tools/playwright_acceptance.py",
     "tools/graphify/**",
     "tools/probe_apex_26_2.py",
@@ -81,6 +79,7 @@
   "templateOnly": [
     ".core-stamp.json",
     "docs/superpowers/**",
+    "self_improve.md",
     "tools/template_parity.py"
   ]
 }

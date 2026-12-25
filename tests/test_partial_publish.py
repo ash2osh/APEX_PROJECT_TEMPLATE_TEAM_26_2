@@ -44,7 +44,7 @@ class PartialPublishTests(unittest.TestCase):
 
     def fixture(self, root):
         source = root / 'local'
-        shutil.copytree(ROOT / 'tests/fixtures/apex_26_2/canonical_26_2', source)
+        shutil.copytree(ROOT / 'tools/fixtures/apex_26_2/canonical_26_2', source)
         from scripts.upgrade_apexlang import normalize_source
         normalize_source(source)
         (source / 'deployments/dev.json').write_text('{"workspace":{"name":"DEMO"},"app":{"id":100,"databaseSession":{"parsingSchema":"DEMO"}}}\n', encoding="utf-8")
@@ -389,7 +389,18 @@ class PartialWorkflowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             source, backend = self.prepare(root)
+            from scripts.db_targets import Target
             backend.import_pages = NativePartialBackend.import_pages.__get__(backend)
+            backend.target = Target("dev", "dev-conn", "DEMO", "DEMO", "development")
+            backend.lifecycle_before = {
+                "identity": {
+                    field: "DEV"
+                    for field in (
+                        "db_unique_name", "service_name", "container_id", "container_name",
+                        "edition", "server_host", "session_user", "current_schema",
+                    )
+                }
+            }
             backend.read_locks = mock.Mock(side_effect=ValueError("final lock read failed"))
             backend.execute = mock.Mock()
             with self.assertRaisesRegex(ValueError, "final lock read failed"):
@@ -482,3 +493,32 @@ class PartialRecoveryMessageTests(unittest.TestCase):
         from scripts.partial_publish import recovery_hint
         with tempfile.TemporaryDirectory() as temporary:
             self.assertEqual(recovery_hint(Path(temporary)), f'inspect retained recovery evidence: {temporary}')
+
+    def test_import_pages_requires_complete_identity_and_validate_source_scans_stderr(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from scripts.partial_publish import NativePartialBackend
+        from scripts.db_targets import Target
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            backend = object.__new__(NativePartialBackend)
+            backend.target = Target('dev', 'dev-conn', 'APP', 'APP', 'development')
+            backend.repo_root = root
+            backend.base = root / 'base'
+            backend.base.mkdir()
+            backend.app_id = 100
+            backend.workspace = 'W'
+            backend.lifecycle_before = {'identity': {}}
+            with self.assertRaisesRegex(ValueError, 'pre-publication identity is incomplete'):
+                backend.import_pages(root, (), '1.0', [])
+
+            src = root / 'src'
+            src.mkdir()
+            (src / 'deployments').mkdir()
+            (src / 'deployments' / 'dev.json').write_text('{}', encoding='utf-8')
+            fake_proc = SimpleNamespace(returncode=0, stdout='Validation successful\n', stderr='ORA-00942: table or view does not exist\n')
+            with patch('scripts.validate_app_source.validate_import_effects'), \
+                    patch('subprocess.run', return_value=fake_proc):
+                with self.assertRaisesRegex(ValueError, 'compilation failed'):
+                    backend.validate_source(src)

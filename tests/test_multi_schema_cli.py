@@ -926,6 +926,17 @@ class PowerShellPublishCliTests(PublishCliTests):
             fields = result.stdout.rstrip("\r\n").split("\t")
             self.assertEqual(["TWO", "conn-two", "TWO"], fields[2:5])
 
+    def test_app_lock_and_upgrade_apexlang_wrappers_describe_before_check_db_target(self) -> None:
+        scripts = Path(__file__).resolve().parents[1] / "scripts"
+        for name in ("app_lock.sh", "app_lock.ps1", "upgrade_apexlang.sh", "upgrade_apexlang.ps1"):
+            text = (scripts / name).read_text(encoding="utf-8-sig")
+            describe_at = text.index("--describe")
+            check_at = text.index("check_db_target.")
+            self.assertLess(describe_at, check_at, name)
+        upgrade_ps1 = (scripts / "upgrade_apexlang.ps1").read_text(encoding="utf-8-sig")
+        self.assertIn("finally", upgrade_ps1)
+        self.assertNotIn("invoke_sqlcl.ps1", upgrade_ps1)
+
 
 if __name__ == "__main__":
     unittest.main()

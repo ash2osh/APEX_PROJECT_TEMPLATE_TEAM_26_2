@@ -568,6 +568,27 @@ class GraphifyProjectTests(unittest.TestCase):
         self.assertEqual((global_pkg / "extract.py").read_bytes(), global_before["extract"])
         self.assertEqual((global_pkg / "extractors" / "apexlang.py").read_bytes(), global_before["apexlang"])
 
+    def test_extract_rejects_attached_short_output_and_dangling_flag_and_accepts_symlinked_parent(self) -> None:
+        import contextlib
+        from unittest.mock import patch
+        from scripts import graphify_project
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "real"
+            root.mkdir()
+            (root / "graphify-out").mkdir()
+            self.assertEqual(graphify_project.extract_graphify(root, ["-o/tmp/escape"]), 1)
+            self.assertEqual(graphify_project.extract_graphify(root, ["-o"]), 1)
+            if os.name != "nt":
+                link_parent = Path(tmp) / "link"
+                link_parent.symlink_to(root, target_is_directory=True)
+                with patch.object(graphify_project, "inspect_graphify", return_value={"is_package_ready": False, "status": "absent", "reasons": ["not installed"]}):
+                    err = io.StringIO()
+                    with contextlib.redirect_stderr(err):
+                        code = graphify_project.extract_graphify(link_parent, [])
+                self.assertEqual(code, 1)
+                self.assertIn("not ready", err.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -29,7 +29,7 @@ Detect what is already present; never reinstall something that answers:
 | Node.js | `node --version` |
 | uv | `uv --version` |
 | Graphify (optional) | `python3 scripts/graphify_project.py verify` |
-| SQLcl | `sql -v` |
+| SQLcl | `sql -V` |
 | Git | `git --version` |
 | perl | `perl --version` |
 

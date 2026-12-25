@@ -22,7 +22,7 @@ from scripts.source_provenance import (
     preserve_source_provenance,
     read_source_provenance,
 )
-from scripts.stamp_publish_version import PUBLISH_TAG, VERSION_LINE, parse_version
+from scripts.stamp_publish_version import PUBLISH_TAG, extract_version_raw, parse_version
 from scripts.validate_app_source import validate_app_source
 from scripts.deployment_descriptor import observe_deployment, read_descriptor
 from scripts.automation_status import StatusDifference
@@ -32,8 +32,8 @@ from scripts.apexlang_diff import compare_source_files, display_path
 def publish_tag(application: Path) -> str | None:
     """The DEV publish tag in an application.apx version line, if it has one."""
     try:
-        match = VERSION_LINE.search(application.read_text(encoding="utf-8"))
-        tag = PUBLISH_TAG.search(parse_version(match.group(1))) if match else None
+        raw_version = extract_version_raw(application.read_text(encoding="utf-8"))
+        tag = PUBLISH_TAG.search(parse_version(raw_version)) if raw_version is not None else None
     except (OSError, UnicodeError, ValueError):
         return None
     return tag.group(0).strip() if tag else None
@@ -237,7 +237,26 @@ def _target_apex_release(before_file: Path | None, after_file: Path | None) -> s
     return after_release
 
 
-def _publish_summary(source_dir: Path, target_release: str | None, source_verified: bool) -> dict:
+def _existing_lifecycle_status(summary_path: Path | None) -> str:
+    if summary_path is None or not summary_path.is_file():
+        return "unavailable"
+    try:
+        existing = json.loads(summary_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError):
+        return "unavailable"
+    if isinstance(existing, dict) and existing.get("schemaVersion") == 1:
+        status = existing.get("lifecycleStatus")
+        if isinstance(status, str) and status:
+            return status
+    return "unavailable"
+
+
+def _publish_summary(
+    source_dir: Path,
+    target_release: str | None,
+    source_verified: bool,
+    lifecycle_status: str = "unavailable",
+) -> dict:
     provenance = read_source_provenance(source_dir)
     pair = VersionPair(
         provenance.source_release if provenance.status == "verified" else None,
@@ -246,7 +265,7 @@ def _publish_summary(source_dir: Path, target_release: str | None, source_verifi
     return {
         "schemaVersion": 1,
         "sourceVerified": source_verified,
-        "lifecycleStatus": "unavailable",
+        "lifecycleStatus": lifecycle_status,
         "sourceProvenanceStatus": provenance.status,
         "sourceApexRelease": provenance.source_release if provenance.status == "verified" else None,
         "targetApexRelease": target_release,
@@ -395,7 +414,9 @@ def main(argv: list[str] | None = None) -> int:
                 tuple(cosmetic_files),
             ) from mismatch
         revision = read_verified_revision(args.app_id, args.before_file, args.after_file)
-        summary = _publish_summary(source_dir, target_release, True)
+        source_verified = True
+        lifecycle_status = _existing_lifecycle_status(args.summary_path) if args.record_baseline else "unavailable"
+        summary = _publish_summary(source_dir, target_release, True, lifecycle_status)
         if args.summary_path is not None:
             _write_publish_summary(args.summary_path, args.repo_root, summary)
         if args.record_baseline:
@@ -405,7 +426,12 @@ def main(argv: list[str] | None = None) -> int:
             print("APEXlang cosmetic-only differences: " + ", ".join(sorted(set(exc.cosmetic_files))))
         if args.summary_path is not None and source_dir is not None:
             try:
-                _write_publish_summary(args.summary_path, args.repo_root, _publish_summary(source_dir, target_release, False))
+                lifecycle_status = _existing_lifecycle_status(args.summary_path) if args.record_baseline else "unavailable"
+                _write_publish_summary(
+                    args.summary_path,
+                    args.repo_root,
+                    _publish_summary(source_dir, target_release, locals().get("source_verified", False), lifecycle_status),
+                )
             except (OSError, ValueError):
                 pass
         print(f"publish verification error: {exc}", file=sys.stderr)

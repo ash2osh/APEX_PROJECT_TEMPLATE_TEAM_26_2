@@ -528,7 +528,14 @@ if ($appEnvironment -eq "dev" -and -not $force) {
   $importRunning = $false
   $sqlclOutput = [System.IO.File]::ReadAllText($transcriptFile)
   if (-not [string]::IsNullOrEmpty($sqlclOutput)) { Write-Output $sqlclOutput }
-  if ($sqlclExit -ne 0) { throw "SQLcl application import failed with exit code $sqlclExit" }
+  if ($sqlclExit -ne 0) {
+    if ([regex]::IsMatch($sqlclOutput, '(?m)^\s*Import successful\.\s*$')) {
+      $restoreUnstamped = $false
+      $importUnverified = $true
+      throw "SQLcl exited with code $sqlclExit after reporting import success; post-import verification failed and automations were not restored"
+    }
+    throw "SQLcl application import failed with exit code $sqlclExit"
+  }
   if ([regex]::IsMatch($sqlclOutput, '(?i)\b(?:(?:SP2|TNS|ORA|PLS|SQL)-[0-9]{4,5}|SQLcl Error):')) {
     # ASHARIF 2026-12-23: with both success lines the import is committed, so the stamp stays and the cleanup says it is live.
     if ([regex]::IsMatch($sqlclOutput, "(?m)^\s*APEX_IMPORT_VERIFIED:$AppId\s*$") -and
@@ -597,7 +604,6 @@ if ($appEnvironment -eq "dev" -and -not $force) {
     (Join-Path $verifyRunDir ".apex-export-after.txt"),
     "--repo-root", $repoRoot,
     "--deployment-file", $deploymentFile, "--deployment-state", (Join-Path $verifyRunDir ".apex-deployment-state.json"),
-    "--summary-path", (Join-Path $publishWorkDir "publish-verification.json"),
     "--target-apex-release-before", (Join-Path $verifyRunDir ".apex-release-before.txt"),
     "--target-apex-release-after", (Join-Path $verifyRunDir ".apex-release-after.txt")
   )
@@ -640,7 +646,7 @@ if ($appEnvironment -eq "dev" -and -not $force) {
     )
   }
   $allVerifyArgs = @($verifyArgs) + @($stabilityArgs)
-  & $python.Path @($python.Prefix) @allVerifyArgs
+  & $python.Path @($python.Prefix) @allVerifyArgs --summary-path (Join-Path $publishWorkDir "publish-verification.json")
   if ($LASTEXITCODE -ne 0) {
     throw "post-import APEX source verification failed with exit code $LASTEXITCODE"
   }

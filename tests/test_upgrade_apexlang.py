@@ -146,7 +146,7 @@ class UpgradeApexlangTests(unittest.TestCase):
     def fixture(self,root,fail=None):
         source=root/'source';canonical=root/'canonical'
         shutil.copytree(ROOT/'tests/fixtures/apex_26_2/source_26_1',source)
-        shutil.copytree(ROOT/'tests/fixtures/apex_26_2/canonical_26_2',canonical)
+        shutil.copytree(ROOT/'tools/fixtures/apex_26_2/canonical_26_2',canonical)
         (source/'deployments/dev.json').write_text('{"authored":true}\n', encoding="utf-8")
         return source,Backend(canonical,fail)
 
@@ -250,3 +250,42 @@ class UpgradeApexlangTests(unittest.TestCase):
             with self.assertRaises(ValueError):upgrade_source(None,100,source,'TEAM','files',root/'run',backend=backend)
             self.assertEqual(original,{p.relative_to(source):p.read_bytes() for p in source.rglob('*') if p.is_file()})
             self.assertNotIn('release',backend.calls,'unverified write retains its lock')
+
+    def test_normalize_keeps_empty_apx_and_preserve_authored_keeps_custom_descriptors_and_rejects_prod(self):
+        from scripts.upgrade_apexlang import NativeBackend, normalize_source, preserve_authored
+        from scripts.db_targets import Target
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            src = root / 'src'
+            (src / 'deployments').mkdir(parents=True)
+            (src / 'empty.apx').write_bytes(b'')
+            (src / 'blank.apx').write_bytes(b'  \r\n')
+            normalize_source(src)
+            self.assertEqual((src / 'empty.apx').read_bytes(), b'')
+            self.assertEqual((src / 'blank.apx').read_bytes(), b'  \n')
+
+            (src / 'deployments' / 'uat.json').write_text('{"env":"uat"}\n', encoding='utf-8')
+            (src / 'deployments' / 'default.json').write_text('{"gen":true}\n', encoding='utf-8')
+            staged = root / 'staged'
+            preserve_authored(src, staged)
+            self.assertTrue((staged / 'deployments' / 'uat.json').is_file())
+            self.assertFalse((staged / 'deployments' / 'default.json').exists())
+
+            (src / 'deployments' / 'dev.json').write_text(
+                '{"workspace":{"name":"TEAM"},"app":{"id":100,"databaseSession":{"parsingSchema":"APP"}}}',
+                encoding='utf-8',
+            )
+            with self.assertRaisesRegex(ValueError, 'non-production'):
+                NativeBackend(Target('dev', 'prod-apex', 'APP', 'APP', 'dev'), 100, src, 'TEAM', root / 'b', 'DEV', root)
+
+    def test_unsupported_deployments_content_is_refused_before_the_lock_and_import(self):
+        for mode in ('builder', 'files'):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary); source, backend = self.fixture(root)
+                (source / 'deployments/extra').mkdir()
+                (source / 'deployments/extra/uat.json').write_text('{}\n', encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'subfolders'):
+                    upgrade_source(None, 100, source, 'TEAM', mode, root / 'run', backend=backend)
+                self.assertEqual(['clean'], backend.calls)
+                self.assertFalse((root / 'run').exists())

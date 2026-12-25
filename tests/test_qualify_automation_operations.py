@@ -29,7 +29,7 @@ class AutomationQualificationTests(unittest.TestCase):
                 qualification._output_path(root / "scratch" / "used", root)
 
     def test_fixture_adds_two_disabled_noop_automations_and_rewrites_app_alias(self):
-        source = Path(__file__).parent / "fixtures" / "apex_26_2" / "canonical_26_2"
+        source = Path(__file__).resolve().parents[1] / "tools" / "fixtures" / "apex_26_2" / "canonical_26_2"
         with tempfile.TemporaryDirectory() as temporary:
             destination = Path(temporary) / "fixture"
             qualification.prepare_fixture_source(

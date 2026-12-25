@@ -48,6 +48,8 @@ DECLARE
   v_release VARCHAR2(100);
   v_started TIMESTAMP WITH TIME ZONE := SYSTIMESTAMP;
   v_action_started BOOLEAN := FALSE;
+  v_action_committed BOOLEAN := FALSE;
+  v_session_deleted BOOLEAN := FALSE;
   v_json_initialized BOOLEAN := FALSE;
   v_session_id NUMBER;
   v_session_count PLS_INTEGER;
@@ -125,7 +127,22 @@ BEGIN
     refuse('AUTOMATION','selected automation or schedule status changed');
   END IF;
   IF c_action = 'ENABLE' THEN
-    SELECT COUNT(*) INTO v_count FROM user_sys_privs WHERE privilege = 'CREATE JOB';
+    IF UPPER(c_session_user) = UPPER(c_target_schema) THEN
+      -- DISTINCT: a multitenant database can return both a common and a local grant.
+      SELECT COUNT(DISTINCT privilege) INTO v_count FROM user_sys_privs WHERE privilege = 'CREATE JOB';
+    ELSE
+      -- The jobs belong to the parsing schema, so its own grant counts, not the login's session privileges.
+      -- Dynamic SQL: a static reference does not compile for a login that cannot read the view.
+      BEGIN
+        EXECUTE IMMEDIATE
+          'SELECT COUNT(DISTINCT privilege) FROM dba_sys_privs WHERE grantee = :grantee AND privilege = ''CREATE JOB'''
+          INTO v_count USING UPPER(c_target_schema);
+      EXCEPTION
+        WHEN OTHERS THEN
+          IF SQLCODE NOT IN (-942,-1031) THEN RAISE; END IF;
+          refuse('PRIVILEGE_UNVERIFIED','the login cannot verify CREATE JOB for the application parsing schema');
+      END;
+    END IF;
     IF v_count <> 1 THEN
       refuse('PRIVILEGE','CREATE JOB must be granted to the application parsing schema to enable scheduled automations');
     END IF;
@@ -143,6 +160,9 @@ BEGIN
       p_page_id => v_page_id,
       p_username => c_workspace_user
     );
+    IF V('APP_SESSION') IS NOT NULL THEN
+      v_session_id := TO_NUMBER(V('APP_SESSION'));
+    END IF;
     IF V('APP_ID') <> TO_CHAR(c_app_id,'TM9')
        OR NV('FLOW_SECURITY_GROUP_ID') <> v_workspace_id
        OR V('APP_SESSION') IS NULL THEN
@@ -169,6 +189,7 @@ BEGIN
     );
   END IF;
   COMMIT;
+  v_action_committed := TRUE;
 
   SELECT COUNT(*), MAX(polling_status_code)
     INTO v_count, v_after_status
@@ -202,6 +223,7 @@ BEGIN
   v_session_id := TO_NUMBER(V('APP_SESSION'));
   apex_session.delete_session(p_session_id => v_session_id);
   COMMIT;
+  v_session_deleted := TRUE;
   SELECT COUNT(*) INTO v_session_count FROM apex_workspace_sessions
    WHERE workspace_id = v_workspace_id AND apex_session_id = v_session_id;
   IF v_session_count <> 0 THEN
@@ -256,6 +278,17 @@ BEGIN
 EXCEPTION
   WHEN OTHERS THEN
     IF v_json_initialized THEN apex_json.free_output; END IF;
+    IF v_session_id IS NOT NULL AND NOT v_session_deleted THEN
+      IF NOT v_action_committed THEN
+        ROLLBACK;
+      END IF;
+      BEGIN
+        apex_session.delete_session(p_session_id => v_session_id);
+        COMMIT;
+      EXCEPTION
+        WHEN OTHERS THEN NULL;
+      END;
+    END IF;
     IF v_action_started THEN
       DBMS_OUTPUT.PUT_LINE('APEX_AUTOMATION_ACTION_UNKNOWN');
     END IF;

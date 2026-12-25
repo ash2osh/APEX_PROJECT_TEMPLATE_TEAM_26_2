@@ -273,6 +273,22 @@ class TemplateManifestTests(unittest.TestCase):
         self.assertIn(".agents/rules/project.md", agents)
         self.assertIn("docs/release-workflow.md", agents)
 
+    def test_self_improve_is_template_only_and_lists_have_no_redundant_entries(self) -> None:
+        self.assertEqual(self.classify("self_improve.md"), ["templateOnly"])
+        self.assertEqual(self.classify("tools/fixtures/lifecycle/runtime/automation.apx"), ["templateOwned"])
+        for list_name in ("templateOwned", "templateOnly"):
+            entries = self.manifest[list_name]
+            for i, entry in enumerate(entries):
+                if any(ch in entry for ch in "*?["):
+                    continue
+                for j, other in enumerate(entries):
+                    if i == j:
+                        continue
+                    self.assertIsNone(
+                        glob_to_regex(other).match(entry),
+                        f"{list_name}: {entry!r} is already covered by {other!r}",
+                    )
+
 
 if __name__ == "__main__":
     unittest.main()

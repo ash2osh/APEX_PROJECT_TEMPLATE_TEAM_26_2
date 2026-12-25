@@ -17,10 +17,10 @@ case "$mode" in builder) effect=read ;; files) effect=write ;; *) fail '--mode m
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 PROJECT_ENV_FILE="${PROJECT_ENV_FILE:-$REPO_ROOT/.env}"
 source "$REPO_ROOT/scripts/load_env.sh" "$PROJECT_ENV_FILE"
-PROJECT_ENV_FILE="$PROJECT_ENV_FILE" "$REPO_ROOT/scripts/check_db_target.sh" "$effect" apex
 description="$(PROJECT_ENV_FILE="$PROJECT_ENV_FILE" "$REPO_ROOT/scripts/publish_app.sh" "$app_id" --env dev --describe)"
 mapfile -t target <<< "$description"
 [ "${#target[@]}" -eq 6 ] || fail 'could not resolve the selected DEV descriptor'
+PROJECT_ENV_FILE="$PROJECT_ENV_FILE" "$REPO_ROOT/scripts/check_db_target.sh" "$effect" apex "${target[2]}"
 exec python3 "$REPO_ROOT/scripts/upgrade_apexlang.py" "$app_id" --mode "$mode" \
   --source-dir "${target[0]}" --repo-root "$REPO_ROOT" --workspace "${target[1]}" \
   --schema "${target[2]}" --connection "${target[3]}" --expected-user "${target[4]}" \

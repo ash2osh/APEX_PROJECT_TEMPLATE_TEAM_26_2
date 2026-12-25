@@ -1,6 +1,7 @@
 #Requires -Version 5.1
 param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Arguments)
 $ErrorActionPreference = 'Stop'
+$originalEnvironment = [Environment]::GetEnvironmentVariables('Process')
 try {
   if ($Arguments.Count -lt 1 -or $Arguments[0] -cnotmatch '^[1-9][0-9]{0,17}$') { throw 'expected a positive numeric application id' }
   $appId = $Arguments[0]
@@ -19,15 +20,16 @@ try {
     }
   }
   if ($mode -cnotin @('builder', 'files')) { throw '--mode must be builder or files' }
+  $effect = if ($mode -ceq 'builder') { 'read' } else { 'write' }
   $repoRoot = Split-Path -Parent $PSScriptRoot
   $environmentFile = if ($env:PROJECT_ENV_FILE) { $env:PROJECT_ENV_FILE } else { Join-Path $repoRoot '.env' }
   . (Join-Path $PSScriptRoot 'load_env.ps1') -EnvFile $environmentFile
-  . (Join-Path $PSScriptRoot 'invoke_sqlcl.ps1')
   . (Join-Path $PSScriptRoot 'resolve_python.ps1')
   $description = & (Join-Path $PSScriptRoot 'publish_app.ps1') $appId --env dev --describe
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   $target = @(([string]$description).Split("`t"))
   if ($target.Count -ne 6) { throw 'could not resolve the selected DEV descriptor' }
+  & (Join-Path $PSScriptRoot 'check_db_target.ps1') -Operation $effect -Target apex -Schema $target[2]
   $python = Resolve-TeamPython
   if ($null -eq $python) { throw 'Python 3.10 or newer is required' }
   & $python.Path @($python.Prefix) (Join-Path $PSScriptRoot 'upgrade_apexlang.py') $appId --mode $mode `
@@ -38,4 +40,12 @@ try {
 } catch {
   [Console]::Error.WriteLine("source upgrade error: $($_.Exception.Message)")
   exit 2
+} finally {
+  $now = [Environment]::GetEnvironmentVariables('Process')
+  foreach ($name in @($now.Keys)) {
+    if (-not $originalEnvironment.Contains($name)) { [Environment]::SetEnvironmentVariable($name, $null, 'Process') }
+  }
+  foreach ($name in @($originalEnvironment.Keys)) {
+    [Environment]::SetEnvironmentVariable($name, [string]$originalEnvironment[$name], 'Process')
+  }
 }

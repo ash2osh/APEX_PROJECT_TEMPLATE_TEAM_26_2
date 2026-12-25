@@ -26,9 +26,11 @@ try {
   $envFile = if ($env:PROJECT_ENV_FILE) { $env:PROJECT_ENV_FILE } else { Join-Path $repoRoot '.env' }
   . (Join-Path $PSScriptRoot 'load_env.ps1') -EnvFile $envFile
   if ([string]::IsNullOrWhiteSpace($env:APEX_WORKSPACE_USERNAME)) { throw 'application lock error: set APEX_WORKSPACE_USERNAME to the existing Builder developer/admin login' }
-  & (Join-Path $PSScriptRoot 'check_db_target.ps1') -Operation write -Target apex
-  $description = ([string](& (Join-Path $PSScriptRoot 'publish_app.ps1') $appId --env dev --describe)).Split("`t")
+  $rawDescription = & (Join-Path $PSScriptRoot 'publish_app.ps1') $appId --env dev --describe
+  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  $description = ([string]$rawDescription).Split("`t")
   if ($description.Count -ne 6) { throw 'application lock error: could not resolve the application DEV descriptor' }
+  & (Join-Path $PSScriptRoot 'check_db_target.ps1') -Operation write -Target apex -Schema $description[2]
   . (Join-Path $PSScriptRoot 'resolve_python.ps1')
   $python = Resolve-TeamPython
   if ($null -eq $python) { throw 'Python 3.10 or newer is required for application locks' }

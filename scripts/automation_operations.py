@@ -39,6 +39,10 @@ REFUSAL_REASONS = {
     "APPLICATION_LOCKED": "application is locked by another Builder operation",
     "AUTOMATION": "the selected automation is absent or its schedule status changed",
     "PRIVILEGE": "the parsing schema lacks the required CREATE JOB system privilege",
+    "PRIVILEGE_UNVERIFIED": (
+        "the login cannot verify the parsing schema's CREATE JOB privilege; grant the login SELECT on DBA_SYS_PRIVS "
+        "(for example through SELECT_CATALOG_ROLE), or use a saved connection that logs in as the parsing schema"
+    ),
     "SESSION": "the APEX workspace session could not be established",
 }
 ACTION_PHASES = frozenset({"enable", "disable", "run-once"})
@@ -699,7 +703,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                         acknowledgedBy="--yes",
                         reason=terminal_confirm.PRODUCTION_NAME_REQUIRED + "; --yes alone is refused and no action was run",
                     )
-                elif args.confirm_target is not None and args.confirm_target != observed_db:
+                elif args.confirm_target is not None and (
+                    not isinstance(observed_db, str)
+                    or args.confirm_target.strip().casefold() != observed_db.strip().casefold()
+                ):
                     report = _action_result(
                         args.action,
                         "refused",

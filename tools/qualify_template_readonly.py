@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -22,7 +23,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def _output_path(output: Path, repo_root: Path) -> Path:
-    root=repo_root.resolve(); scratch=root/'scratch'; candidate=output.absolute()
+    root=repo_root.resolve(); scratch=root/'scratch'; candidate=Path(os.path.abspath(output if output.is_absolute() else root / output))
     try: relative_to_root(candidate, scratch)
     except ValueError as exc: raise ValueError('--output must be a fresh directory under this repository scratch/') from exc
     if candidate==scratch or candidate.exists() or candidate.is_symlink(): raise ValueError('qualification requires a fresh output directory')

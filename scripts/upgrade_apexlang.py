@@ -23,6 +23,7 @@ from scripts.application_lock import acquire_lock, check_lock, release_lock, ass
 from scripts.record_export_state import read_state, marker_payload
 from scripts.source_provenance import preserve_source_provenance
 from scripts.deployment_descriptor import read_descriptor, observe_deployment
+from scripts.preserve_deployments import preserve_deployments, validate_deployments
 from scripts.validate_app_source import validate_app_source, validate_import_effects
 from scripts.application_lifecycle import capture_lifecycle, restore_automations, verify_after_import, require_verified_lifecycle
 
@@ -54,6 +55,9 @@ class NativeBackend:
             raise ValueError("conversion descriptor identity differs from the selected target")
         if target.environment != "dev" or target.classification not in {"dev", "development", "test"}:
             raise ValueError("source conversion targets DEV only")
+        from scripts.db_targets import SQLCL_ALIAS, looks_like_production_identity
+        if not SQLCL_ALIAS.fullmatch(target.connection) or looks_like_production_identity(target.connection):
+            raise ValueError("source conversion requires a non-production saved SQLcl connection")
 
     def require_clean(self, source):
         validate_app_source(self.repo_root, source)
@@ -204,18 +208,13 @@ def normalize_source(root: Path) -> None:
     tree_hashes(root)  # Refuse links before modifying the private exported tree.
     for path in root.rglob("*.apx"):
         raw = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        if not raw:
+            continue
         path.write_bytes(raw.rstrip(b"\n") + b"\n")
 
 
 def preserve_authored(existing: Path, staged: Path) -> None:
-    for name in ("dev.json", "staging.json", "prod.json"):
-        source = existing / "deployments" / name
-        if source.is_symlink():
-            raise ValueError("authored deployment descriptor must not be a symbolic link")
-        if source.is_file():
-            destination = staged / "deployments" / name
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, destination)
+    preserve_deployments(existing, staged)
 
 
 def upgrade_source(target, app_id: int, source_dir: Path, workspace: str,
@@ -239,6 +238,8 @@ def upgrade_source(target, app_id: int, source_dir: Path, workspace: str,
         raise ValueError("conversion requires a fresh private run directory")
     backend.require_clean(source_dir)
     original = tree_hashes(source_dir)
+    # ASHARIF 2026-12-25: refuse what preserve_authored refuses before any lock or import, not after them.
+    validate_deployments(source_dir)
     if mode == 'files':
         validate_import_effects(source_dir)
         if hasattr(backend, 'validate_files_input'):

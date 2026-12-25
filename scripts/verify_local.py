@@ -25,6 +25,7 @@ import subprocess
 import sys
 from collections.abc import Mapping
 from pathlib import Path
+from typing import Any
 from urllib.parse import urlsplit
 
 # Readiness must not create cache files even in a freshly cloned project.
@@ -607,6 +608,14 @@ def build_report(
             "message": "no upgrade conflicts present",
         })
 
+    # Optional tooling stays offline: inspect installed metadata and local graph only.
+    graphify: dict[str, Any] | None = None
+    graphify_error: Exception | None = None
+    try:
+        graphify = inspect_graphify(repo_root)
+    except (ValueError, OSError, TypeError, KeyError, RuntimeError) as exc:
+        graphify_error = exc
+
     graphify_out = repo_root / "graphify-out"
     if (graphify_out / "graph.json").is_file():
         setup_script = repo_root / "scripts" / "setup_graphify_apx.py"
@@ -620,53 +629,47 @@ def build_report(
                     "restore that file, then run python3 scripts/graphify_project.py setup"
                 ),
             })
+        elif graphify_error is not None or graphify is None:
+            checks.append({
+                "check": "graphify_setup",
+                "status": "attention",
+                "path": str(setup_script),
+                "message": f"could not verify Graphify setup: {graphify_error}",
+            })
+        elif graphify.get("is_package_ready", False):
+            checks.append({
+                "check": "graphify_setup",
+                "status": "pass",
+                "path": str(graphify_out),
+                "message": "Graphify APEXlang extractor verified and in sync",
+            })
         else:
-            try:
-                result = subprocess.run(
-                    [sys.executable, str(setup_script), "--verify"],
-                    cwd=repo_root,
-                    capture_output=True,
-                    text=True,
-                    encoding="utf-8",
-                    errors="replace",
-                    timeout=30,
-                )
-                if result.returncode == 0:
-                    checks.append({
-                        "check": "graphify_setup",
-                        "status": "pass",
-                        "path": str(graphify_out),
-                        "message": "Graphify APEXlang extractor verified and in sync",
-                    })
-                else:
-                    detail = (result.stderr or result.stdout or "").strip()
-                    checks.append({
-                        "check": "graphify_setup",
-                        "status": "attention",
-                        "path": str(setup_script),
-                        "message": (
-                            f"Graphify APEXlang extractor unverified: {detail}; "
-                            "run python3 scripts/graphify_project.py setup"
-                        ),
-                    })
-            except Exception as exc:  # noqa: BLE001 - readiness should report tool availability
-                checks.append({
-                    "check": "graphify_setup",
-                    "status": "attention",
-                    "path": str(setup_script),
-                    "message": f"could not verify Graphify setup: {exc}",
-                })
+            detail = "; ".join(graphify.get("reasons", ()))
+            checks.append({
+                "check": "graphify_setup",
+                "status": "attention",
+                "path": str(setup_script),
+                "message": (
+                    f"Graphify APEXlang extractor unverified: {detail}; "
+                    "run python3 scripts/graphify_project.py setup"
+                ),
+            })
 
-    # Optional tooling stays offline: inspect installed metadata and local graph only.
-    try:
-        graphify=inspect_graphify(repo_root)
-        state=graphify['status']
-        checks.append({'check':'graphify','status':'pass' if state in ('absent','current') else 'attention',
-                       'path':str(graphify['environment']),
-                       'message':'optional Graphify '+state+': '+'; '.join(graphify['reasons'])})
-    except (ValueError,OSError,TypeError,KeyError,RuntimeError):
-        checks.append({'check':'graphify','status':'attention','path':'.venv-graphify',
-                       'message':'configured Graphify inspection unavailable'})
+    if graphify is not None:
+        state = graphify["status"]
+        checks.append({
+            "check": "graphify",
+            "status": "pass" if state in ("absent", "current") else "attention",
+            "path": str(graphify["environment"]),
+            "message": "optional Graphify " + state + ": " + "; ".join(graphify["reasons"]),
+        })
+    else:
+        checks.append({
+            "check": "graphify",
+            "status": "attention",
+            "path": ".venv-graphify",
+            "message": "configured Graphify inspection unavailable",
+        })
 
     # 9. Live Doctor check (optional)
     if live_result:

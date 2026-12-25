@@ -227,7 +227,7 @@ class ProbeTests(unittest.TestCase):
         self.assertIn('501',script)
 
     def test_interrupted_or_ambiguous_import_keeps_owned_inventory_for_recovery(self):
-        source=Path(__file__).parent/'fixtures/apex_26_2/canonical_26_2'
+        source=Path(__file__).resolve().parents[1]/'tools/fixtures/apex_26_2/canonical_26_2'
         for failure in (KeyboardInterrupt(),ProbeError('ambiguous import')):
             with self.subTest(failure=type(failure).__name__), tempfile.TemporaryDirectory() as directory:
                 probe=Probe(self.target,Path(directory),version_reader=lambda p:'26.3.0.0')

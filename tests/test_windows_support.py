@@ -856,6 +856,15 @@ class SqlclProcessTreeTests(unittest.TestCase):
         self.assertGreaterEqual(int(values["ELAPSED_MS"]), 9000, "the children get their ten seconds first")
         self.assertLess(int(values["ELAPSED_MS"]), 20000)
 
+    def test_replace_mirror_ps1_uses_utc_long_epoch_and_team_ps1_normalizes_release_status(self) -> None:
+        scripts = Path(__file__).resolve().parents[1] / "scripts"
+        mirror = (scripts / "replace_mirror.ps1").read_text(encoding="utf-8-sig")
+        self.assertIn("function Get-UtcUnixEpoch", mirror)
+        self.assertIn("[DateTime]::UtcNow", mirror)
+        self.assertNotIn("Get-Date -UFormat %s", mirror)
+        team = (scripts / "team.ps1").read_text(encoding="utf-8-sig")
+        self.assertIn('@("collect", "check", "run", "status", "adopt")', team)
+
 
 if __name__ == "__main__":
     unittest.main()

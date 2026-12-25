@@ -218,6 +218,40 @@ textMessage ZETA (
 
         self.assertEqual(normalize_apexlang(source), source)
 
+    def test_crlf_array_whitespace_quoted_names_and_nested_property_value(self) -> None:
+        crlf = b"region (\r\n    items: [\r\n        a  \r\n    ]\r\n)\r\n"
+        lf = b"region (\n    items: [\n        a  \n    ]\n)\n"
+        self.assertEqual(normalize_apexlang(crlf), normalize_apexlang(lf))
+
+        quoted = (
+            b'region (\n'
+            b'    column "B Col" (\n'
+            b'        name: "B Col"\n'
+            b'    )\n'
+            b'    column "B Alpha" (\n'
+            b'        name: "B Alpha"\n'
+            b'    )\n'
+            b')\n'
+        )
+        normalized = normalize_apexlang(quoted).decode("utf-8")
+        self.assertLess(normalized.index('"B Alpha"'), normalized.index('"B Col"'))
+
+        nested = (
+            b"region (\n"
+            b"    column c1 (\n"
+            b"        child (\n"
+            b"            name: INNER_Z\n"
+            b"        )\n"
+            b"        name: OUTER_A\n"
+            b"    )\n"
+            b"    column c2 (\n"
+            b"        name: OUTER_B\n"
+            b"    )\n"
+            b")\n"
+        )
+        out = normalize_apexlang(nested).decode("utf-8")
+        self.assertLess(out.index("OUTER_A"), out.index("OUTER_B"))
+
 
 if __name__ == "__main__":
     unittest.main()

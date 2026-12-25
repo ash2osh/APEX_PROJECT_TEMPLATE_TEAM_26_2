@@ -31,7 +31,7 @@ from tools.probe_apex_26_2 import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_DEFAULT = ROOT / "tests/fixtures/apex_26_2/canonical_26_2"
+SOURCE_DEFAULT = ROOT / "tools/fixtures/apex_26_2/canonical_26_2"
 SELECTED_STATIC_ID = "TEMPLATE-AUTOMATION-SELECTED"
 UNSELECTED_STATIC_ID = "TEMPLATE-AUTOMATION-UNSELECTED"
 AUTOMATION_STATUSES = {"ACTIVE", "DISABLED", "ERROR"}
@@ -107,7 +107,7 @@ def prepare_fixture_source(
         raise QualificationError("fixture application must contain one application declaration")
     (destination / "application.apx").write_text(application_text, encoding="utf-8", newline="\n")
 
-    automation_source = (ROOT / "tests/fixtures/lifecycle/runtime/automation.apx").read_text(encoding="utf-8")
+    automation_source = (ROOT / "tools/fixtures/lifecycle/runtime/automation.apx").read_text(encoding="utf-8")
     if "begin null; end;" not in automation_source or "scheduleStatus: disabled" not in automation_source:
         raise QualificationError("reviewed no-op automation fixture is unavailable")
     automation_source = automation_source.replace(

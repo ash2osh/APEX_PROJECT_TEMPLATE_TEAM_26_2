@@ -560,7 +560,7 @@ APEX_EXPECTED_USER=DEMO
         self.assertEqual(mock_run.call_args.kwargs.get("encoding"), "utf-8")
         self.assertEqual(mock_run.call_args.kwargs.get("errors"), "replace")
 
-    def test_graphify_verify_subprocess_decodes_output_as_utf8(self) -> None:
+    def test_graphify_verify_uses_in_process_inspection_without_subprocess(self) -> None:
         self.write_valid_env()
         self.write_valid_lock()
         self.create_valid_app()
@@ -573,11 +573,15 @@ APEX_EXPECTED_USER=DEMO
         from scripts.local_config import read_project_env
         values = read_project_env(self.repo / ".env")
 
-        completed = subprocess.CompletedProcess(args=[], returncode=0, stdout="OK\n", stderr="")
-        with patch("subprocess.run", return_value=completed) as mock_run:
-            build_report(self.repo, values, self.current_skills)
-        self.assertEqual(mock_run.call_args.kwargs.get("encoding"), "utf-8")
-        self.assertEqual(mock_run.call_args.kwargs.get("errors"), "replace")
+        with patch("scripts.verify_local.inspect_graphify", return_value={
+            "status": "current",
+            "environment": str(self.repo / ".venv-graphify"),
+            "is_package_ready": True,
+            "reasons": [],
+        }), patch("subprocess.run") as mock_run:
+            report = build_report(self.repo, values, self.current_skills)
+        mock_run.assert_not_called()
+        self.assertTrue(any(row["check"] == "graphify_setup" and row["status"] == "pass" for row in report["checks"]))
 
     def test_upgrade_conflicts_ancestor_scratch_does_not_mask_conflicts(self) -> None:
         scratch_ancestor_repo = Path(self.temp_dir) / "scratch_fixture" / "my_repo"
@@ -717,12 +721,17 @@ APEX_EXPECTED_USER=DEMO
         from scripts.local_config import read_project_env
         values = read_project_env(self.repo / ".env")
 
-        with patch("subprocess.run") as mock_run:
-            mock_run.return_value = subprocess.CompletedProcess(
-                args=[], returncode=0, stdout="OK\n", stderr=""
-            )
+        with patch("scripts.verify_local.inspect_graphify", return_value={
+            "status": "current",
+            "environment": str(self.repo / ".venv-graphify"),
+            "is_package_ready": True,
+            "reasons": [],
+        }) as mock_inspect, patch("subprocess.run") as mock_run:
             report = build_report(self.repo, values, self.current_skills)
+            mock_run.assert_not_called()
+            mock_inspect.assert_called_once()
 
+        self.assertFalse((self.repo / "scripts" / "__pycache__").exists())
         check = next((row for row in report["checks"] if row["check"] == "graphify_setup"), None)
         self.assertIsNotNone(check)
         self.assertEqual(check["status"], "pass")
@@ -741,11 +750,15 @@ APEX_EXPECTED_USER=DEMO
         from scripts.local_config import read_project_env
         values = read_project_env(self.repo / ".env")
 
-        with patch("subprocess.run") as mock_run:
-            mock_run.return_value = subprocess.CompletedProcess(
-                args=[], returncode=1, stdout="", stderr="installed extractor differs from canonical source\n"
-            )
+        with patch("scripts.verify_local.inspect_graphify", return_value={
+            "status": "attention",
+            "environment": str(self.repo / ".venv-graphify"),
+            "is_package_ready": False,
+            "reasons": ["installed extractor differs from canonical source"],
+        }) as mock_inspect, patch("subprocess.run") as mock_run:
             report = build_report(self.repo, values, self.current_skills)
+            mock_run.assert_not_called()
+            mock_inspect.assert_called_once()
 
         check = next((row for row in report["checks"] if row["check"] == "graphify_setup"), None)
         self.assertIsNotNone(check)

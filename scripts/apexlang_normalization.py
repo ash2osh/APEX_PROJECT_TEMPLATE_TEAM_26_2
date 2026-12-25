@@ -6,11 +6,13 @@ import re
 from dataclasses import dataclass
 
 
-DECLARATION = re.compile(r"^(?P<indent>[ \t]*)(?P<kind>textMessage|column|displayColumn)(?:[ \t]+(?P<identifier>[^\s(]+))?[ \t]+\([ \t]*$")
+_TOKEN = r'(?:"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`|[^\s(]+)'
+_VALUE_TOKEN = r'(?:"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`|[^\s]+)'
+DECLARATION = re.compile(rf"^(?P<indent>[ \t]*)(?P<kind>textMessage|column|displayColumn)(?:[ \t]+(?P<identifier>{_TOKEN}))?[ \t]+\([ \t]*$")
 PROPERTY = {
-    "column": re.compile(r"^[ \t]*name[ \t]*:[ \t]*(?P<value>[^\s]+)"),
-    "displayColumn": re.compile(r"^[ \t]*column[ \t]*:[ \t]*(?P<value>[^\s]+)"),
-    "textMessage": re.compile(r"^[ \t]*language[ \t]*:[ \t]*(?P<value>[^\s]+)"),
+    "column": re.compile(rf"^[ \t]*name[ \t]*:[ \t]*(?P<value>{_VALUE_TOKEN})"),
+    "displayColumn": re.compile(rf"^[ \t]*column[ \t]*:[ \t]*(?P<value>{_VALUE_TOKEN})"),
+    "textMessage": re.compile(rf"^[ \t]*language[ \t]*:[ \t]*(?P<value>{_VALUE_TOKEN})"),
 }
 
 
@@ -121,15 +123,16 @@ def _without_outer_formatting(text: str) -> str:
     in_array = False
     for line in text.split("\n"):
         line_length = len(line)
+        if line.endswith("\r") and not literal_mask[offset + line_length - 1]:
+            line = line[:-1]
         masked_line = masked[offset:offset + len(line)]
         was_in_array = in_array
         unquoted_payload = False
         if in_array:
-            content = line[:-1] if line.endswith("\r") and not literal_mask[offset + line_length - 1] else line
-            if content.strip(" \t") == "]":
+            if line.strip(" \t") == "]":
                 in_array = False
             else:
-                unquoted_payload = bool(content.strip(" \t"))
+                unquoted_payload = bool(line.strip(" \t"))
         elif not masked_line.lstrip(" \t").startswith("//"):
             value = _property_value_suffix(line, offset, literal_mask)
             if value is not None:
@@ -138,8 +141,6 @@ def _without_outer_formatting(text: str) -> str:
                 elif value and not value.startswith(('"', "```", "{")):
                     unquoted_payload = True
         is_comment = not was_in_array and masked_line.lstrip(" \t").startswith("//")
-        if line.endswith("\r") and not literal_mask[offset + line_length - 1]:
-            line = line[:-1]
         overlaps_literal = any(literal_mask[offset:offset + len(line)])
         if not is_comment:
             end = len(line)
@@ -172,16 +173,22 @@ def _parenthesis_delta(line: str) -> int:
     return delta
 
 
-def _property_value(kind: str, identifier: str, lines: list[str]) -> str:
+def _property_value(kind: str, identifier: str, lines: list[str], masked_lines: list[str] | None = None) -> str:
     pattern = PROPERTY.get(kind)
     if pattern is None:
         return identifier
-    for line in lines:
-        match = pattern.match(line)
-        if match:
-            value = match.group("value").strip("`\"'")
-            if value:
-                return value
+    nested_depth = 0
+    for idx, line in enumerate(lines):
+        masked_line = masked_lines[idx] if masked_lines is not None else line
+        if nested_depth == 0:
+            match = pattern.match(line)
+            if match:
+                prop_prefix = masked_line[: match.start("value")]
+                if ":" in prop_prefix and re.search(r"[A-Za-z]", prop_prefix):
+                    value = match.group("value").strip("`\"'")
+                    if value:
+                        return value
+        nested_depth += _parenthesis_delta(masked_line)
     return identifier
 
 
@@ -191,7 +198,11 @@ def _blocks(lines: list[str], masked_lines: list[str]) -> list[Block]:
     index = 0
     while index < len(lines):
         match = DECLARATION.match(lines[index])
-        candidate = match is not None and DECLARATION.match(masked_lines[index]) is not None
+        candidate = (
+            match is not None
+            and masked_lines[index].lstrip(" \t").startswith(match.group("kind"))
+            and masked_lines[index].rstrip(" \t").endswith("(")
+        )
         parent_depth = depth
         delta = _parenthesis_delta(masked_lines[index])
         if candidate and delta > 0:
@@ -205,8 +216,9 @@ def _blocks(lines: list[str], masked_lines: list[str]) -> list[Block]:
                 kind = match.group("kind")
                 identifier = (match.group("identifier") or "").strip("`\"'")
                 body = lines[index + 1:end]
-                primary = identifier if kind == "textMessage" else _property_value(kind, identifier, body)
-                language = _property_value("textMessage", "", body) if kind == "textMessage" else ""
+                masked_body = masked_lines[index + 1:end]
+                primary = identifier if kind == "textMessage" else _property_value(kind, identifier, body, masked_body)
+                language = _property_value("textMessage", "", body, masked_body) if kind == "textMessage" else ""
                 key = (primary, language) if kind == "textMessage" else (primary,)
                 result.append(Block(index, end, parent_depth, match.group("indent"), kind, key))
                 depth = current_depth

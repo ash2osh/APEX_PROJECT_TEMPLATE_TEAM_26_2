@@ -66,5 +66,5 @@ When a script runs through SQLcl MCP with `-R 0`, also use
 
 ## References
 
-- [SQLcl script commands](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/26.1/sqcug/working-sqlcl.html)
-- [SQLcl `SHOW LEVEL` and `SHOW SCRIPTS`](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/26.1/sqcug/show-level-and-show-scripts.html)
+- [SQLcl script commands](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/26.3/sqcug/working-sqlcl.html)
+- [SQLcl `SHOW LEVEL` and `SHOW SCRIPTS`](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/26.3/sqcug/show-level-and-show-scripts.html)
