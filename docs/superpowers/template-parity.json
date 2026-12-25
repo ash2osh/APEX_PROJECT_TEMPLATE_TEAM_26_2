@@ -3,10 +3,10 @@
   "files": {
     ".agents/rules/agent-safety.md": {
       "status": "intended",
-      "reason": "26.2 includes mandatory Oracle skills refresh, guarded partial publish and automation recovery. Both lines now document guarded DEV feature apply and selecting dated migrations for structural and data changes. Follow-up 2026-11-20 (Windows E2E): both lines let an agent pass --confirm-target for a DEV, staging or disposable target with the db_unique_name it read itself in that run; production still needs the developer-typed name. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts. Review 2026-12-07 (work-location question): both lines ask where unnamed ad-hoc work belongs (bundle, ai_generate/<date>/, scratch/adhoc/) and gate it in the contract test; each line trims its own AGENTS.md to stay under its byte ceiling. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port.",
+      "reason": "Suggestions 2026-12-25: the same change on both lines.",
       "blobs": [
-        "8a3e81e4d2671453215b92094ae573331d371a49",
-        "01feb398774d94e8ff7324aae70718b5d1059b5f"
+        "730fb3e5d5dc564f76d27ee12df0e0beceea2bc7",
+        "1a54e273b90e7a797e7ce06c9214b9f608df276a"
       ]
     },
     ".agents/rules/graphify.md": {
@@ -51,9 +51,9 @@
     },
     ".agents/skills/initialize-project/SKILL.md": {
       "status": "intended",
-      "reason": "26.1 reserves install-uc-apx; 26.2 retired uc-apx and links its own release route.",
+      "reason": "Suggestions 2026-12-25: the same change on both lines.",
       "blobs": [
-        "9a98d6d3725b8e60bd99e25cf4b87c6744cbf09a",
+        "d0bb1e1ae199fa8f271594110f2430ac9927ea34",
         "624ff92f71b8aea59d6bc50a9ac01f353e872036"
       ]
     },
@@ -75,18 +75,18 @@
     },
     ".claude/skills/initialize-project/SKILL.md": {
       "status": "intended",
-      "reason": "Mirror of .agents/skills/initialize-project/SKILL.md.",
+      "reason": "Suggestions 2026-12-25: the same change on both lines.",
       "blobs": [
-        "9a98d6d3725b8e60bd99e25cf4b87c6744cbf09a",
+        "d0bb1e1ae199fa8f271594110f2430ac9927ea34",
         "624ff92f71b8aea59d6bc50a9ac01f353e872036"
       ]
     },
     ".env.example": {
       "status": "intended",
-      "reason": "26.2 adds APEX_WORKSPACE_USERNAME; 26.1 keeps INSTALL_UC_APX / UC_APX_SKILLS_AGENT. Follow-up 2026-11-20: both examples describe the DEV_SCHEMA, DEV_SQLCL_CONNECTION and DEV_EXPECTED_USER shorthand. Follow-up 2026-11-21 (table triggers and sequences): both examples describe what the tables and code mirror profiles take and the DEV read fallback. Follow-up 2026-11-21 (fast releases): both lines add feature release-plan, the production release tag (--no-release-tag), feature-first new-migration, staging-neutralize and the verify-local descriptor warnings. Review 2026-11-23: Both document the same SQLcl pool settings. The existing APEX workspace and tooling keys remain release-specific. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts.",
+      "reason": "Suggestions 2026-12-25: the same change on both lines.",
       "blobs": [
-        "a89017f9a612bd9aebd3bd096dd559d8012a3861",
-        "a6aa32b9796c9e2b60dcbcbedbb9cf4c901f5cb3"
+        "994fc57a419a28f1fc5d4a1aefbbae165e0bee80",
+        "67d3d00c1348aeee299ab2768264ebb2008f98ce"
       ]
     },
     ".github/workflows/template-checks.yml": {
@@ -107,9 +107,9 @@
     },
     "AGENTS.md": {
       "status": "intended",
-      "reason": "26.2 documents its SQLcl floor, native locks, partial publish, runtime verification, Oracle skills refresh, pinned Graphify and feature-first database workflow. Follow-up 2026-11-20 (Windows E2E): both lines let an agent pass --confirm-target for a DEV, staging or disposable target with the db_unique_name it read itself in that run; production still needs the developer-typed name. Follow-up 2026-11-21 (fast releases): both lines add feature release-plan, the production release tag (--no-release-tag), feature-first new-migration, staging-neutralize and the verify-local descriptor warnings. Review 2026-11-23: Both document rehearsal-reset and its staging acknowledgement. The APEX version and protected APEX workflows remain specific to the release. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts. Review 2026-12-07 (work-location question): both lines ask where unnamed ad-hoc work belongs (bundle, ai_generate/<date>/, scratch/adhoc/) and gate it in the contract test; each line trims its own AGENTS.md to stay under its byte ceiling. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port. Reviewers' fixes 2026-12-24: 26.1 now says that automation status is left out of its byte comparison; 26.2 already describes normalized equality.",
+      "reason": "Suggestions 2026-12-25: 26.2 moved its weekly Oracle skills section to docs/oracle-skills-refresh.md; 26.1 has no such section.",
       "blobs": [
-        "429bee67e2c7342ba86057196f4c0812c895c86c",
+        "3593defe8c4cb78ecc73b940874c89e98cdda2d1",
         "48716dca1313d16d55e406adcd0bb6f9af304296"
       ]
     },
@@ -123,10 +123,10 @@
     },
     "README.md": {
       "status": "intended",
-      "reason": "Each template documents its own APEX release commands and publication checks. Both guides describe guarded DEV feature apply. Rechecked 2026-11-19 on the review-fix branch: the shared changes (targets command, Daily choices, backup carry-over, local-readiness docs) are in both lines. Follow-up 2026-11-20: both READMEs state the 23ai-and-newer support floor. Follow-up 2026-11-20 (live and Windows checks): both READMEs list the live-verification and Windows-verification pages. Follow-up 2026-11-20 (Windows fixes): both READMEs add the Windows PowerShell 5.1 arguments note. Follow-up 2026-11-20 (Windows E2E): both have the Windows PowerShell 5.1 argument bullet; 26.1 states that publish accepts APEX 26.1 and 26.2 only. Follow-up 2026-11-20 (outside review): both describe the PowerShell 7.3+ refusal for .cmd/.bat programs (Windows or Legacy argument-passing mode). Follow-up 2026-11-21 (table triggers and sequences): both READMEs list the mirror contents and carry the table-triggers-and-sequences upgrade note. Follow-up 2026-11-21 (fast releases): both lines add feature release-plan, the production release tag (--no-release-tag), feature-first new-migration, staging-neutralize and the verify-local descriptor warnings. Review 2026-11-23: Both expose the new SQLcl pooling and staging reset documentation. Installation and publish guidance remain release-specific. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port.",
+      "reason": "Suggestions 2026-12-25: the same change on both lines.",
       "blobs": [
-        "3831698fd8a91def65f83af66ad3c3ac234ceb12",
-        "a77780d4db49aacefc51ccc24c63f36e685f2a68"
+        "85346fdbf4a624d321b9c9cef552b2511e097a5c",
+        "e8236afd98ccb987fd16695300c14c1086acfb65"
       ]
     },
     "ai_generate/2026-11-14/WALKTHROUGH.md": {
@@ -193,6 +193,22 @@
         "a00d15832f130f351d33d160cec45dd7905c88df"
       ]
     },
+    "ai_generate/2026-12-25/WALKTHROUGH.md": {
+      "status": "intended",
+      "reason": "Each line keeps its own change record and patch.",
+      "blobs": [
+        "87ac6ee4b85d3acd0d7dd9b2dd922ecf094a0001",
+        "1d973d2cdc4e0d0ba706b330b1810b7b04b482f4"
+      ]
+    },
+    "ai_generate/2026-12-25/review-suggestions.patch": {
+      "status": "intended",
+      "reason": "Each line keeps its own change record and patch.",
+      "blobs": [
+        "379edf916ed2184aa3847fa1a8222d0e7b8c9f30",
+        "0e6ad1cc45b1588c30decfc305efe79685a3ebcb"
+      ]
+    },
     "docs/EXAMPLES.md": {
       "status": "intended",
       "reason": "Release-specific examples. Follow-up 2026-11-20 (Windows E2E): both note that compare-schema on one database exits 2 with SELF_COMPARISON. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port.",
@@ -203,10 +219,10 @@
     },
     "docs/GETTING_STARTED.md": {
       "status": "intended",
-      "reason": "Each guide documents its own APEX and SQLcl floor, setup and validation steps. The 26.2 guide also describes the feature-first workflow. Rechecked 2026-11-19 on the review-fix branch: the shared changes (targets command, Daily choices, backup carry-over, local-readiness docs) are in both lines. Follow-up 2026-11-19 (pass 2): both guides now clean up by file-level provenance and list inherited workflows by name; they differ in the SQLcl floor, release commands and the 26.1 lock-based test listing. Follow-up 2026-11-19 (pass 3): both guides carry the section for existing projects; the 26.2 guide also clarifies which engine accepts --apex-release. Follow-up 2026-11-20: both guides describe the DEV shorthand. Follow-up 2026-11-20 (Windows fixes): both guides add the long-path clone note. Follow-up 2026-11-20 (Windows E2E): both have the Windows machine prerequisites and uc-local-apex-dev notes; 26.1 notes its publish release gate; 26.2 describes the apex generate bootstrap. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port.",
+      "reason": "Suggestions 2026-12-25: the same change on both lines.",
       "blobs": [
-        "88dd040526939351355ee92dd262c0dcc379638b",
-        "1ebe7ace7d032d9afa1c7baedfb849332fbf1adf"
+        "82044c9a3ab853e417382d37741cdcbbe0d35d3d",
+        "6a9ffaba14b4d23eca508c63fd88f662f52c1fcd"
       ]
     },
     "docs/TROUBLESHOOTING.md": {
@@ -235,10 +251,10 @@
     },
     "docs/known-limitations.md": {
       "status": "intended",
-      "reason": "Release-specific limits: 26.2 lists native-lock, partial-publish, normalization, rehearsal and capsule-budget limits; 26.1 lists its no-lock publish race and the -y flags for reconcile and rollout recovery. Follow-up 2026-11-20: both note that 19c is no longer a supported floor. Follow-up 2026-11-20 (Windows E2E): both describe the agent --confirm-target rule; 26.1 lists its lifecycle release gate (26.1 and 26.2). Review 2026-11-23: Both record advisory timing, dependent recompilation scope, and SQLcl session limits. The APEX runtime and publish constraints remain release-specific. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port.",
+      "reason": "Suggestions 2026-12-25: the same change on both lines.",
       "blobs": [
-        "c2a2ba913399d9153a114344c9c695a9c54c5cfa",
-        "a9c64916a159deaaa3e6b52eccfdc9aafa561579"
+        "a8abb9688afc8d4eac67fb7edf8de099c78fa13d",
+        "4e773f6cec62fc45a9430f3d1c3957a988ee3477"
       ]
     },
     "docs/login-acts-as-schema.md": {
@@ -259,18 +275,18 @@
     },
     "docs/release-workflow.md": {
       "status": "intended",
-      "reason": "Shared Lean 6-step release contract and Codex Astra hardening notes match across both lines; the downstream upgrade instructions intentionally differ (26.1 supports one-pass external checkout upgrade; 26.2 uses the two-step bridge commit upgrade). Review 2026-12-22 (recompile after apply): the same sentence was added on both lines. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port. Reviewers' fixes 2026-12-24: the same change on both lines. Third look 2026-12-24: the same change on both lines.",
+      "reason": "Suggestions 2026-12-25: the same change on both lines.",
       "blobs": [
-        "b8759acbe218ad6776022621dae7d996b8dfa08c",
-        "e6c6a8ba7d223741dc15af5eec28f1807d3a6812"
+        "0bcd23119558d9a0b61dac80b89192822cdf0ad8",
+        "de834304fd85b293c60270520ffe21697fd2fe75"
       ]
     },
     "docs/superpowers/maintenance-todo.md": {
       "status": "intended",
-      "reason": "Each template keeps its own maintenance list.",
+      "reason": "Suggestions 2026-12-25: the same change on both lines.",
       "blobs": [
-        "6d398a7e5c1baa1e1bed2264c3026282f8625fa8",
-        "10562e2920c3af40eae4d1c169ec0facf74517d1"
+        "e098691eac4138c5e9ef4256e63514c5d944c379",
+        "2011104219eb94d693da8b9fce2b8f8941b845a2"
       ]
     },
     "docs/superpowers/plans/2026-10-13-migration-improvements.md": {
@@ -474,19 +490,19 @@
       ]
     },
     "scripts/team.ps1": {
-      "status": "feature",
-      "reason": "26.2 adds the automations, app-lock, app-unlock and upgrade-apexlang commands and the APEX doctor profile with workspace-user verification. Both lines normalize feature checks, plan and evidence paths. Rechecked 2026-11-19 on the review-fix branch: the shared changes (targets command, Daily choices, backup carry-over, local-readiness docs) are in both lines. Rechecked 2026-11-19 (follow-up): targets passes its own program name, scripts/team.ps1 targets, on both lines. Follow-up 2026-11-19 (pass 2): both lines restore the caller PROJECT_SCHEMA after every command. Follow-up 2026-11-20 (Windows fixes): both refuse arguments that legacy native argument passing would garble; 26.2 also checks its automations command. Follow-up 2026-11-20 (Windows fixes 2): both print warnings as plain WARNING lines and use the same refusal wording. Follow-up 2026-11-20 (outside review): both pass the program that is actually started (the resolved Bash or Python path) to the legacy check, which treats .bat/.cmd/.js/.vbs/.wsf and cmd/cscript/wscript/find/sqlcmd as legacy in Windows mode. Follow-up 2026-11-21 (fast releases): both lines add feature release-plan, the production release tag (--no-release-tag), feature-first new-migration, staging-neutralize and the verify-local descriptor warnings. Review 2026-11-23: Both dispatch rehearsal-reset through the matching Bash wrapper. Surrounding APEX commands remain release-specific. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port.",
+      "status": "intended",
+      "reason": "Suggestions 2026-12-25: the same change on both lines.",
       "blobs": [
-        "829057a6c526e267b24bea5ed529bcadb3b08af5",
-        "75bc4881dee3acb7e9794c3954b1bc3dcf446ee0"
+        "c8e7bb76738fc6261165e8e514a738edcc2a3c75",
+        "f0f6c0f6e06750009379239a5966d417dedc0760"
       ]
     },
     "scripts/team.sh": {
-      "status": "feature",
-      "reason": "Ported to 26.2 (fix/parity-ports-2-262): migration-plan passes the repo root through cygpath -m -- with its comment. Feature: 26.2 adds the automations, app-lock, app-unlock and upgrade-apexlang commands and the APEX doctor profile. The guarded DEV feature workflow and long-view transport changes are on both lines. Rechecked 2026-11-19 on the review-fix branch: the shared changes (targets command, Daily choices, backup carry-over, local-readiness docs) are in both lines. Follow-up 2026-11-21 (fast releases): both lines add feature release-plan, the production release tag (--no-release-tag), feature-first new-migration, staging-neutralize and the verify-local descriptor warnings. Review 2026-11-23: Both dispatch rehearsal-reset without schema filtering. Surrounding APEX commands remain release-specific. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port.",
+      "status": "intended",
+      "reason": "Suggestions 2026-12-25: the same change on both lines.",
       "blobs": [
-        "b93e4b4353ec81348bb52158615021f20f41bb99",
-        "f4c90e79112f27729a311ec74ad26510e8d3c302"
+        "ab0adee82317e6ffa75dfc86bab0a66104c78a73",
+        "5e65444f340284f35f2631aacd3bf3931d867cd7"
       ]
     },
     "scripts/template_drift.py": {
@@ -539,9 +555,9 @@
     },
     "template-manifest.json": {
       "status": "intended",
-      "reason": "Release identity: 26.2 is manifest schema 2 with apexRelease 26.2, a SQLcl 26.3.0.0 floor and its own upstream; the template-owned lists differ by release. Follow-up 2026-11-20: both manifests own docs/live-verification.md and docs/windows-verification.md. Review 2026-11-23: Both own the SQLcl session documentation. Their manifest schema, runtime ownership and supported tooling remain specific to the release. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port.",
+      "reason": "Suggestions 2026-12-25: the same change on both lines.",
       "blobs": [
-        "09832414caa2ea734ee65a7e0f19b25052bf69ea",
+        "5b9cd6990b237990ca8a6297b9fe52ba21d1b72e",
         "c07481ede7747a537eed290fe6222df1ac98f65f"
       ]
     },
@@ -579,10 +595,10 @@
     },
     "tests/test_backup_db_cli.py": {
       "status": "intended",
-      "reason": "Same manifest validation (scripts/backup_manifest.py is identical) under each line own test names: 26.2 checks bash and PowerShell parity for valid manifests and that an invalid manifest keeps the mirror; 26.1 checks CRLF and whitespace manifests and malformed-manifest refusal per wrapper Rechecked 2026-11-19 on the review-fix branch: the shared changes (targets command, Daily choices, backup carry-over, local-readiness docs) are in both lines. Follow-up 2026-11-21 (table triggers and sequences): both test the seventh driver argument, '-' for a code-only schema, the merge collision refusal and that a tables-only run does not carry over triggers/. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port.",
+      "reason": "Suggestions 2026-12-25: the same change on both lines.",
       "blobs": [
-        "1c578c1d5c48dda39d037412a2992cd94c621e30",
-        "92b709ae4f81486a836a0946cd63fe9652dafe6a"
+        "467f58501e641bc930b213014fa0d758f45af05d",
+        "7cf2ef4ec8283096053e7c4d9f1abf9b0a9cc1ae"
       ]
     },
     "tests/test_check_graphify_stale.py": {
@@ -619,9 +635,9 @@
     },
     "tests/test_documentation_contract.py": {
       "status": "intended",
-      "reason": "Release-specific documentation contracts: 26.1 pins its 26.1 clone and upgrade examples and its compare-env SQLcl 26.3 wording, while 26.2 pins its own automation and baseline wording. Rechecked 2026-11-19 on the review-fix branch: the shared changes (targets command, Daily choices, backup carry-over, local-readiness docs) are in both lines. Follow-up 2026-11-21 (table triggers and sequences): both pin the DEV read-order wording in docs/migration-rules.md. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts. Review 2026-12-07 (work-location question): both lines ask where unnamed ad-hoc work belongs (bundle, ai_generate/<date>/, scratch/adhoc/) and gate it in the contract test; each line trims its own AGENTS.md to stay under its byte ceiling. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port.",
+      "reason": "Suggestions 2026-12-25: the same change on both lines.",
       "blobs": [
-        "d59bc7894cc63b09df2489a31df038fba786e777",
+        "6ced245c351820af50a7f2b737900ef2a614c1f8",
         "8b3e334303a57c4c0d5a9a4458ebb25e65bbc821"
       ]
     },
@@ -635,18 +651,18 @@
     },
     "tests/test_graphify_corpus.py": {
       "status": "intended",
-      "reason": "Corpus rules for the 26.2 Graphify environment. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port.",
+      "reason": "Suggestions 2026-12-25: the same change on both lines.",
       "blobs": [
-        "bdb66d5357e6c2dc5dba0e838e7ed31925b7d1e5",
-        "5a62281c8aab40d58f57c389cd75e7ac4b582a93"
+        "3abaa23fa3fa72a2e9d78f1f8c0b626f706e0c70",
+        "acd37babf9fd276aba9fc9e2c8dd9a0dd6e0a189"
       ]
     },
     "tests/test_multi_schema_cli.py": {
-      "status": "feature",
-      "reason": "26.2-only doctor tests: APEX doctor refuses without an explicit workspace username or with an old SQLcl, migration identity is checked independently and deduplicated, and table-only selections skip the APEX floor; 26.1 has no APEX doctor checks. Follow-up 2026-11-21 (table triggers and sequences): both expect the SEQUENCE, TABLE and TRIGGER rows in manifest-tables.txt. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port. Reviewers' fixes 2026-12-24: the same change on both lines.",
+      "status": "intended",
+      "reason": "Suggestions 2026-12-25: the same change on both lines.",
       "blobs": [
-        "832eabb17482cee050415c8437ec8f119fb70048",
-        "74ef8fbe63f325ed6369a1bafcfe95031f43f04f"
+        "714b90d9ec404fdb064b0524e2a2de90b1483adb",
+        "81eb96958e899d1af3fad07d9e07bdc11957b744"
       ]
     },
     "tests/test_ords_contracts.py": {
@@ -690,11 +706,11 @@
       ]
     },
     "tests/test_team_cli.py": {
-      "status": "feature",
-      "reason": "26.2 has wrapper tests for its extra commands and 26.1 has its own feature-init and template-status wiring tests. Both lines cover Bash path forwarding for guarded feature apply and reconciliation through PowerShell. Rechecked 2026-11-19 on the review-fix branch: the shared changes (targets command, Daily choices, backup carry-over, local-readiness docs) are in both lines. Follow-up 2026-11-19 (pass 2): TeamPs1EnvironmentTests are on both lines. Follow-up 2026-11-20 (Windows fixes): NativeArgumentPassingTests are on both lines. Follow-up 2026-11-20 (Windows fixes 2): both drop ConvertFrom-Json -AsHashtable from the migration-plan test. Follow-up 2026-11-20 (outside review): both record the arguments a .cmd target receives and test the normal .exe path and a .cmd Python shim. Follow-up 2026-11-21 (table triggers and sequences): 26.1 updates its targets note assertion; 26.2 has no test of that note text (test_show_targets.py covers it). Follow-up 2026-11-21 (fast releases): 26.1 updates its feature usage assertion to the bracketed form with release-plan; both lines test staging-neutralize dispatch in the shared tests/test_staging_neutralize.py. Review 2026-11-24 (Codex Astra hardening): Lean release, publish --describe, upgrader missing-manifest guard, and docs updates are aligned across both release lines while preserving existing release-specific contracts. Rechecked 2026-12-24: the fixes of the review and end-to-end run are on both lines; no missed port. Reviewers' fixes 2026-12-24: the same change on both lines.",
+      "status": "intended",
+      "reason": "Suggestions 2026-12-25: the same change on both lines.",
       "blobs": [
-        "45626ec3d73ab87df5060a5008dea831aa6f1ba2",
-        "40651a86ec176e8409f644c5dd09408f1e68a1c5"
+        "d8d988fff54d65162044f38ce33786c69c1590fa",
+        "427ddd1b82b0a8b1159db89fdd962c44331dac08"
       ]
     },
     "tests/test_template_drift.py": {
