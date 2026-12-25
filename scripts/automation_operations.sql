@@ -128,12 +128,23 @@ BEGIN
   END IF;
   IF c_action = 'ENABLE' THEN
     IF UPPER(c_session_user) = UPPER(c_target_schema) THEN
-      SELECT COUNT(*) INTO v_count FROM user_sys_privs WHERE privilege = 'CREATE JOB';
+      -- DISTINCT: a multitenant database can return both a common and a local grant.
+      SELECT COUNT(DISTINCT privilege) INTO v_count FROM user_sys_privs WHERE privilege = 'CREATE JOB';
     ELSE
-      SELECT COUNT(*) INTO v_count FROM session_privs WHERE privilege = 'CREATE JOB';
+      -- The jobs belong to the parsing schema, so its own grant counts, not the login's session privileges.
+      -- Dynamic SQL: a static reference does not compile for a login that cannot read the view.
+      BEGIN
+        EXECUTE IMMEDIATE
+          'SELECT COUNT(DISTINCT privilege) FROM dba_sys_privs WHERE grantee = :grantee AND privilege = ''CREATE JOB'''
+          INTO v_count USING UPPER(c_target_schema);
+      EXCEPTION
+        WHEN OTHERS THEN
+          IF SQLCODE NOT IN (-942,-1031) THEN RAISE; END IF;
+          refuse('PRIVILEGE_UNVERIFIED','the login cannot verify CREATE JOB for the application parsing schema');
+      END;
     END IF;
     IF v_count <> 1 THEN
-      refuse('PRIVILEGE','CREATE JOB must be granted to enable scheduled automations');
+      refuse('PRIVILEGE','CREATE JOB must be granted to the application parsing schema to enable scheduled automations');
     END IF;
   END IF;
   SELECT COUNT(*) INTO v_count

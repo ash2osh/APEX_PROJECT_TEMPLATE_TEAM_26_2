@@ -1,5 +1,7 @@
 import copy
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -75,3 +77,22 @@ class VerifyDeploymentTests(unittest.TestCase):
         projected = source_projection(raw, {'app': {'name': 'Override'}})
         self.assertIn(b'    name: Fake\n', projected)
         self.assertNotIn(b'    name: Real\n', projected)
+
+    def test_source_projection_reads_every_key_form_that_opens_a_fence(self):
+        for opener in (b'    "k": ```sql\n', b'    9k: ```\n', b'    $k: ```\n', b'    /* c */ k: ```\n'):
+            with self.subTest(opener=opener):
+                raw = b'app X (\n' + opener + b'    name: Fake\n    ```\n    name: Real\n)\n'
+                self.assertEqual(source_projection(raw, {'app': {'name': 'Override'}}),
+                                 raw.replace(b'    name: Real\n', b''))
+
+    def test_source_projection_ignores_backticks_inside_values_and_keeps_bytes(self):
+        expected = {'app': {'name': 'Override'}}
+        for newline in (b'\n', b'\r\n'):
+            with self.subTest(newline=newline):
+                raw = newline.join((b'app X (', b'    comments: "a ``` b"', b'    // note', b'    name: Real',
+                                    b'    title: "\xff\xfe\x85"', b')', b''))
+                self.assertEqual(source_projection(raw, expected), raw.replace(b'    name: Real' + newline, b''))
+        command = subprocess.run(
+            [sys.executable, str(Path(__file__).resolve().parents[1] / 'scripts/deployment_descriptor.py'), '--help'],
+            capture_output=True, text=True, encoding='utf-8', check=False)
+        self.assertEqual(command.returncode, 0, command.stderr)

@@ -203,19 +203,17 @@ def source_projection(raw: bytes, expected: dict) -> bytes:
     """
     if "name" not in expected["app"]:
         return raw
-    lines = raw.splitlines(keepends=True)
-    matches = []
-    fenced = False
-    for index, line in enumerate(lines):
-        if len(re.findall(rb'(?<!\\)```', line)) % 2 == 1:
-            fenced = not fenced
-            continue
-        if not fenced and re.match(rb"^    name: ", line):
-            matches.append(index)
+    # Imported here: the wrappers run this file as a script, where only the descriptor checks are needed.
+    from scripts.stamp_publish_version import iter_unfenced_lines
+
+    # Latin-1 maps each byte to one character, so offsets are byte offsets and any input survives unchanged.
+    source = raw.decode("latin-1")
+    matches = [start for start, _end, line in iter_unfenced_lines(source) if line.startswith("    name: ")]
     if len(matches) != 1:
         raise DescriptorError("cannot isolate the qualified application name override")
-    del lines[matches[0]]
-    return b"".join(lines)
+    start = matches[0]
+    newline = source.find("\n", start)
+    return raw[:start] + (raw[newline + 1:] if newline >= 0 else b"")
 
 
 def main(argv=None):

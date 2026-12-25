@@ -23,6 +23,7 @@ from scripts.application_lock import acquire_lock, check_lock, release_lock, ass
 from scripts.record_export_state import read_state, marker_payload
 from scripts.source_provenance import preserve_source_provenance
 from scripts.deployment_descriptor import read_descriptor, observe_deployment
+from scripts.preserve_deployments import preserve_deployments, validate_deployments
 from scripts.validate_app_source import validate_app_source, validate_import_effects
 from scripts.application_lifecycle import capture_lifecycle, restore_automations, verify_after_import, require_verified_lifecycle
 
@@ -213,7 +214,6 @@ def normalize_source(root: Path) -> None:
 
 
 def preserve_authored(existing: Path, staged: Path) -> None:
-    from scripts.preserve_deployments import preserve_deployments
     preserve_deployments(existing, staged)
 
 
@@ -238,6 +238,8 @@ def upgrade_source(target, app_id: int, source_dir: Path, workspace: str,
         raise ValueError("conversion requires a fresh private run directory")
     backend.require_clean(source_dir)
     original = tree_hashes(source_dir)
+    # ASHARIF 2026-12-25: refuse what preserve_authored refuses before any lock or import, not after them.
+    validate_deployments(source_dir)
     if mode == 'files':
         validate_import_effects(source_dir)
         if hasattr(backend, 'validate_files_input'):

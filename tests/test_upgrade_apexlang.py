@@ -278,3 +278,14 @@ class UpgradeApexlangTests(unittest.TestCase):
             )
             with self.assertRaisesRegex(ValueError, 'non-production'):
                 NativeBackend(Target('dev', 'prod-apex', 'APP', 'APP', 'dev'), 100, src, 'TEAM', root / 'b', 'DEV', root)
+
+    def test_unsupported_deployments_content_is_refused_before_the_lock_and_import(self):
+        for mode in ('builder', 'files'):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary); source, backend = self.fixture(root)
+                (source / 'deployments/extra').mkdir()
+                (source / 'deployments/extra/uat.json').write_text('{}\n', encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'subfolders'):
+                    upgrade_source(None, 100, source, 'TEAM', mode, root / 'run', backend=backend)
+                self.assertEqual(['clean'], backend.calls)
+                self.assertFalse((root / 'run').exists())

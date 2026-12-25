@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -557,9 +558,37 @@ class AutomationOperationTests(unittest.TestCase):
         self.assertIn("v_action_committed", sql)
         self.assertIn("v_session_deleted", sql)
         self.assertIn("ROLLBACK;", sql)
-        self.assertIn("session_privs", sql)
         py_src = (Path(__file__).resolve().parents[1] / "scripts" / "automation_operations.py").read_text(encoding="utf-8")
         self.assertIn("args.confirm_target.strip().casefold() != observed_db.strip().casefold()", py_src)
+
+    def test_enable_checks_the_parsing_schema_privilege_not_the_login_session(self) -> None:
+        sql = (Path(__file__).resolve().parents[1] / "scripts" / "automation_operations.sql").read_text(encoding="utf-8")
+        branch = sql[sql.index("IF c_action = 'ENABLE' THEN"):sql.index("FROM apex_workspace_apex_users")]
+        self.assertNotIn("session_privs", sql)
+        self.assertIn("FROM user_sys_privs WHERE privilege = 'CREATE JOB'", branch)
+        # A multitenant database returns one row for a common grant and one for a local grant.
+        self.assertEqual(2, branch.count("SELECT COUNT(DISTINCT privilege)"))
+        self.assertNotRegex(branch, r"COUNT\(\*\)[^;]*_sys_privs")
+        # Dynamic SQL with a bind: a static reference fails to compile when the view is not visible.
+        self.assertRegex(branch, r"EXECUTE IMMEDIATE\s+'SELECT COUNT\(DISTINCT privilege\) FROM dba_sys_privs WHERE grantee = :grantee ")
+        self.assertIn("USING UPPER(c_target_schema)", branch)
+        self.assertIn("SQLCODE NOT IN (-942,-1031)", branch)
+        self.assertIn("refuse('PRIVILEGE_UNVERIFIED'", branch)
+        self.assertIn("parsing schema", branch)
+        codes = set(re.findall(r"refuse\('([A-Z_]+)'", sql))
+        self.assertLessEqual(codes, set(operations.REFUSAL_REASONS))
+
+    def test_unverifiable_parsing_schema_privilege_is_a_refusal_with_a_remedy(self) -> None:
+        error = SqlclError(
+            "automation action refused",
+            Path("/private/run"),
+            "APEX_AUTOMATION_ACTION_REFUSED:PRIVILEGE_UNVERIFIED",
+        )
+        result, _capture, runner = self.execute("enable", self.before, runner_error=error)
+        self.assertEqual(result["status"], "refused")
+        self.assertIn("cannot verify", result["reason"])
+        self.assertIn("DBA_SYS_PRIVS", result["reason"])
+        self.assertEqual(runner.call_count, 1)
 
 
 if __name__ == "__main__":

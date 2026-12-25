@@ -52,8 +52,6 @@ def get_graphify_interpreter(root: Path = ROOT) -> str | None:
     if env_dir.is_dir():
         env_dir.resolve().relative_to(root.resolve())
         py = env_dir / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
-        if py.is_symlink():
-            raise RuntimeError("Graphify interpreter inside '.venv-graphify' must not be a symbolic link")
         if py.is_file():
             return str(py)
     return graphify_console_interpreter()

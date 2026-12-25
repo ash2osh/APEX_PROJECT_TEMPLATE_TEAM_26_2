@@ -66,6 +66,17 @@ class StaleGraphSourceTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "symbolic link"):
                 check_graphify_apx.get_graphify_interpreter(root)
 
+    def test_a_real_virtual_environment_interpreter_is_accepted(self):
+        # python -m venv links bin/python to the base interpreter on Linux and macOS; Windows copies python.exe.
+        import subprocess
+        from scripts import check_graphify_apx
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(root / ".venv-graphify")], check=True)
+            relative = "Scripts/python.exe" if sys.platform == "win32" else "bin/python"
+            interpreter = check_graphify_apx.get_graphify_interpreter(root)
+            self.assertEqual(root / ".venv-graphify" / relative, Path(interpreter))
+
 
 if __name__ == "__main__":
     unittest.main()
