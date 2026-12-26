@@ -169,3 +169,16 @@ the evidence, the preferred behavior, and the check that keeps it true.
   directory only to another private one (the long form of the runner's own).
 - Verification: `python3 -m unittest discover -s tests -p 'test_<module>.py'`
   for each module, and the Windows job of the pull request that introduced it.
+
+### `SYS` cannot stand in for a login that acts as another schema
+
+- Trigger: on 2026-12-26 `automations enable` was checked on local Docker (APEX
+  26.2.0) with `SYS` as the login and `DEMO` as the parsing schema.
+- Evidence: the lifecycle capture stopped with `ORA-06598: insufficient INHERIT
+  PRIVILEGES privilege` in `WWV_FLOW_JSON`, before any action. Run alone, the
+  `CREATE JOB` check gave the expected result for a granted schema, a schema
+  without the grant, and a login that cannot read `DBA_SYS_PRIVS`.
+- Preferred behavior: use an ordinary login with `SELECT_CATALOG_ROLE` for this
+  check. Do not grant `INHERIT PRIVILEGES ON USER SYS` to make `SYS` work.
+- Verification: `tools/qualify_automation_operations.py` passes for the schema
+  owner; it does not support a login that differs from the schema.

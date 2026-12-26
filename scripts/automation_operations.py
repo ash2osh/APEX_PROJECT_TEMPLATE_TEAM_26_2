@@ -454,6 +454,7 @@ def execute_automation_action(
         "currentSchema": target.schema,
         "workspace": workspace,
         "appId": app_id,
+        "release": expected_snapshot.get("release"),
     }
     if action not in WRITE_ACTIONS:
         return _action_result(action, "refused", scope, static_id, acknowledgedBy=acknowledged_by, reason="unknown automation action")

@@ -365,6 +365,36 @@ class AutomationOperationTests(unittest.TestCase):
         self.assertIn("redirected input is not accepted", prompt.getvalue())
         action.assert_not_called()
 
+    def test_cli_prints_the_result_of_a_write_action_as_text(self):
+        # ASHARIF 2026-12-26: seen live on 26.2. The action was applied, then the report stopped with KeyError: 'release'.
+        for action, status in (("enable", "ACTIVE"), ("disable", "DISABLED")):
+            with self.subTest(action=action), tempfile.TemporaryDirectory() as temporary:
+                run_dir = Path(temporary)
+                scope = {
+                    "environment": "dev", "connection": self.target.connection, "sessionUser": self.target.expected_user,
+                    "currentSchema": self.target.schema, "workspace": "DEMO", "appId": 940269, "release": "26.2.0",
+                }
+                with (
+                    patch.object(operations, "_validate_scope", return_value=(940269, self.before, run_dir, scope)),
+                    patch.object(operations, "read_project_env", return_value={"APEX_WORKSPACE_USERNAME": "DEMO"}),
+                    patch.object(operations, "_target", return_value=self.target),
+                    patch.object(operations, "capture_lifecycle", side_effect=[self.before, snapshot(selected_status=status)]),
+                    patch.object(
+                        operations, "run_sqlcl",
+                        side_effect=lambda target, driver, directory, action=action: SqlclResult(0, self.action_output(action), directory),
+                    ),
+                    patch("sys.stdout", new_callable=io.StringIO) as output,
+                    patch("sys.stderr", new_callable=io.StringIO),
+                ):
+                    code = operations.main([
+                        action, "940269", "--env", "dev", "--schema", self.target.schema, "--yes",
+                        "--automation", "TEMPLATE_AUTOMATION_SELECTED", "--repo-root", temporary,
+                        "--env-file", str(run_dir / ".env"),
+                    ])
+                self.assertEqual(code, 0, output.getvalue())
+                self.assertIn(f"Automations {action}: verified", output.getvalue())
+                self.assertIn("app=940269 APEX=26.2.0", output.getvalue())
+
     def test_cli_displays_exact_action_and_selected_state_before_confirmation(self):
         expected = {"schemaVersion": 1, "action": "enable", "status": "verified", "scope": {},
                     "before": {"staticId": "TEMPLATE_AUTOMATION_SELECTED", "status": "DISABLED"},
